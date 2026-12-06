@@ -1,0 +1,185 @@
+<title>Störtebeker &amp; Co. Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production storyboard sheet shown to a commissioning team
+   IDEA the printed storyboard binder a director hands an exec: numbered panels, timecodes, dialogue in screenplay type
+   PICTURE the animatic itself, with a true-scale timeline band of the 2:00 trailer beneath (1400 vs office)
+   COLOUR white paper, ink, oxblood from Klaus's coat, North Sea blue for 1400, office beige
+   TYPE Archivo 800 display + Archivo text, Courier Prime for dialogue
+   LAYOUT title and facts across the top, animatic full width, timeline under it, then scenes as panel grids; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5e5e5e,#a4a4a4);--line:light-dark(#e3e0dc,#2c2c30);--ox:light-dark(#7a1f27,#d0525c);--sea:light-dark(#1f3f66,#5d8dc4);--desk:light-dark(#b8ad9c,#8c8273);--panel:light-dark(#f6f4f1,#1b1b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.log{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute)}
+.player{background:#000;border-radius:6px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tl{position:relative;display:flex;height:46px;margin-top:10px;border-radius:4px;overflow:hidden;cursor:pointer}
+.tl i{display:block;height:100%;border-right:1px solid var(--bg)}
+.tl .y1400{background:var(--sea)}.tl .office{background:var(--desk)}.tl .epic{background:var(--ox)}.tl .card{background:var(--ink)}
+.tl .head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);left:0;pointer-events:none}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.scene{border-top:1px solid var(--line)}
+.scene h2{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0 0 4px}
+.scene .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.p{display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.frame{position:relative;background:#000;border-radius:4px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center}
+.frame img{width:100%;display:block}
+.frame .w{aspect-ratio:21/9;object-fit:cover}
+.p:hover .frame,.p:focus-visible .frame{outline:3px solid var(--ox);outline-offset:2px}
+.p:focus-visible{outline:none}
+.tag{position:absolute;left:8px;top:8px;background:#000c;color:#f2c14e;font-size:13px;font-weight:600;padding:2px 7px;border-radius:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plate{position:absolute;right:8px;top:8px;background:#7a1f27;color:#fff;font-size:12px;font-weight:600;padding:2px 7px;border-radius:3px}
+.title{width:100%;aspect-ratio:21/9;display:grid;place-content:center;text-align:center;color:#fff}
+.title b{font-size:26px;font-weight:800;letter-spacing:.02em}.title span{font-family:Georgia,serif;font-size:14px}
+.act{margin:0;font-size:15px;line-height:1.45}
+.line{margin:0;font:14px/1.45 "Courier Prime",ui-monospace,monospace;color:var(--mute);white-space:pre-line}
+.note{background:var(--panel)}
+.note .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px}
+.note h3{font-size:18px;margin:0 0 6px}.note p{margin:0;font-size:15px;color:var(--mute)}
+.jump{margin:12px 0 0;font-weight:600}.jump a{color:var(--ox)}
+.h3{font-size:20px;font-weight:800;margin:36px 0 14px;letter-spacing:-.01em}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px}
+.who{display:flex;flex-direction:column;gap:12px}
+.who.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sheets.one{grid-template-columns:1fr}
+figure{margin:0}figure img{display:block;width:100%;border-radius:4px;background:#808080}
+figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.bio h4{font-size:22px;font-weight:800;margin:0;line-height:1.15}
+.role{margin:2px 0 6px;color:var(--ox);font-weight:600;font-size:15px}
+.bio p:last-child{margin:0;font-size:15px}
+.ids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:10px;align-items:center;margin-top:24px}
+.ids p{margin:0 0 0 12px;font-size:14px;color:var(--mute)}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.look{background:var(--panel);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.look .hero{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.lbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lbody h4{font-size:19px;margin:0;line-height:1.2}
+.ratio{margin:0;font-size:13px;color:var(--mute)}
+.sw{display:flex;height:28px;border-radius:3px;overflow:hidden}.sw i{flex:1}
+.spec{margin:0;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.pairs figure>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pairs img{aspect-ratio:21/9;object-fit:cover}
+@media(max-width:720px){.who.wide{grid-template-columns:1fr}.ids{grid-template-columns:repeat(3,minmax(0,1fr))}.ids p{grid-column:1/-1;margin:0}}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}.facts b{font-size:24px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Störtebeker &amp; Co.<br>Trailer storyboard</h1>
+    <p class="log">The pirate Klaus Störtebeker works as an overlooked Senior Associate at a Hamburg shipping company. When the executives keep their bonuses and cut eleven colleagues to pay for them, he goes back to piracy.</p>
+    <p class="jump"><a href="#scenes">Storyboard</a> · <a href="#characters">Characters and look</a></p>
+  </div>
+  <div class="facts">
+    <div><b>2:00</b><span>Runtime</span></div>
+    <div><b id="nShots">42</b><span>Panels</span></div>
+    <div><b id="nKf">–</b><span>FLUX keyframes</span></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="player"><video id="vid" src="animatic.mp4" controls preload="metadata" playsinline poster="thumbs/KF-3A.jpg"></video></div>
+  <div class="tl" id="tl" role="slider" aria-label="Trailer timeline" tabindex="0"><span class="head" id="head"></span></div>
+  <div class="scale"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>
+  <div class="key"><span><i style="background:var(--sea)"></i>1400, 21:9</span><span><i style="background:var(--desk)"></i>Office, 16:9 documentary</span><span><i style="background:var(--ox)"></i>Office shot like the sea, 21:9</span><span><i style="background:var(--ink)"></i>Title card</span></div>
+</div></section>
+
+<main id="scenes"></main>
+
+<section class="band scene" id="characters"><div class="wrap">
+  <h2>Characters and look</h2>
+  <p class="sub">The FLUX bible: every keyframe above is generated with these sheets and plates as reference images. One actor per character, two eras.</p>
+
+  <h3 class="h3">Character sheets</h3>
+  <div class="cast">
+    <article class="who wide"><div class="sheets one"><figure><img src="look/K-01.jpg" alt="Klaus turnaround: oxblood coat, leather jerkin, salt-stained boots" loading="lazy"><figcaption>1400 and 2026: the same coat</figcaption></figure></div>
+      <div class="bio"><h4>Klaus Störtebeker</h4><p class="role">Pirate captain · Senior Associate, Maritime Operations</p><p>Mid-forties, weather-beaten, scar through the left eyebrow. Never changes his clothes or his code: everyone gets an equal share. Speaks short, plain and literal.</p></div></article>
+    <article class="who"><div class="sheets"><figure><img src="look/A-1400.jpg" alt="Anna in 1400: headscarf, leather vest" loading="lazy"><figcaption>1400 · first mate</figcaption></figure><figure><img src="look/A-2026.jpg" alt="Anna in 2026: mustard cardigan, lanyard" loading="lazy"><figcaption>2026 · accountant</figcaption></figure></div>
+      <div class="bio"><h4>Anna Weber</h4><p class="role">The heart. First in the line of eleven, in both eras.</p><p>Dry, precise, tired. The only one who says things straight.</p></div></article>
+    <article class="who"><div class="sheets"><figure><img src="look/V-1400.jpg" alt="Voss in 1400: green fur-trimmed merchant's robe, gold chain" loading="lazy"><figcaption>1400 · the merchant</figcaption></figure><figure><img src="look/V-2026.jpg" alt="Voss in 2026: navy suit" loading="lazy"><figcaption>2026 · CEO</figcaption></figure></div>
+      <div class="bio"><h4>Dr. Heinrich Voss</h4><p class="role">Chief executive. The merchant Klaus robs.</p><p>Never names a bad thing plainly: "rightsizing", "headcount". Calm and pleased with himself.</p></div></article>
+    <article class="who"><div class="sheets"><figure><img src="look/S-1400.jpg" alt="Sabine in 1400: grey council robe, linen coif" loading="lazy"><figcaption>1400 · council official</figcaption></figure><figure><img src="look/S-2026.jpg" alt="Sabine in 2026: pink blazer, lanyard" loading="lazy"><figcaption>2026 · HR</figcaption></figure></div>
+      <div class="bio"><h4>Sabine</h4><p class="role">Always smiling. Offers Klaus his bargain, twice.</p><p>Speaks HR: always "we", always "pleased to offer".</p></div></article>
+    <article class="who"><div class="sheets"><figure><img src="look/F-1400.jpg" alt="Felix in 1400: purple velvet doublet, oversized captain's hat" loading="lazy"><figcaption>1400 · the boy behind the barrel</figcaption></figure><figure><img src="look/F-2026.jpg" alt="Felix in 2026: slim grey suit, white sneakers" loading="lazy"><figcaption>2026 · Head of Strategy</figcaption></figure></div>
+      <div class="bio"><h4>Felix</h4><p class="role">New Head of Maritime Strategy. His father is on the board.</p><p>Enthusiastic about things he does not understand. The same grin in both eras.</p></div></article>
+    <article class="who"><div class="sheets"><figure><img src="look/E-1400.jpg" alt="The eleven as sailors" loading="lazy"><figcaption>1400 · the crew</figcaption></figure><figure><img src="look/E-2026.jpg" alt="The eleven as office workers with lanyards" loading="lazy"><figcaption>2026 · the list</figcaption></figure></div>
+      <div class="bio"><h4>The eleven</h4><p class="role">The colleagues on the list. The crew Klaus walked past to set free.</p><p>Accountants, analysts, an IT administrator, a receptionist. Anna among them.</p></div></article>
+  </div>
+  <div class="ids"><figure><img src="look/A-ID.jpg" alt="Anna face reference" loading="lazy"><figcaption>Anna</figcaption></figure><figure><img src="look/V-ID.jpg" alt="Voss face reference" loading="lazy"><figcaption>Voss</figcaption></figure><figure><img src="look/S-ID.jpg" alt="Sabine face reference" loading="lazy"><figcaption>Sabine</figcaption></figure><p>Identity sheets come first: a neutral grey T-shirt, three angles. Costume sheets are edits of these, so each face carries across both eras.</p></div>
+
+  <h3 class="h3">Look board: three worlds</h3>
+  <div class="looks">
+    <article class="look"><img class="hero" src="thumbs/KF-3B.jpg" alt="Style frame: Klaus boarding the merchant ship" loading="lazy">
+      <div class="lbody"><h4>1400 · the legend</h4><p class="ratio">21:9 anamorphic</p><div class="sw"><i style="background:#0f1a2b"></i><i style="background:#1f3a5c"></i><i style="background:#4a3326"></i><i style="background:#cfc4ac"></i><i style="background:#e0952f"></i></div>
+      <p class="spec">Deep ocean blues and amber firelight, wet surfaces, heavy atmosphere, sweeping camera, fine film grain.</p>
+      <div class="strip"><img src="look/P-DECK.jpg" alt="Plate: ship deck in a storm" loading="lazy"><img src="look/P-SQUARE.jpg" alt="Plate: Hamburg harbour square at dawn" loading="lazy"><img src="look/P-QUARTERS.jpg" alt="Plate: captain's quarters" loading="lazy"></div></div></article>
+    <article class="look"><img class="hero" src="thumbs/KF-3A.jpg" alt="Style frame: Klaus in the break room interview" loading="lazy">
+      <div class="lbody"><h4>2026 · the office</h4><p class="ratio">16:9 handheld documentary</p><div class="sw"><i style="background:#3e3836"></i><i style="background:#8a837e"></i><i style="background:#b8ad9c"></i><i style="background:#d9d7d1"></i><i style="background:#7a1f27"></i></div>
+      <p class="spec">Washed-out grey and beige, flat fluorescent light, slightly awkward framing. Klaus's oxblood coat is the only colour in the room.</p>
+      <div class="strip"><img src="look/P-OFFICE-DAY.jpg" alt="Plate: open-plan office" loading="lazy"><img src="look/P-BOARD.jpg" alt="Plate: boardroom over the harbour" loading="lazy"><img src="look/P-HR.jpg" alt="Plate: HR office" loading="lazy"></div></div></article>
+    <article class="look"><img class="hero" src="thumbs/KF-8F.jpg" alt="Style frame: Klaus leading the eleven down the corridor" loading="lazy">
+      <div class="lbody"><h4>The takeover · office shot like the sea</h4><p class="ratio">21:9 from "a mutiny" on</p><div class="sw"><i style="background:#211816"></i><i style="background:#4e4037"></i><i style="background:#a99684"></i><i style="background:#e8a447"></i><i style="background:#7a1f27"></i></div>
+      <p class="spec">The same office, now anamorphic: low amber sun through glass, long shadows, sweeping camera, the grandeur of a sea battle.</p>
+      <div class="strip"><img src="look/P-CORRIDOR.jpg" alt="Plate: executive corridor" loading="lazy"><img src="look/P-HALL.jpg" alt="Plate: shareholder hall" loading="lazy"><img src="thumbs/KF-8H-2.jpg" alt="Style frame: EQUAL SHARES" loading="lazy"></div></div></article>
+  </div>
+
+  <h3 class="h3">Style frames: match cuts</h3>
+  <p class="sub">The two eras are built to cut into each other on the same composition.</p>
+  <div class="pairs">
+    <figure><div><img src="thumbs/KF-8A.jpg" alt="A fleet raises its sails" loading="lazy"><img src="thumbs/KF-8B.jpg" alt="The office rises from its cubicles" loading="lazy"></div><figcaption>A fleet raises its sails → the office rises as one</figcaption></figure>
+    <figure><div><img src="thumbs/KF-8C.jpg" alt="Fortress gates" loading="lazy"><img src="thumbs/KF-8D.jpg" alt="Executive elevator doors" loading="lazy"></div><figcaption>Fortress gates → executive elevator</figcaption></figure>
+    <figure><div><img src="thumbs/KF-8E.jpg" alt="Klaus leads the crew across the deck" loading="lazy"><img src="thumbs/KF-8F.jpg" alt="Klaus leads the eleven down the corridor" loading="lazy"></div><figcaption>Across the deck → down the executive corridor</figcaption></figure>
+    <figure><div><img src="thumbs/KF-3B.jpg" alt="Felix as a boy behind a barrel in 1400" loading="lazy"><img src="thumbs/KF-4E-2.jpg" alt="Felix introduced in the office" loading="lazy"></div><figcaption>The boy behind the barrel → the new Head of Strategy</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band note"><div class="wrap">
+  <div><h3>How it was made</h3><p>Every frame is a FLUX 3.1 still. Character turnarounds and location plates come first, then every keyframe is generated with those as reference images, so faces, costumes and sets stay the same from shot to shot. Each keyframe becomes the first frame of a FLUX 3 Video clip.</p></div>
+  <div><h3>Panels marked "location plate"</h3><p>FLUX moderation refused these keyframes ("Protected Content"), even though they use the same characters that pass in other shots. For now the approved empty set stands in, and the prompts are being reworded.</p></div>
+  <div><h3>Same faces, two eras</h3><p>Each actor plays one character in 1400 and in 2026: Voss the merchant and CEO, Sabine the council official and HR, Anna the first mate and accountant, Felix the boy behind the barrel and the new Head of Strategy.</p></div>
+</div></section>
+
+<script>
+{
+const PLATES=new Set(["KF-1B","KF-2B","KF-4F","KF-5A","KF-6B","KF-6C","KF-6D-1","KF-6D-2","KF-7A","KF-8G","KF-8J","KF-9A","KF-9B","KF-9C"]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tc=t=>`${Math.floor(t/60)}:${(t%60).toFixed(t%1?1:0).padStart(t%1?4:2,"0")}`;
+const kind=s=>s.id==="TITLE"?"card":s.scene===8?"epic":s.ratio==="21:9"?(s.scene===7?"epic":"y1400"):"office";
+const vid=document.getElementById("vid"),tl=document.getElementById("tl"),head=document.getElementById("head");
+const seek=t=>{vid.currentTime=t;vid.play().catch(()=>{});vid.scrollIntoView({behavior:"smooth",block:"center"})};
+fetch("shots.json").then(r=>r.json()).then(shots=>{
+  const total=120;
+  tl.insertAdjacentHTML("afterbegin",shots.map(s=>`<i class="${kind(s)}" style="width:${(s.t[1]-s.t[0])/total*100}%" title="${esc(s.id)} ${tc(s.t[0])}"></i>`).join(""));
+  document.getElementById("nShots").textContent=shots.length;
+  const kfs=new Set(shots.filter(s=>s.kf&&s.kf!=="1A"&&!PLATES.has(s.kf)).map(s=>s.kf));
+  document.getElementById("nKf").textContent=kfs.size;
+  const groups=[];shots.forEach(s=>{let g=groups[groups.length-1];if(!g||g.scene!==s.scene)groups.push(g={scene:s.scene,title:s.title,shots:[]});g.shots.push(s)});
+  document.getElementById("scenes").innerHTML=groups.map(g=>{
+    const a=g.shots[0].t[0],b=g.shots[g.shots.length-1].t[1];
+    const num=g.scene<=9?`Scene ${g.scene}: `:"";
+    return `<section class="band scene"><div class="wrap"><h2>${num}${esc(g.title)}</h2><p class="sub">${tc(a)}–${tc(b)} · ${g.shots.length} panel${g.shots.length>1?"s":""}</p><div class="grid">${g.shots.map(s=>{
+      const img=s.kf?`<img class="${s.ratio==="21:9"?"w":""}" src="thumbs/${esc(s.kf)}.jpg" alt="${esc(s.action)}" loading="lazy">`:`<div class="title"><b>STÖRTEBEKER &amp; CO.</b><span>Bald auf RTL+.</span></div>`;
+      return `<article class="p" tabindex="0" data-t="${s.t[0]}"><div class="frame">${img}<span class="tag">${esc(s.id.replace("·","b"))} · ${tc(s.t[0])} · ${esc(s.ratio)}</span>${PLATES.has(s.kf)?'<span class="plate">Location plate</span>':""}</div><p class="act">${esc(s.action)}</p>${s.line?`<p class="line">${esc(s.line.replace(/ · /g,"\n"))}</p>`:""}</article>`}).join("")}</div></div></section>`}).join("");
+  document.querySelectorAll(".p").forEach(p=>{const go=()=>seek(+p.dataset.t);p.addEventListener("click",go);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+});
+const pos=e=>{const r=tl.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*120};
+tl.addEventListener("click",e=>{vid.currentTime=pos(e)});
+tl.addEventListener("keydown",e=>{if(e.key==="ArrowRight")vid.currentTime+=5;if(e.key==="ArrowLeft")vid.currentTime-=5});
+vid.addEventListener("timeupdate",()=>{head.style.left=`${vid.currentTime/120*100}%`});
+}
+</script>
