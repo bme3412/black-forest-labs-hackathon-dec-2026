@@ -8,8 +8,8 @@ All images and video were generated with **FLUX 3.1 Image** and **FLUX 3 Video**
 
 ## Watch
 
-- `cut/trailer-v6.mp4`: trailer cut, 2:32, 1920×1080, clip audio only (no music yet)
-- `cut/vertical-v6.mp4`: 9:16 cutdown for vertical and short-form, 1:01
+- `cut/trailer-v6.mp4`: trailer cut, 2:27, 1920×1080, clip audio only (no music yet)
+- `cut/vertical-v6.mp4`: 9:16 cutdown for vertical and short-form, 1:00
 - `storyboard/animatic.mp4`: the storyboard as an animatic
 - Selected stills and clips: https://stortebeker-storyboard.vercel.app/media/
 
@@ -20,6 +20,7 @@ All images and video were generated with **FLUX 3.1 Image** and **FLUX 3 Video**
 | `submission-note.md` | The idea, the characters, where it lives, and how it was made with FLUX |
 | `plan.md` | Series pitch |
 | `script-v6.md` | Trailer script (v6: the "paint is Klaus's world" rule) |
+| `script-v6-as-cut.md` | The trailer as actually cut: timecodes, picture and the dialogue that is heard, with the lines the edit loses |
 | `prompts.md` | Every FLUX prompt and `flux.py` command, in order. Edit this file. |
 | `prompts-expanded.md` | The same with every `{{BLOCK}}` filled in, ready to paste (generated) |
 | `archive/` | Earlier scripts and prompt versions |
@@ -55,4 +56,6 @@ python3 storyboard/build.py             # storyboard frames and animatic
 
 - **Keeping Klaus painted in video:** a locked-off camera, plus painted start *and* end keyframes. With a start frame only, he drifted toward photographic wherever the model reframed.
 - **Moderation:** FLUX refused ("Protected Content") new compositions that put Klaus with a photographic woman whose face is visible, although each passes alone. Building those frames in two steps works: Klaus first, then an edit that adds her. The recipe for each keyframe is in `prompts.md`.
+- **Coverage keyframes:** build reverse angles and close-ups (4C, 4D, 5C, 8I) as edits of the scene's master keyframe, not fresh from the plate. Composed from the plate alone, the room came out empty or different and the people did not carry over. Likewise, a transition clip should start from a frame of the shot it cuts out of, at the cut point, not from that shot's first keyframe.
+- **Reviewing a cut:** `python3 cut/transitions.py` writes one image per cut, a frame every 0.5 s and contact sheets to `cut/transitions/`. The v7 retake list in `prompts.md` came from that review.
 - **Cost:** about $0.14 per still with references, $0.02 per text-to-image still, $0.06/s for video drafts, $0.15/s for enhancing to `hd` and $0.24/s for `fhd`.

@@ -395,6 +395,8 @@ Style: Photorealistic screen capture of a video call; webcam image with slight w
 
 ### 2B · image-to-video · 16:9 · 6 s · keyframes KF-2B at start, KF-2B-END at end
 
+**v7 retake.** The keyframe puts Anna at a far desk, so the model invents a bodiless arm for "Anna reaches across and taps one key" (0.5–2.1 s). The trailer starts at 2.125 s. Fix: drop the reach and keep the tap as sound only ("Beat 1: Klaus stands frozen with the mouse raised. Off screen, one key tap."), or move Anna within reach on the left in KF-2B.
+
 **KF-2B · edit of KF-1B-END, then cropped to 16:9 around Klaus · image 2 = P-OFFICE-DAY · done**
 
 `Run: python3 flux.py image KF-2B --images out/keyframes/KF-1B-END.jpg out/plates/P-OFFICE-DAY.jpg`, then crop to 16:9 from the right (`magick KF-2B.jpg -gravity East -crop 1675x942+0+0 +repage KF-2B.jpg`).
@@ -494,6 +496,8 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 ```
 
 ### T1 · image-to-video · 16:9 · 5 s · keyframes KF-3A at start, KF-T1-END at end
+
+**v7 retake.** The start keyframe is KF-3A, 3A's first frame, but the edit leaves 3A at 6.5 s, where his head and mug have moved, so the cut snaps (the trailer dissolves over it for now). Fix: grab 3A at 6.5 s (`ffmpeg -ss 6.5 -i out/video/3A.mp4 -frames:v 1 out/keyframes/KF-T1-START.jpg`), use it as the start keyframe, and rebuild KF-T1-END as an edit of it.
 
 The first time the paint spreads. Plays on "Hostile acquisitions?" and cuts straight into 3B, where the edit opens the frame to 21:9.
 
@@ -618,6 +622,8 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 ### 4C · image-to-video · 16:9 · 8 s · keyframe KF-4C
 
+**v7 retake.** Composed fresh from P-BOARD, so the boardroom is empty although 4B has a full table. Fix: make KF-4C a reframing edit of KF-4B ("Image 1 is the boardroom. Show a medium close-up of the standing man at the far end, from the same side; keep the seated executives, the papers and the light from image 1 visible behind and beside him.").
+
 The edit plays the line, cuts to 4D, then returns for the sip.
 
 **KF-4C · 16:9 · image 1 = V-2026, image 2 = P-BOARD**
@@ -648,6 +654,8 @@ Style: {{LOOK_OFFICE}}
 ```
 
 ### 4D · image-to-video · 16:9 · 5 s · keyframe KF-4D
+
+**v7 retake.** Composed fresh from P-BOARD and came out as a different, open-plan room with other executives. Fix: make KF-4D a reframing edit of KF-4B on Klaus, keeping the table, papers and the same executives.
 
 **KF-4D · 16:9 · image 1 = K-02, image 2 = P-BOARD**
 
@@ -759,6 +767,8 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 ### 5A · image-to-video · 16:9 · 8 s · keyframe KF-5A
 
+**v7 retake.** Despite "one continuous take", the model cut wide → insert → close inside the clip (at about 1.5 s, 3.5 s and 6.96 s). The trailer's second 5A piece starts at 7.0 s to skip a 0.46 s stub. Fix: split into 5A-1 (Anna's line, wide) and 5A-2 (the look and "Eleven.", close), each with its own keyframe.
+
 The edit plays Anna's line, cuts to 5B, then returns for the look and "Eleven."
 
 **KF-5A-BASE · 16:9 · image 1 = K-02, image 2 = P-OFFICE-NIGHT · two-step**
@@ -860,6 +870,8 @@ No subtitles or captions. The only text is the printed list, which dissolves int
 ```
 
 ### 5C · image-to-video · 21:9 · 5 s · keyframes KF-5C at start, KF-5C-END at end
+
+**v7 retake.** KF-5C was made from P-QUARTERS only, with no reference for the hands, so T2's weathered painted hand becomes a smooth younger pair of hands. Fix: add K-02 as image 2 ("his hands and sleeves as in image 2"), or build KF-5C as an edit of KF-T2-END.
 
 Hands only. Klaus's voiceover plays where it is generated. T2 leads into it.
 
@@ -982,6 +994,8 @@ Style: {{LOOK_OFFICE}}
 ```
 
 ### 6D · image-to-video · 16:9 · 8 s · keyframes KF-6D-1 at start, KF-6D-2 at end
+
+**v7 retake.** Breaks the v6 rule: the HR room's walls and desk came out painterly, not just Klaus. Fix: regenerate KF-6D-1-BASE and check that the room is photographic before the two-step edit; add "the walls, desk, glass and corridor are a real photograph" to the keyframe prompt.
 
 **KF-6D-1-BASE · 16:9 · image 1 = K-02, image 2 = P-HR · two-step**
 
@@ -1193,6 +1207,8 @@ Style: {{LOOK_1400}}
 
 ### 8F · image-to-video · 21:9 · 5 s · keyframes KF-8F at start, KF-8F-END at end
 
+**v7 retake.** The paint bleed is intended, but in the draft the eleven turn a uniform muddy brown, which reads as dirt rather than paint. Fix: in KF-8F-END and the beat, say they keep the colours of their clothes and faces and gain brushstroke texture, varnish and warm painted light.
+
 **KF-8F · edit of KF-8E · image 2 = E-2026, image 3 = P-CORRIDOR**
 
 `Run: python3 flux.py image KF-8F --images out/keyframes/KF-8E.jpg out/characters/E-2026.jpg out/plates/P-CORRIDOR.jpg`
@@ -1293,6 +1309,8 @@ No subtitles or captions. The only text is on the screen, as described.
 ```
 
 ### 8I · image-to-video · 21:9 · 5 s · keyframe KF-8I
+
+**v7 retake.** Composed from the empty P-HALL plate, so the hall behind Voss is empty although 8H and 8J are packed. Fix: add "every seat behind him is filled with shareholders, soft and out of focus", or build KF-8I as an edit of KF-8H-2.
 
 **KF-8I · 21:9 · image 1 = V-2026, image 2 = P-HALL**
 
@@ -1409,6 +1427,8 @@ Style: {{LOOK_1400}}
 
 ### 9C · image-to-video · 21:9 · 5 s · keyframe KF-9C
 
+**v7 retake.** "A figure out of frame passes in front of the sun" made the model draw a hooded figure and a sword that pop in at about 1 s. The trailer starts at 1.5 s. Fix: describe light only: "The low sun flickers once, as if something passed in front of it."
+
 **KF-9C · edit of KF-9A · done**
 
 Both the shadow version and the plain-planks fallback, composed from K-02 and the plate, were refused. An edit of KF-9A passed. The shadow and the sword are gone, so the step carries the scene on its own.
@@ -1440,6 +1460,8 @@ Style: {{LOOK_1400}}
 ## Post-title
 
 ### PT · image-to-video · 16:9 · 8 s · keyframe KF-3A
+
+**v7 retake.** Not in the prompt, but the model crossed his legs at about 4.3 s (the leg stretches across the frame), flipped his hair into a bun for half a second, and garbled the mug text during the sip. The trailer cuts to a punch-in at 4.25 s and ends at 7 s, after "I'm surrounded by them". Fix: add "He stays seated with both feet on the floor and his legs uncrossed; his hair stays tied back; the mug's \"HANSA GLOBAL\" text stays readable", and give PT its own start keyframe rather than KF-3A.
 
 Same keyframe as 3A.
 
@@ -1482,6 +1504,24 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
   1. **Test the paint first:** K-02, P-OFFICE-DAY, KF-1B, KF-1B-END, KF-2B, then a 2B video draft. Check that Klaus stays painted in motion before spending anything else.
   2. Then the costume sheets and the eleven, plates, keyframes in the order listed (some are edits of earlier ones), and video drafts.
 - **Added in the edit:** title cards, the lower third, the widening bars in 7A, all music, the drum hit after 9C.
+
+## v7 retake list (not rendered yet)
+
+From the frame audit of `cut/trailer-v6.mp4` (December 2026). Each clip above has a **v7 retake** note with the cause and the fix. The edit already hides what it can (see the comments in `cut/assemble.py`); these need new renders:
+
+| Clip | Why | New keyframes |
+|---|---|---|
+| PT | Leg cross, hair flip, garbled mug text | KF-PT |
+| 2B | Bodiless arm | KF-2B (optional) |
+| 4C, 4D | Empty boardroom, wrong room | KF-4C, KF-4D as edits of KF-4B |
+| T1 | Start pose differs from 3A's cut point | KF-T1-START, KF-T1-END |
+| 5C | Hands don't match T2 | KF-5C, KF-5C-END |
+| 6D | Room painted, not only Klaus | KF-6D-1-BASE, KF-6D-1, KF-6D-2 |
+| 8I | Empty hall | KF-8I |
+| 9C | Figure and sword pop in | — (same keyframe) |
+| 8F | Bleed reads as mud (optional) | KF-8F-END |
+
+About 55 s of video and 12 keyframes: roughly $7 for two draft takes each, $13 to enhance the kept takes at `fhd`, $2 for keyframes, so about $22. The spend in `out/log.jsonl` is already past `BUDGET_USD` in `flux.py`, so raise it to about $90 first. Afterwards run `python3 cut/assemble.py` and `python3 cut/transitions.py`, and remove any in/out workarounds the new clips no longer need.
 
 ## If the paint drifts
 

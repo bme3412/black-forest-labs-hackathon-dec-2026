@@ -13,6 +13,7 @@ out/old/
 
 # Cut intermediates and the 3:20 assembly (rebuild with: python3 cut/assemble.py assembly)
 cut/parts*/
+cut/transitions/
 cut/assembly-v6.mp4
 
 # Vercel deploy copy (built by storyboard/build_site.sh)
