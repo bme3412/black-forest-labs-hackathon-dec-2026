@@ -562,6 +562,16 @@ Check: one Klaus, painted; the rest of the frame unchanged.
 - **R9, Scene 2:** partly. 2B-END's second take turns every head while Anna keeps working; the first had her stare too. 2D's colleagues are back at work. FLUX would not turn the tankard upside down: two takes of 2C-END left it upright, and on 2D it melted into a metal dish. So the tankard stays upright in 2C-END, 2D and 2D-END, and the 2C clip prompt now sets it down "with a thud" rather than upside down.
 - **R10:** done. Klaus is a little more painted in 8A and 8A-END. The gain is small at that size.
 
+## Phase D results (9 Dec)
+
+Pass 1 is done: 63 takes of 34 clips (two of every T1 and T2 clip, one of every T3), $21.12, logged spend $103.35. Two jobs (8D take 2, 2A take 2) lost their connection while polling; both were fetched by job id and logged, and `flux.py` now retries a dropped poll instead of crashing. Video jobs took 31 to 110 s each.
+
+Grades: 40 Keep, 22 Maybe, 1 Fail. Every take's grade and reason is in `draft-2/review/grades.tsv`; frame sheets are in `draft-2/review/sheets/`, transcripts in `draft-2/review/text/`, and `draft-2/review/index.html` sets each clip's Keep and Maybe takes side by side for the listening pass. The transcripts come from faster-whisper (small.en), which garbles Klaus's accent, so a muddy transcript is a reason to listen, not a Fail.
+
+Risks from the plan: 2B's reach reads (Anna's hand goes to the keyboard at 1 s); 2D take 1's beat 3 is silent; 6D take 1 holds for 8 s with no cut, so the split isn't needed; 9A's board stays at five; 8D take 1's glass floats for half a second, take 2 hands it towards the caterer instead.
+
+Clips with no Keep yet: 4E, 4F, 5A-1, 5A-2, 8D, 9B (T1); 5C, 8F (T2); 4B, 8A, 8B (T3). Most are Maybes on muddy dialogue, which the listening pass may settle. The ones failing on picture: 8F (the cog sails in from the left instead of rising from the wake, twice), 9B (Anna's slide behind Klaus), 4B (camera creep and a heap of paper), 5C (the boy's palm arrives late).
+
 ## Scene 1 — The legend · 21:9
 
 1A and 1B are reused from draft 1. The edit cuts 1B before Klaus shouts, so the shout plays in 1C's close-up. Draft 1's 1A voice-over is replaced in the edit.

@@ -138,7 +138,10 @@ def run(endpoint, body, name, ext, shown):
     started, data = time.time(), {}
     while time.time() - started < 1200:
         time.sleep(3)
-        p = requests.get(job["polling_url"], headers=headers(), timeout=60)
+        try:
+            p = requests.get(job["polling_url"], headers=headers(), timeout=60)
+        except requests.RequestException:
+            continue  # a dropped connection while polling; the job is still running and charged
         if p.status_code != 200:
             continue
         data = p.json()

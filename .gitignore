@@ -20,3 +20,6 @@ draft-*/cut/assembly-*.mp4
 draft-*/storyboard/site/
 draft-*/storyboard/web/
 .vercel/
+
+# Phase D review frame sheets (rebuild from the clips)
+draft-*/review/sheets/
