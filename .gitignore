@@ -5,18 +5,18 @@
 __pycache__/
 .DS_Store
 
-# FLUX working files (regenerable from the drafts' prompts; too large for git)
-out/video/*.draft*.mp4
-out/video/*.bin
-out/takes/
-out/old/
+# FLUX working files, per draft (regenerable from the drafts' prompts; too large for git)
+draft-*/out/video/*.draft*.mp4
+draft-*/out/video/*.bin
+draft-*/out/takes/
+draft-*/out/old/
 
-# Cut intermediates and the 3:20 assembly (rebuild with: python3 cut/assemble.py assembly)
-cut/parts*/
-cut/transitions/
-cut/assembly-v6.mp4
+# Cut intermediates and long assemblies (rebuild with: python3 draft-N/cut/assemble.py assembly)
+draft-*/cut/parts*/
+draft-*/cut/transitions/
+draft-*/cut/assembly-*.mp4
 
-# Vercel deploy copy (built by storyboard/build_site.sh)
-storyboard/site/
-storyboard/web/
+# Vercel deploy copy (built by draft-1/storyboard/build_site.sh)
+draft-*/storyboard/site/
+draft-*/storyboard/web/
 .vercel/

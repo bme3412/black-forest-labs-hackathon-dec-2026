@@ -42,7 +42,7 @@ def source(shot):
     if p.exists():
         return p
     plate = FALLBACK.get(kf)
-    return ROOT / "out" / "plates" / f"{plate}.jpg" if plate else None
+    return ROOT.parent / "cast" / "plates" / f"{plate}.jpg" if plate else None
 
 
 # Keyframes FLUX moderation refused ("Protected Content"), stood in by their location plate.

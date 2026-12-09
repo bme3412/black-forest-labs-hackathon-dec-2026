@@ -23,11 +23,11 @@ An episodic comedy for **RTL+**. The legend gives each season its arc, and each 
 
 ## How it was made with FLUX
 
-All images and video are FLUX: **FLUX 3.1 Image** for stills and **FLUX 3 Video** for clips. Audio, editing and the cut were done outside FLUX. Every prompt and command is in `prompts.md`, and `prompts-expanded.md` holds the paste-ready version.
+All images and video are FLUX: **FLUX 3.1 Image** for stills and **FLUX 3 Video** for clips. Audio, editing and the cut were done outside FLUX. Every prompt and command is in each draft's `prompts.md` (`draft-1/`, `draft-2/`), and `prompts-expanded.md` beside it holds the paste-ready version.
 
 1. **Identity sheets.** For each character, a photographic head-and-shoulders sheet, then costume sheets as edits of it: modern clothes stay photographic, and 1400 costumes are repainted as Old Master oil paintings. The same face carries across both eras.
 2. **Klaus, painted.** An edit of his photographic sheet into a painted one (`K-02`). Every shot of Klaus starts from it.
 3. **Location plates.** Photographic Hamburg office plates, and painted 1400 plates for the deck, the cabin and the square.
-4. **Keyframes.** Composed from the references in fixed prompt blocks, so each character is described identically every time. Where FLUX refused a composition, the frame was built in two steps from an image that had already passed, for example Klaus alone first, then an edit that adds a colleague. The recipe for each frame is recorded in `prompts.md`.
+4. **Keyframes.** Composed from the references in fixed prompt blocks, so each character is described identically every time. Where FLUX refused a composition, the frame was built in two steps from an image that had already passed, for example Klaus alone first, then an edit that adds a colleague. The recipe for each frame is recorded in `draft-1/prompts.md`.
 5. **Video.** Image-to-video drafts using BFL's multi-shot prompt structure: timed beats, audio per beat, and quoted dialogue given to a named speaker on screen. Two rules keep Klaus painted while everything around him is photographic: a locked-off camera, and painted start *and* end keyframes. The paint transitions are also start/end pairs: a photographic frame, then the same frame repainted.
 6. **Finals.** The kept drafts were enhanced from their draft cache with `draft_enhance`, then cut together with the clip audio. Music and titles were added in the edit.

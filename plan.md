@@ -10,7 +10,7 @@ Klaus was beheaded in Hamburg in 1400 and, as the legend has it, kept walking. H
 
 Every scene set in 1400 is his memory, set off by something in the office, and the people in those memories have the faces of the people he works with now. When a memory takes him, the paint spreads out from him until the whole frame is a painting. When it lets go, we snap back to the fluorescent lights. When he finally leads a mutiny, the paint spreads to the colleagues who follow him.
 
-**How it is made with FLUX.** Photographic identity sheets for every character. A painted edit of Klaus's sheet that every shot of him starts from. Painted edits of the 1400 costume sheets, so faces carry across eras. Photographic office plates. Keyframes composed from those references, and image-to-video with start and end keyframes for the paint transitions. Full prompts, in order, are in `prompts.md`.
+**How it is made with FLUX.** Photographic identity sheets for every character. A painted edit of Klaus's sheet that every shot of him starts from. Painted edits of the 1400 costume sheets, so faces carry across eras. Photographic office plates. Keyframes composed from those references, and image-to-video with start and end keyframes for the paint transitions. Full prompts, in order, are in each draft's `prompts.md` (`draft-1/`, `draft-2/`).
 
 **Characters**
 

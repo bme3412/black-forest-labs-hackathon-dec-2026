@@ -13,7 +13,7 @@ Source file for `script-v6.md`.
 | Video drafts | `flux-3-video` | `draft: true` (always renders at `hd`) |
 | Video finals | `flux-3-video` | `mode: draft_enhance` with the kept draft's cache, `resolution: fhd` |
 
-Every entry has a `Run:` line with the exact `flux.py` command. `flux.py` files results by type: `out/characters/`, `out/plates/` (P-), `out/keyframes/` (KF-) and `out/video/`. A second take is saved as `NAME.2.jpg`; rename the take you keep to `NAME.jpg` and move the other to `out/takes/`.
+Every entry has a `Run:` line with the exact `flux.py` command. `flux.py` files results by type: `cast/characters/`, `cast/plates/` (P-), `draft-1/out/keyframes/` (KF-) and `draft-1/out/video/`. A second take is saved as `NAME.2.jpg`; rename the take you keep to `NAME.jpg` and move the other to `draft-1/out/takes/`.
 
 ## How these prompts follow BFL's guidance
 
@@ -69,7 +69,7 @@ Make these first. Everything else references them.
 
 **K-01 · Klaus sheet · 16:9 · text-to-image · done**
 
-`Run: python3 flux.py image K-01 --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image K-01 --aspect 16:9`
 
 ```
 Character reference sheet on a plain mid-grey studio background, even soft light. Three full-body views of the same man side by side: front, three-quarter and profile. {{KLAUS}} Neutral expression, arms at his sides. Photorealistic, sharp detail on face and costume.
@@ -79,7 +79,7 @@ K-01 is kept as the photographic identity reference. Every shot of Klaus uses K-
 
 **K-02 · Klaus, painted · edit of K-01**
 
-`Run: python3 flux.py image K-02 --images out/characters/K-01.jpg`
+`Run: python3 flux.py --draft draft-1 image K-02 --images cast/characters/K-01.jpg`
 
 ```
 Image 1 is Klaus. Repaint image 1 as an Old Master oil painting in the manner of a seventeenth-century Dutch portrait: thick visible brushstrokes, warm amber varnish, fine craquelure, Rembrandt chiaroscuro on his face, the grey background turned into a dark painted ground. Keep the three views, the poses, his face, scar, beard, hair and every piece of clothing exactly as in image 1. It must read clearly as a painting, not a photograph.
@@ -87,7 +87,7 @@ Image 1 is Klaus. Repaint image 1 as an Old Master oil painting in the manner of
 
 **V-ID · Voss identity sheet · 16:9 · text-to-image**
 
-`Run: python3 flux.py image V-ID --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image V-ID --aspect 16:9`
 
 ```
 Character reference sheet on a plain mid-grey studio background, even soft light. Three head-and-shoulders views of the same person side by side: front, three-quarter and profile. A lean man in his late fifties with silver hair swept back, pale eyes and a thin smile. Plain grey T-shirt, neutral expression. Photorealistic, sharp detail.
@@ -95,7 +95,7 @@ Character reference sheet on a plain mid-grey studio background, even soft light
 
 **S-ID · Sabine identity sheet · 16:9 · text-to-image**
 
-`Run: python3 flux.py image S-ID --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image S-ID --aspect 16:9`
 
 ```
 Character reference sheet on a plain mid-grey studio background, even soft light. Three head-and-shoulders views of the same person side by side: front, three-quarter and profile. A woman in her early forties with a neat blonde bob and a fixed warm smile. Plain grey T-shirt, neutral expression. Photorealistic, sharp detail.
@@ -105,7 +105,7 @@ Character reference sheet on a plain mid-grey studio background, even soft light
 
 The v5 Anna's photoreal face was refused as "Protected Content" in every shot that used it, so she is recast with distinct, ordinary features. Redo A-2026, A-1400, E-2026 and E-1400 from the new sheet.
 
-`Run: python3 flux.py image A-ID --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image A-ID --aspect 16:9`
 
 ```
 Character reference sheet on a plain mid-grey studio background, even soft light. Three head-and-shoulders views of the same person side by side: front, three-quarter and profile. An ordinary-looking woman in her mid-thirties with a round freckled face, a wide slightly crooked nose, heavy dark eyebrows, a small gap between her front teeth, dark curly hair tied up and tired intelligent eyes. Plain grey T-shirt, neutral expression. Photorealistic, sharp detail, an unknown everyday person, not a model.
@@ -113,7 +113,7 @@ Character reference sheet on a plain mid-grey studio background, even soft light
 
 **V-1400 · Voss, merchant · redo, painted · edit of V-ID**
 
-`Run: python3 flux.py image V-1400 --images out/characters/V-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image V-1400 --images cast/characters/V-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a dark green fur-trimmed medieval merchant's robe and a heavy gold chain. Keep the face, hair, age and build of the person in image 1 exactly. Paint the whole sheet as an Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure, the grey background turned into a dark painted ground. The face must stay instantly recognisable as the person in image 1.
@@ -121,7 +121,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **V-2026 · Voss, chief executive · edit of V-ID**
 
-`Run: python3 flux.py image V-2026 --images out/characters/V-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image V-2026 --images cast/characters/V-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a navy suit, white shirt, dark tie and rimless glasses. Keep the face, hair, age and build of the person in image 1 exactly. Photorealistic, sharp detail.
@@ -129,7 +129,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **S-1400 · Sabine, council official · redo, painted · edit of S-ID**
 
-`Run: python3 flux.py image S-1400 --images out/characters/S-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image S-1400 --images cast/characters/S-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a grey medieval council robe, her hair tucked under a white linen coif. Keep the face, smile, age and build of the person in image 1 exactly. Paint the whole sheet as an Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure, the grey background turned into a dark painted ground. The face must stay instantly recognisable as the person in image 1.
@@ -137,7 +137,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **S-2026 · Sabine, HR · edit of S-ID**
 
-`Run: python3 flux.py image S-2026 --images out/characters/S-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image S-2026 --images cast/characters/S-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a pastel pink blazer, a white blouse and a company lanyard. Keep the face, hair, smile, age and build of the person in image 1 exactly. Photorealistic, sharp detail.
@@ -145,7 +145,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **A-1400 · Anna, first mate · redo, painted · edit of A-ID**
 
-`Run: python3 flux.py image A-1400 --images out/characters/A-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image A-1400 --images cast/characters/A-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a leather vest over a linen shirt and a headscarf over her curly hair, with rope-burned hands. Keep the face, age and build of the person in image 1 exactly. Paint the whole sheet as an Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure, the grey background turned into a dark painted ground. The face must stay instantly recognisable as the person in image 1.
@@ -153,7 +153,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **A-2026 · Anna, accountant · edit of A-ID**
 
-`Run: python3 flux.py image A-2026 --images out/characters/A-ID.jpg`
+`Run: python3 flux.py --draft draft-1 image A-2026 --images cast/characters/A-ID.jpg`
 
 ```
 Image 1 is the subject. Show the person in image 1 in three full-body views side by side, front, three-quarter and profile, on the same plain mid-grey background, now wearing a mustard cardigan over a white shirt, reading glasses pushed up on her head and a company lanyard. Keep the face, hair, age and build of the person in image 1 exactly. Photorealistic, sharp detail.
@@ -161,7 +161,7 @@ Image 1 is the subject. Show the person in image 1 in three full-body views side
 
 **F-2026 · Felix sheet · 16:9 · text-to-image**
 
-`Run: python3 flux.py image F-2026 --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image F-2026 --aspect 16:9`
 
 ```
 Character reference sheet on a plain mid-grey studio background, even soft light. Three full-body views of the same man side by side: front, three-quarter and profile. {{FELIX_2026}} Photorealistic, sharp detail.
@@ -169,7 +169,7 @@ Character reference sheet on a plain mid-grey studio background, even soft light
 
 **F-1400 · Felix, merchant's son · redo, painted · edit of F-2026**
 
-`Run: python3 flux.py image F-1400 --images out/characters/F-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image F-1400 --images cast/characters/F-2026.jpg`
 
 ```
 Image 1 is the subject. Show the man in image 1 in the same three full-body views on the same plain mid-grey background, now wearing a purple velvet medieval doublet, dark hose, soft leather boots and a floppy black velvet hat with a long white feather, two sizes too big, that sits low on his ears. Keep his face, grin, hair, age and build exactly. Paint the whole sheet as an Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure, the grey background turned into a dark painted ground. The face must stay instantly recognisable as the person in image 1.
@@ -177,7 +177,7 @@ Image 1 is the subject. Show the man in image 1 in the same three full-body view
 
 **E-2026 · the eleven, office · 21:9 · image 1 = A-2026**
 
-`Run: python3 flux.py image E-2026 --aspect 21:9 --images out/characters/A-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image E-2026 --aspect 21:9 --images cast/characters/A-2026.jpg`
 
 ```
 Image 1 is Anna. A line-up of eleven ordinary office workers standing shoulder to shoulder, full body, on a plain mid-grey studio background, even soft light. Anna from image 1 stands in the centre. The others include an older accountant with a grey moustache and a sweater vest, a tall IT administrator with long hair and a black hoodie, a receptionist with red glasses and a floral blouse, a heavyset analyst in a short-sleeved shirt, and six more men and women of different ages in plain business-casual clothes. Everyone wears a company lanyard. Tired, unglamorous, each face clearly distinct. Photorealistic.
@@ -185,7 +185,7 @@ Image 1 is Anna. A line-up of eleven ordinary office workers standing shoulder t
 
 **E-1400 · the eleven, crew · redo, painted · edit of E-2026**
 
-`Run: python3 flux.py image E-1400 --images out/characters/E-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image E-1400 --images cast/characters/E-2026.jpg`
 
 ```
 Image 1 is the line-up. Change only their clothes: all eleven now wear worn medieval sailors' clothing in browns and greys, linen shirts, leather vests, wool caps and rope belts. The woman in the centre wears a leather vest and a headscarf. Remove all lanyards and glasses. Keep every person's face, build, height and position in image 1 exactly. Paint the whole sheet as an Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure, the grey background turned into a dark painted ground. The face must stay instantly recognisable as each person in image 1.
@@ -197,7 +197,7 @@ All empty of people. The three 1400 plates are painted (they pick up the new `LO
 
 **P-DECK · 21:9 · redo, painted**
 
-`Run: python3 flux.py image P-DECK --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image P-DECK --aspect 21:9`
 
 ```
 The open deck of a medieval single-masted cog at night in a North Sea storm, seen from amidships looking toward the bow. Rain, spray, a swinging lantern, taut ropes, a straining square sail overhead. No people. {{LOOK_1400}}
@@ -205,7 +205,7 @@ The open deck of a medieval single-masted cog at night in a North Sea storm, see
 
 **P-QUARTERS · 21:9 · redo, painted**
 
-`Run: python3 flux.py image P-QUARTERS --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image P-QUARTERS --aspect 21:9`
 
 ```
 The captain's quarters of a medieval cog at night. Low timber ceiling, a heavy wooden table, candles, charts pinned to the wall, a small leaded window. No people. {{LOOK_1400}}
@@ -213,7 +213,7 @@ The captain's quarters of a medieval cog at night. Low timber ceiling, a heavy w
 
 **P-SQUARE · 21:9 · redo, painted**
 
-`Run: python3 flux.py image P-SQUARE --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image P-SQUARE --aspect 21:9`
 
 ```
 A harbour square in medieval Hamburg at dawn. A bare raised wooden platform in the centre, timber-framed houses and ships' masts behind it, mist, a low orange sun. No people, no weapons. {{LOOK_1400}}
@@ -221,7 +221,7 @@ A harbour square in medieval Hamburg at dawn. A bare raised wooden platform in t
 
 **P-OFFICE-DAY · 16:9 · redo**
 
-`Run: python3 flux.py image P-OFFICE-DAY --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image P-OFFICE-DAY --aspect 16:9`
 
 ```
 A modern open-plan corporate office in Hamburg in daytime. Rows of grey cubicles, grey carpet, fluorescent ceiling panels, a printer in the distance, windows onto the harbour cranes. The nearest cubicle is Klaus's desk, ordinary except for a few things nobody has questioned: a medieval sword leaning against the filing cabinet, a brass ship's lantern used as a desk lamp, a coil of tarred rope under the desk, a pewter tankard full of ballpoint pens, and a sticky note on the monitor reading "EQUAL SHARES". No people. Every object is a real, photographed object. {{LOOK_OFFICE}}
@@ -229,7 +229,7 @@ A modern open-plan corporate office in Hamburg in daytime. Rows of grey cubicles
 
 **P-OFFICE-NIGHT · redo · edit of P-OFFICE-DAY**
 
-`Run: python3 flux.py image P-OFFICE-NIGHT --images out/plates/P-OFFICE-DAY.jpg`
+`Run: python3 flux.py --draft draft-1 image P-OFFICE-NIGHT --images cast/plates/P-OFFICE-DAY.jpg`
 
 ```
 Image 1 is the office. Change the time to night: ceiling lights off, the harbour cranes outside lit by small red warning lights, and the only light in the room is the brass ship's lantern on the nearest desk, its candle lit, casting a warm flickering pool of light. Keep the room, the furniture and the camera position in image 1 exactly.
@@ -237,7 +237,7 @@ Image 1 is the office. Change the time to night: ceiling lights off, the harbour
 
 **P-BREAK · 16:9 · done**
 
-`Run: python3 flux.py image P-BREAK --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image P-BREAK --aspect 16:9`
 
 ```
 A corporate break room. A single chair facing the camera, a motivational poster on the wall behind it reading "Together, we achieve more.", a coffee machine, a whiteboard on the left wall, and on the right a glass wall looking onto an executive floor. No people. {{LOOK_OFFICE}}
@@ -245,7 +245,7 @@ A corporate break room. A single chair facing the camera, a motivational poster 
 
 **P-BREAK-NIGHT · edit of P-BREAK · 21:9**
 
-`Run: python3 flux.py image P-BREAK-NIGHT --aspect 21:9 --images out/plates/P-BREAK.jpg`
+`Run: python3 flux.py --draft draft-1 image P-BREAK-NIGHT --aspect 21:9 --images cast/plates/P-BREAK.jpg`
 
 ```
 Image 1 is the break room. Widen the view to show more of the room on both sides, and change the time to night: ceiling lights dimmed, only the light over the coffee machine on, the executive floor beyond the glass wall dark. On the whiteboard on the left wall, draw a company org chart in black marker: a single box at the top labelled "CEO", branching down to rows of smaller boxes. Keep the poster, the coffee machine and the glass wall from image 1. No people.
@@ -253,7 +253,7 @@ Image 1 is the break room. Widen the view to show more of the room on both sides
 
 **P-BOARD · 16:9**
 
-`Run: python3 flux.py image P-BOARD --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image P-BOARD --aspect 16:9`
 
 ```
 An executive boardroom with glass walls high above Hamburg harbour. A long dark table, leather chairs, a large blank wall screen at the far end. Cool daylight. No people. {{LOOK_OFFICE}}
@@ -261,7 +261,7 @@ An executive boardroom with glass walls high above Hamburg harbour. A long dark 
 
 **P-HR · 16:9**
 
-`Run: python3 flux.py image P-HR --aspect 16:9`
+`Run: python3 flux.py --draft draft-1 image P-HR --aspect 16:9`
 
 ```
 A small human resources office seen from behind the HR manager's desk. A tidy white desk in the foreground with a box of tissues on it, an empty visitor's chair facing the camera, and behind the chair a floor-to-ceiling glass wall looking onto an office corridor. A potted plant in the corner. Soft daylight. No people. {{LOOK_OFFICE}}
@@ -269,7 +269,7 @@ A small human resources office seen from behind the HR manager's desk. A tidy wh
 
 **P-CORRIDOR · 21:9**
 
-`Run: python3 flux.py image P-CORRIDOR --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image P-CORRIDOR --aspect 21:9`
 
 ```
 A long executive corridor in a corporate headquarters, perfectly symmetrical, seen from a low angle down its centre. Polished floor, glass offices on both sides, low amber sunlight streaming in from the far end. No people. {{LOOK_EPIC}}
@@ -277,7 +277,7 @@ A long executive corridor in a corporate headquarters, perfectly symmetrical, se
 
 **P-HALL · 21:9**
 
-`Run: python3 flux.py image P-HALL --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image P-HALL --aspect 21:9`
 
 ```
 A vast modern conference hall set for a shareholder meeting, seen from the stage toward tall double doors at the back. Hundreds of empty seats, a podium with a microphone in the foreground, a huge blank screen. No people. {{LOOK_EPIC}}
@@ -295,7 +295,7 @@ Clip IDs start with the scene number in `script-v5.md`. Each clip lists its keyf
 
 Redo: the v5 draft is photographic. The voiceover now plays here, so 1B is all live.
 
-`Run: python3 flux.py video 1A --mode t2v --aspect 21:9 --duration 6`
+`Run: python3 flux.py --draft draft-1 video 1A --mode t2v --aspect 21:9 --duration 6`
 
 ```
 Core summary: A medieval cog bursts out of the darkness in a violent North Sea storm, then is dwarfed by an enormous wave.
@@ -316,7 +316,7 @@ Style: {{LOOK_1400}}
 
 **KF-1B · 21:9 · image 1 = K-02, image 2 = A-1400, image 3 = P-DECK**
 
-`Run: python3 flux.py image KF-1B --aspect 21:9 --images out/characters/K-02.jpg out/characters/A-1400.jpg out/plates/P-DECK.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-1B --aspect 21:9 --images cast/characters/K-02.jpg cast/characters/A-1400.jpg cast/plates/P-DECK.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is Anna. Image 3 is the setting. A low-angle medium close-up of Klaus from image 1 standing at the bow of the ship in image 3, rain running down his face, his oxblood coat billowing, mouth closed, eyes on the horizon. Behind his left shoulder and slightly out of focus stands Anna from image 2. {{LOOK_1400}}
@@ -324,13 +324,13 @@ Image 1 is Klaus. Image 2 is Anna. Image 3 is the setting. A low-angle medium cl
 
 **KF-1B-END · edit of KF-1B**
 
-`Run: python3 flux.py image KF-1B-END --images out/keyframes/KF-1B.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-1B-END --images draft-1/out/keyframes/KF-1B.jpg`
 
 ```
 Image 1 is the bow painting. Change only the man in the centre: he now holds a sword raised high above his head in his right fist, and his mouth is open in mid-shout. Keep the framing, the ship, the storm, the woman behind his shoulder and the position of his face exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 1B --mode i2v --aspect 21:9 --duration 8 --keyframes out/keyframes/KF-1B.jpg out/keyframes/KF-1B-END.jpg`
+`Run: python3 flux.py --draft draft-1 video 1B --mode i2v --aspect 21:9 --duration 8 --keyframes draft-1/out/keyframes/KF-1B.jpg draft-1/out/keyframes/KF-1B-END.jpg`
 
 ```
 Core summary: A pirate captain stands at the bow in a storm, draws his sword and starts a rousing speech that is cut off mid-sentence.
@@ -358,7 +358,7 @@ Sabine's two lines over the end of 1B.
 
 **KF-2A · 16:9 · image 1 = S-2026 · done**
 
-`Run: python3 flux.py image KF-2A --aspect 16:9 --images out/characters/S-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-2A --aspect 16:9 --images cast/characters/S-2026.jpg`
 
 ```
 Image 1 is Sabine. A full-frame webcam view of Sabine from image 1 on a video call, head and shoulders, looking into the lens with a patient smile. Slight wide-angle webcam distortion, a blurred meeting room behind her, flat office light.
@@ -368,13 +368,13 @@ Image 1 is Sabine. A full-frame webcam view of Sabine from image 1 on a video ca
 
 The hook only lands if this reads as a video call. 2A and 2C both start from this frame.
 
-`Run: python3 flux.py image KF-2A-CALL --images out/keyframes/KF-2A.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-2A-CALL --images draft-1/out/keyframes/KF-2A.jpg`
 
 ```
 Image 1 is Sabine's webcam image. Make it the main speaker tile of a generic video-call window filling the frame: a thin dark-grey app border, Sabine's webcam image large in the centre, and along the bottom a row of five small tiles showing grey placeholder avatars with initials. A sixth small tile in the corner is labelled "Klaus S." and shows a red crossed-out microphone icon. Keep Sabine, her smile, her framing within the tile and the room behind her exactly as in image 1. Photorealistic screen capture, no brand logos.
 ```
 
-`Run: python3 flux.py video 2A --mode i2v --aspect 16:9 --duration 5 --keyframes out/keyframes/KF-2A-CALL.jpg`
+`Run: python3 flux.py --draft draft-1 video 2A --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-2A-CALL.jpg`
 
 ```
 Core summary: A cheerful HR manager on a video call politely tells a colleague he is on mute.
@@ -399,7 +399,7 @@ Style: Photorealistic screen capture of a video call; webcam image with slight w
 
 **KF-2B · edit of KF-1B-END, then cropped to 16:9 around Klaus · image 2 = P-OFFICE-DAY · done**
 
-`Run: python3 flux.py image KF-2B --images out/keyframes/KF-1B-END.jpg out/plates/P-OFFICE-DAY.jpg`, then crop to 16:9 from the right (`magick KF-2B.jpg -gravity East -crop 1675x942+0+0 +repage KF-2B.jpg`).
+`Run: python3 flux.py --draft draft-1 image KF-2B --images draft-1/out/keyframes/KF-1B-END.jpg cast/plates/P-OFFICE-DAY.jpg`, then crop to 16:9 from the right (`magick KF-2B.jpg -gravity East -crop 1675x942+0+0 +repage KF-2B.jpg`).
 
 ```
 Image 1 is the ship painting. Image 2 is the office. Change three things. First, replace the sword in the man's raised right fist with a black computer mouse, its cable hanging down to the desk, and close his mouth. Second, replace the painted ship and storm with the real, photographic office in image 2: he stands at his own cubicle, with the sword leaning against the filing cabinet beside him, the brass ship's lantern on the desk, the tankard of pens and the coil of rope, and his monitor shows a video call with a smiling blonde woman and five blank tiles. Third, replace the woman behind his shoulder with a woman in her mid-thirties with dark curly hair tied up, a mustard cardigan and reading glasses pushed up on her head, seated at the next desk and looking at her own screen. The man stays an oil painting exactly as in image 1, with the same brushstrokes, varnish and warm painted light on his face; everything else becomes a real photograph. Keep the framing and the man's position, pose, face and clothes exactly as in image 1. {{LOOK_OFFICE}} Klaus is the only painted thing in the frame. Everything and everyone else is fully photorealistic, like a real photograph, and nobody reacts to him. He casts a real shadow on the real floor.
@@ -411,13 +411,13 @@ Moderation: the version with Anna's reference (A-2026) was refused as "Protected
 
 A painted end frame pins the paint at both ends of the clip. With a start frame only, his face drifted toward photographic in the middle.
 
-`Run: python3 flux.py image KF-2B-END --images out/keyframes/KF-2B.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-2B-END --images draft-1/out/keyframes/KF-2B.jpg`
 
 ```
 Image 1 is the office shot. Change only the painted man: he has lowered his arm, the computer mouse hangs from his hand at his side by its cable, and he has turned his face to look straight into the camera lens, expressionless. He stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure on his face, hands and coat. Keep the office, the desk, the woman at the next desk, the monitor, the framing and the light exactly as in image 1, fully photographic.
 ```
 
-`Run: python3 flux.py video 2B --mode i2v --aspect 16:9 --duration 6 --keyframes out/keyframes/KF-2B.jpg out/keyframes/KF-2B-END.jpg`
+`Run: python3 flux.py --draft draft-1 video 2B --mode i2v --aspect 16:9 --duration 6 --keyframes draft-1/out/keyframes/KF-2B.jpg draft-1/out/keyframes/KF-2B-END.jpg`
 
 ```
 Core summary: A pirate who is a living oil painting stands in a real modern office holding a computer mouse in the air like a sword, until a colleague unmutes him; then he looks into the camera.
@@ -440,7 +440,7 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 Sabine carries on. Same keyframe as 2A.
 
-`Run: python3 flux.py video 2C --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-2A-CALL.jpg`
+`Run: python3 flux.py --draft draft-1 video 2C --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-2A-CALL.jpg`
 
 ```
 Core summary: A cheerful HR manager on a video call brightens and launches into corporate jargon.
@@ -466,13 +466,13 @@ The edit cuts to T1 on "Hostile acquisitions?", then to 3B, then snaps back to 3
 
 **KF-3A · 16:9 · image 1 = K-02, image 2 = P-BREAK · redo, painted Klaus**
 
-`Run: python3 flux.py image KF-3A --aspect 16:9 --images out/characters/K-02.jpg out/plates/P-BREAK.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-3A --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-BREAK.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. A documentary interview shot of Klaus from image 1 seated in the chair in image 2, facing just off camera, holding a real white coffee mug printed with "HANSA GLOBAL" in his painted hands. The poster reading "Together, we achieve more." is visible above his head and the glass wall to the executive floor is on the right. Medium shot. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 ```
 
-`Run: python3 flux.py video 3A --mode i2v --aspect 16:9 --duration 10 --keyframes out/keyframes/KF-3A.jpg`
+`Run: python3 flux.py --draft draft-1 video 3A --mode i2v --aspect 16:9 --duration 10 --keyframes draft-1/out/keyframes/KF-3A.jpg`
 
 ```
 Core summary: A deadpan documentary interview with a pirate who is a living oil painting and works in a real modern office.
@@ -497,19 +497,19 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 ### T1 · image-to-video · 16:9 · 5 s · keyframes KF-3A at start, KF-T1-END at end
 
-**v7 retake.** The start keyframe is KF-3A, 3A's first frame, but the edit leaves 3A at 6.5 s, where his head and mug have moved, so the cut snaps (the trailer dissolves over it for now). Fix: grab 3A at 6.5 s (`ffmpeg -ss 6.5 -i out/video/3A.mp4 -frames:v 1 out/keyframes/KF-T1-START.jpg`), use it as the start keyframe, and rebuild KF-T1-END as an edit of it.
+**v7 retake.** The start keyframe is KF-3A, 3A's first frame, but the edit leaves 3A at 6.5 s, where his head and mug have moved, so the cut snaps (the trailer dissolves over it for now). Fix: grab 3A at 6.5 s (`ffmpeg -ss 6.5 -i draft-1/out/video/3A.mp4 -frames:v 1 draft-1/out/keyframes/KF-T1-START.jpg`), use it as the start keyframe, and rebuild KF-T1-END as an edit of it.
 
 The first time the paint spreads. Plays on "Hostile acquisitions?" and cuts straight into 3B, where the edit opens the frame to 21:9.
 
 **KF-T1-END · edit of KF-3A · image 2 = P-DECK**
 
-`Run: python3 flux.py image KF-T1-END --images out/keyframes/KF-3A.jpg out/plates/P-DECK.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-T1-END --images draft-1/out/keyframes/KF-3A.jpg cast/plates/P-DECK.jpg`
 
 ```
 Image 1 is the interview. Image 2 is the ship's deck. Repaint the whole of image 1 as an Old Master oil painting, in the same style as the man. The walls of the break room are dissolving into painted smoke, sails and rigging like those in image 2; the poster has become a torn sail, and the mug in his hands is now a pewter tankard. Keep the man's position, pose and face exactly as in image 1. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video T1 --mode i2v --aspect 16:9 --duration 5 --keyframes out/keyframes/KF-3A.jpg out/keyframes/KF-T1-END.jpg`
+`Run: python3 flux.py --draft draft-1 video T1 --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-3A.jpg draft-1/out/keyframes/KF-T1-END.jpg`
 
 ```
 Core summary: In a real break room, the oil paint of a painted pirate spreads out from him until the whole room becomes a painting of a ship in battle.
@@ -528,13 +528,13 @@ Style: Starts as photographic office footage. {{LOOK_OFFICE}} Ends as a painting
 
 **KF-3B · 21:9 · image 1 = K-02, image 2 = V-1400, image 3 = F-1400 · redo, painted**
 
-`Run: python3 flux.py image KF-3B --aspect 21:9 --images out/characters/K-02.jpg out/characters/V-1400.jpg out/characters/F-1400.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-3B --aspect 21:9 --images cast/characters/K-02.jpg cast/characters/V-1400.jpg cast/characters/F-1400.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is Voss. Image 3 is Felix. A wide shot across the deck of a single-masted medieval Hanseatic cog in daylight, thick smoke drifting. Klaus from image 1 swings in on a rope at the centre of the frame, sword in hand, with a dozen hooded sailors climbing over the rail behind him and grappling hooks in the air. In the right foreground Voss from image 2 clutches an iron-bound strongbox to his chest, terrified. Behind Voss, Felix from image 3 crouches behind a barrel, clutching his oversized feathered hat. No blood. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 3B --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-3B.jpg`
+`Run: python3 flux.py --draft draft-1 video 3B --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-3B.jpg`
 
 ```
 Core summary: Pirates board a merchant ship through smoke while a terrified merchant clutches his strongbox and his son hides.
@@ -554,7 +554,7 @@ Style: {{LOOK_1400}}
 
 **KF-4A-1 · 16:9 · image 1 = V-2026, image 2 = P-BOARD**
 
-`Run: python3 flux.py image KF-4A-1 --aspect 16:9 --images out/characters/V-2026.jpg out/plates/P-BOARD.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4A-1 --aspect 16:9 --images cast/characters/V-2026.jpg cast/plates/P-BOARD.jpg`
 
 ```
 Image 1 is Voss. Image 2 is the setting. Voss from image 1 stands beside the wall screen in the boardroom in image 2, holding a slide clicker, facing a table of seated executives seen from behind. The screen shows a clean white corporate slide with "RECORD PROFITS" in large navy letters and "€2.4 BILLION" below it. Medium wide shot. {{LOOK_OFFICE}}
@@ -562,13 +562,13 @@ Image 1 is Voss. Image 2 is the setting. Voss from image 1 stands beside the wal
 
 **KF-4A-2 · edit of KF-4A-1**
 
-`Run: python3 flux.py image KF-4A-2 --images out/keyframes/KF-4A-1.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4A-2 --images draft-1/out/keyframes/KF-4A-1.jpg`
 
 ```
 Image 1 is the boardroom shot. Change only the text on the wall screen so that it reads "WORKFORCE OPTIMIZATION" in the same font, colour and position. Keep the rest of the image unchanged.
 ```
 
-`Run: python3 flux.py video 4A --mode i2v --aspect 16:9 --duration 10 --keyframes out/keyframes/KF-4A-1.jpg@0 out/keyframes/KF-4A-2.jpg@6`
+`Run: python3 flux.py --draft draft-1 video 4A --mode i2v --aspect 16:9 --duration 10 --keyframes draft-1/out/keyframes/KF-4A-1.jpg@0 draft-1/out/keyframes/KF-4A-2.jpg@6`
 
 ```
 Core summary: A chief executive presents record profits, takes polite applause, then clicks to a slide about job cuts.
@@ -594,13 +594,13 @@ Style: {{LOOK_OFFICE}}
 
 **KF-4B · 16:9 · image 1 = K-02, image 2 = V-2026, image 3 = P-BOARD**
 
-`Run: python3 flux.py image KF-4B --aspect 16:9 --images out/characters/K-02.jpg out/characters/V-2026.jpg out/plates/P-BOARD.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4B --aspect 16:9 --images cast/characters/K-02.jpg cast/characters/V-2026.jpg cast/plates/P-BOARD.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is Voss. Image 3 is the setting. In the boardroom in image 3, Klaus from image 1 sits at the near end of the long table in the left foreground, his hand raised like a schoolboy, his face turned three-quarters toward the camera. Voss from image 2 stands at the far end of the table on the right, facing him, his face clearly visible. Executives in suits sit between them and stare at their notepads. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 ```
 
-`Run: python3 flux.py video 4B --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-4B.jpg`
+`Run: python3 flux.py --draft draft-1 video 4B --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-4B.jpg`
 
 ```
 Core summary: A pirate with his hand raised sincerely questions a chief executive about job cuts, and the executive answers with one smug word.
@@ -628,13 +628,13 @@ The edit plays the line, cuts to 4D, then returns for the sip.
 
 **KF-4C · 16:9 · image 1 = V-2026, image 2 = P-BOARD**
 
-`Run: python3 flux.py image KF-4C --aspect 16:9 --images out/characters/V-2026.jpg out/plates/P-BOARD.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4C --aspect 16:9 --images cast/characters/V-2026.jpg cast/plates/P-BOARD.jpg`
 
 ```
 Image 1 is Voss. Image 2 is the setting. A medium close-up of Voss from image 1 standing at the far end of the table in the boardroom in image 2, one hand resting on a chair back, a glass of water on the table beside him, a thin smile, looking toward the left of the frame. The glass wall and the harbour are behind him. {{LOOK_OFFICE}}
 ```
 
-`Run: python3 flux.py video 4C --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-4C.jpg`
+`Run: python3 flux.py --draft draft-1 video 4C --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-4C.jpg`
 
 ```
 Core summary: A chief executive answers a hard question with a smooth euphemism, then takes a slow sip of water without looking away.
@@ -659,13 +659,13 @@ Style: {{LOOK_OFFICE}}
 
 **KF-4D · 16:9 · image 1 = K-02, image 2 = P-BOARD**
 
-`Run: python3 flux.py image KF-4D --aspect 16:9 --images out/characters/K-02.jpg out/plates/P-BOARD.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4D --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-BOARD.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. A medium close-up of Klaus from image 1 seated at the near end of the long table in the boardroom in image 2, hands folded on the table, looking toward the right of the frame. Blurred executives beside him. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 ```
 
-`Run: python3 flux.py video 4D --mode i2v --aspect 16:9 --duration 5 --keyframes out/keyframes/KF-4D.jpg`
+`Run: python3 flux.py --draft draft-1 video 4D --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-4D.jpg`
 
 ```
 Core summary: A pirate asks a chief executive a two-word question and waits.
@@ -689,7 +689,7 @@ Make KF-4E-2 first; KF-4E-1 is an edit of it.
 
 **KF-4E-2 · 16:9 · image 1 = V-2026, image 2 = F-2026, image 3 = P-OFFICE-DAY**
 
-`Run: python3 flux.py image KF-4E-2 --aspect 16:9 --images out/characters/V-2026.jpg out/characters/F-2026.jpg out/plates/P-OFFICE-DAY.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4E-2 --aspect 16:9 --images cast/characters/V-2026.jpg cast/characters/F-2026.jpg cast/plates/P-OFFICE-DAY.jpg`
 
 ```
 Image 1 is Voss. Image 2 is Felix. Image 3 is the setting. In the office in image 3, Voss from image 1 shakes hands with Felix from image 2 in the aisle between the cubicles, their clasped hands in the centre of the frame, both faces clearly visible. Voss faces the room with a thin smile. Felix grins broadly. Office workers stand at their desks around them, unsure whether to clap. Medium wide shot. {{LOOK_OFFICE}}
@@ -697,13 +697,13 @@ Image 1 is Voss. Image 2 is Felix. Image 3 is the setting. In the office in imag
 
 **KF-4E-1 · edit of KF-4E-2**
 
-`Run: python3 flux.py image KF-4E-1 --images out/keyframes/KF-4E-2.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4E-1 --images draft-1/out/keyframes/KF-4E-2.jpg`
 
 ```
 Image 1 is the handshake. Show a tight close-up of the two clasped hands from image 1 filling the centre of the frame: on the left the older hand with a navy suit cuff and white shirt cuff, on the right the younger hand with a slim grey suit cuff. The office behind them is out of focus. Keep the cuffs, the grip and the lighting from image 1.
 ```
 
-`Run: python3 flux.py video 4E --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-4E-1.jpg out/keyframes/KF-4E-2.jpg`
+`Run: python3 flux.py --draft draft-1 video 4E --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-4E-1.jpg draft-1/out/keyframes/KF-4E-2.jpg`
 
 ```
 Core summary: A handshake in close-up widens to show a chief executive introducing a very young, very pleased new executive to the office.
@@ -729,7 +729,7 @@ Style: {{LOOK_OFFICE}}
 
 **KF-4F-BASE · 16:9 · image 1 = K-02, image 2 = P-OFFICE-DAY · done**
 
-`Run: python3 flux.py image KF-4F-BASE --aspect 16:9 --images out/characters/K-02.jpg out/plates/P-OFFICE-DAY.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4F-BASE --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-OFFICE-DAY.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. In the office in image 2, Klaus from image 1 stands behind a cubicle wall with his arms folded, looking off to the right at something across the room. Medium shot, his face clearly visible. He stays an Old Master oil painting exactly as in image 1, with thick brushstrokes and amber varnish; the office is fully photographic.
@@ -737,13 +737,13 @@ Image 1 is Klaus. Image 2 is the setting. In the office in image 2, Klaus from i
 
 **KF-4F · edit of KF-4F-BASE · image 2 = A-2026 · done**
 
-`Run: python3 flux.py image KF-4F --images out/keyframes/KF-4F-BASE.jpg out/characters/A-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-4F --images draft-1/out/keyframes/KF-4F-BASE.jpg cast/characters/A-2026.jpg`
 
 ```
 Image 1 is the office shot with the painted man. Image 2 is a woman in a mustard cardigan. Add the woman from image 2 standing beside the man behind the cubicle wall, holding a folder. Both of them are seen in profile, looking off to the right at something across the room, neither facing the camera. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes; the woman and the office are fully photographic. Keep the framing and the office exactly as in image 1. Exactly one woman.
 ```
 
-`Run: python3 flux.py video 4F --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-4F.jpg`
+`Run: python3 flux.py --draft draft-1 video 4F --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-4F.jpg`
 
 ```
 Core summary: Two colleagues watch an announcement across the office and comment under their breath.
@@ -773,7 +773,7 @@ The edit plays Anna's line, cuts to 5B, then returns for the look and "Eleven."
 
 **KF-5A-BASE · 16:9 · image 1 = K-02, image 2 = P-OFFICE-NIGHT · two-step**
 
-`Run: python3 flux.py image KF-5A-BASE --aspect 16:9 --images out/characters/K-02.jpg out/plates/P-OFFICE-NIGHT.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5A-BASE --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-OFFICE-NIGHT.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. In the dark office in image 2, Klaus from image 1 sits at his desk in the flickering pool of light from the brass ship's lantern, looking down at the desk, with room beside the desk on the right for a second person. Medium shot. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
@@ -781,13 +781,13 @@ Image 1 is Klaus. Image 2 is the setting. In the dark office in image 2, Klaus f
 
 **KF-5A · edit of KF-5A-BASE · image 2 = A-2026**
 
-`Run: python3 flux.py image KF-5A --images out/keyframes/KF-5A-BASE.jpg out/characters/A-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5A --images draft-1/out/keyframes/KF-5A-BASE.jpg cast/characters/A-2026.jpg`
 
 ```
 Image 1 is the night office with the painted man. Image 2 is a woman in a mustard cardigan. Add the woman from image 2 standing beside his desk on the right, laying a printed list of names on the desk, seen in three-quarter profile looking down at the list, her face lit by the lantern. Exactly one woman. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes and amber varnish; the new people and the room are fully photographic. Keep the framing and the room exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 5A --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-5A.jpg`
+`Run: python3 flux.py --draft draft-1 video 5A --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-5A.jpg`
 
 ```
 Core summary: Late at night an accountant shows a pirate the list of colleagues being laid off, and he finds her name on it.
@@ -814,13 +814,13 @@ Insert. No dialogue.
 
 **KF-5B · 16:9 · image 1 = K-02**
 
-`Run: python3 flux.py image KF-5B --aspect 16:9 --images out/characters/K-02.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5B --aspect 16:9 --images cast/characters/K-02.jpg`
 
 ```
 Image 1 is Klaus, for his hand and sleeve. A top-down close-up of a real printed A4 page on a desk under the warm, flickering light of a ship's lantern at night. At the top of the page, in bold type: "WORKFORCE OPTIMIZATION — PHASE 1". Below it a typed list of eleven names, one per line: "JÜRGEN BRANDT\nPETRA KOCH\nMEHMET YILDIZ\nANNA WEBER\nTHOMAS KRÜGER\nLENA HOFFMANN\nDIETER SCHULZ\nAYLIN DEMIR\nMARKUS BECK\nSVENJA LANGE\nOLAF PETERSEN". A man's weathered forefinger in an oxblood wool sleeve, as in image 1, rests on the first name. The hand and sleeve are painted in thick oil paint with visible brushstrokes; the page, the type and the desk are a real photograph. {{LOOK_OFFICE}}
 ```
 
-`Run: python3 flux.py video 5B --mode i2v --aspect 16:9 --duration 5 --keyframes out/keyframes/KF-5B.jpg`
+`Run: python3 flux.py --draft draft-1 video 5B --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-5B.jpg`
 
 ```
 Core summary: A finger runs down a list of names and stops on one.
@@ -841,7 +841,7 @@ The paint spreads from his finger across the list. Cut on "Eleven." into this, t
 
 **KF-5B-END · edit of KF-5B**
 
-`Run: python3 flux.py image KF-5B-END --images out/keyframes/KF-5B.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5B-END --images draft-1/out/keyframes/KF-5B.jpg`
 
 ```
 Image 1 is the list. Change only the finger: it now rests on the name "ANNA WEBER". Keep the page, every name, the painted hand, the light and the framing exactly as in image 1.
@@ -849,13 +849,13 @@ Image 1 is the list. Change only the finger: it now rests on the name "ANNA WEBE
 
 **KF-T2-END · edit of KF-5B-END · image 2 = P-QUARTERS**
 
-`Run: python3 flux.py image KF-T2-END --images out/keyframes/KF-5B-END.jpg out/plates/P-QUARTERS.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-T2-END --images draft-1/out/keyframes/KF-5B-END.jpg cast/plates/P-QUARTERS.jpg`
 
 ```
 Image 1 is the list. Image 2 is the captain's cabin. Repaint the whole of image 1 as an Old Master oil painting. The paper has become the dark wooden table from image 2, the lines of type have become a row of small gold coins in equal piles, and the painted finger now rests on one coin where the name "ANNA WEBER" was. Candlelight instead of the lantern. Keep the framing, the top-down angle and the hand exactly as in image 1. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video T2 --mode i2v --aspect 16:9 --duration 5 --keyframes out/keyframes/KF-5B-END.jpg out/keyframes/KF-T2-END.jpg`
+`Run: python3 flux.py --draft draft-1 video T2 --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-5B-END.jpg draft-1/out/keyframes/KF-T2-END.jpg`
 
 ```
 Core summary: A painted finger rests on a real printed list; the paint spreads across the page until the names become piles of gold coins on a painted table.
@@ -877,7 +877,7 @@ Hands only. Klaus's voiceover plays where it is generated. T2 leads into it.
 
 **KF-5C · 21:9 · image 1 = P-QUARTERS · redo, painted**
 
-`Run: python3 flux.py image KF-5C --aspect 21:9 --images out/plates/P-QUARTERS.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5C --aspect 21:9 --images cast/plates/P-QUARTERS.jpg`
 
 ```
 Image 1 is the setting. A close shot of the wooden table in the cabin in image 1, lit by candles. An open iron-bound chest full of gold coins sits at the left of the frame. A man's weathered hands in oxblood wool sleeves rest on the table beside small equal piles of coins. No faces. {{LOOK_1400}}
@@ -885,13 +885,13 @@ Image 1 is the setting. A close shot of the wooden table in the cabin in image 1
 
 **KF-5C-END · edit of KF-5C · redo, painted**
 
-`Run: python3 flux.py image KF-5C-END --images out/keyframes/KF-5C.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-5C-END --images draft-1/out/keyframes/KF-5C.jpg`
 
 ```
 Image 1 is the table shot. Change only the hands: the man's right hand now presses a single gold coin into the small open palm of a ship's boy, whose hand enters from the right, in the exact centre of the frame. Keep the table, the chest, the piles of coins and the candlelight from image 1 exactly. No faces.
 ```
 
-`Run: python3 flux.py video 5C --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-5C.jpg out/keyframes/KF-5C-END.jpg`
+`Run: python3 flux.py --draft draft-1 video 5C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-5C.jpg draft-1/out/keyframes/KF-5C-END.jpg`
 
 ```
 Core summary: A captain shares out gold in exactly equal piles and presses a coin into a ship's boy's hand.
@@ -915,13 +915,13 @@ The 1400 shots are 21:9; the HR office is still 16:9.
 
 **KF-6A · 21:9 · image 1 = K-02, image 2 = E-1400, image 3 = P-SQUARE · redo, painted**
 
-`Run: python3 flux.py image KF-6A --aspect 21:9 --images out/characters/K-02.jpg out/characters/E-1400.jpg out/plates/P-SQUARE.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-6A --aspect 21:9 --images cast/characters/K-02.jpg cast/characters/E-1400.jpg cast/plates/P-SQUARE.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the crew of eleven. Image 3 is the setting. The square in image 3 at dawn, with a silent crowd held back at the edges of the frame. On the platform stands Klaus from image 1, a tall silhouette in a long coat against the rising sun. In the open foreground below the platform, the eleven sailors from image 2 stand in a single line running from the platform toward the camera: exactly eleven people, clearly separate and countable, the woman in the headscarf first and nearest the platform. Across the planks at Klaus's feet lies the long shadow of a hooded figure leaning on a long sword; the figure itself is out of frame. No blood. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 6A --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-6A.jpg`
+`Run: python3 flux.py --draft draft-1 video 6A --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-6A.jpg`
 
 ```
 Core summary: A condemned captain stands in silhouette before a silent crowd at dawn, his crew lined up below him.
@@ -940,13 +940,13 @@ Style: {{LOOK_1400}}
 
 The version made from S-1400 was refused as "Protected Content" twice. This one paints Sabine into the square, starting from her modern sheet.
 
-`Run: python3 flux.py image KF-6B --aspect 21:9 --images out/characters/S-2026.jpg out/plates/P-SQUARE.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-6B --aspect 21:9 --images cast/characters/S-2026.jpg cast/plates/P-SQUARE.jpg`
 
 ```
 Image 1 is a woman. Image 2 is the setting. Paint the woman from image 1 as an Old Master oil portrait standing in the harbour square in image 2 at dawn: she now wears a grey medieval council robe with her blonde hair tucked under a white linen coif, and holds an unrolled parchment at chest height, smiling warmly. Medium shot, slightly off-centre, the platform and the crowd soft behind her. Thick brushstrokes, amber varnish, warm dawn light. Keep her face and smile from image 1.
 ```
 
-`Run: python3 flux.py video 6B --mode i2v --aspect 21:9 --duration 8 --keyframes out/keyframes/KF-6B.jpg`
+`Run: python3 flux.py --draft draft-1 video 6B --mode i2v --aspect 21:9 --duration 8 --keyframes draft-1/out/keyframes/KF-6B.jpg`
 
 ```
 Core summary: A smiling council official announces a condemned man's single mercy as if it were good news.
@@ -969,13 +969,13 @@ Style: {{LOOK_1400}}
 
 Built from Sabine's webcam frame: the edit of KF-6B and a fresh composition were both refused. The framing still matches 6B (her face in the centre), so the match cut holds.
 
-`Run: python3 flux.py image KF-6C --aspect 21:9 --images out/keyframes/KF-2A.jpg`, then crop to 16:9 in the centre (`magick KF-6C.jpg -gravity center -crop 1675x942+0+0 +repage KF-6C.jpg`).
+`Run: python3 flux.py --draft draft-1 image KF-6C --aspect 21:9 --images draft-1/out/keyframes/KF-2A.jpg`, then crop to 16:9 in the centre (`magick KF-6C.jpg -gravity center -crop 1675x942+0+0 +repage KF-6C.jpg`).
 
 ```
 Image 1 is Sabine on a webcam. Show the same woman, with the same face, hair, pink blazer and warm smile, in a wider frontal shot in the exact centre of the frame, seated behind a tidy white desk in a small human resources office, with a framed print of a sunrise and a potted plant on the wall behind her. She holds a single printed letter flat on the desk with both hands. Photorealistic documentary footage, neutral office light.
 ```
 
-`Run: python3 flux.py video 6C --mode i2v --aspect 16:9 --duration 6 --keyframes out/keyframes/KF-6C.jpg`
+`Run: python3 flux.py --draft draft-1 video 6C --mode i2v --aspect 16:9 --duration 6 --keyframes draft-1/out/keyframes/KF-6C.jpg`
 
 ```
 Core summary: A smiling HR manager slides a letter across the desk and offers an exit package.
@@ -999,7 +999,7 @@ Style: {{LOOK_OFFICE}}
 
 **KF-6D-1-BASE · 16:9 · image 1 = K-02, image 2 = P-HR · two-step**
 
-`Run: python3 flux.py image KF-6D-1-BASE --aspect 16:9 --images out/characters/K-02.jpg out/plates/P-HR.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-6D-1-BASE --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-HR.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. A frontal medium shot of Klaus from image 1 seated in the visitor's chair in image 2, in the centre of the frame, looking down at a single printed letter on the desk in front of him. The corridor behind the glass wall is empty. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
@@ -1007,7 +1007,7 @@ Image 1 is Klaus. Image 2 is the setting. A frontal medium shot of Klaus from im
 
 **KF-6D-1 · edit of KF-6D-1-BASE · image 2 = E-2026**
 
-`Run: python3 flux.py image KF-6D-1 --images out/keyframes/KF-6D-1-BASE.jpg out/characters/E-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-6D-1 --images draft-1/out/keyframes/KF-6D-1-BASE.jpg cast/characters/E-2026.jpg`
 
 ```
 Image 1 is the HR office with the painted man. Image 2 is a group of eleven office workers. Add the eleven office workers from image 2 standing in a line in the corridor behind the glass wall, small in the frame, holding cardboard boxes and watching. The woman in the mustard cardigan stands nearest the glass. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes and amber varnish; the new people and the room are fully photographic. Keep the framing and the room exactly as in image 1.
@@ -1015,13 +1015,13 @@ Image 1 is the HR office with the painted man. Image 2 is a group of eleven offi
 
 **KF-6D-2 · edit of KF-6D-1**
 
-`Run: python3 flux.py image KF-6D-2 --images out/keyframes/KF-6D-1.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-6D-2 --images draft-1/out/keyframes/KF-6D-1.jpg`
 
 ```
 Image 1 is the seated shot. Change only the man in the chair and the letter: he now leans forward with his right hand flat on the letter, pushing it across the desk toward the camera, and looks straight into the lens. Keep the room, the camera position, his face and clothes, and the people behind the glass exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 6D --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-6D-1.jpg out/keyframes/KF-6D-2.jpg`
+`Run: python3 flux.py --draft draft-1 video 6D --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-6D-1.jpg draft-1/out/keyframes/KF-6D-2.jpg`
 
 ```
 Core summary: A pirate reads an exit offer, asks about his crew, gets no answer, looks back at them through the glass and pushes the letter back.
@@ -1050,7 +1050,7 @@ Shown cropped to 16:9 until "a mutiny", then opened to full width in the edit. K
 
 **KF-7A-BASE · 21:9 · image 1 = K-02, image 2 = P-BREAK-NIGHT · two-step**
 
-`Run: python3 flux.py image KF-7A-BASE --aspect 21:9 --images out/characters/K-02.jpg out/plates/P-BREAK-NIGHT.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-7A-BASE --aspect 21:9 --images cast/characters/K-02.jpg cast/plates/P-BREAK-NIGHT.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. In the dim break room in image 2 at night, Klaus from image 1 stands at the whiteboard with the org chart in the middle third of the frame, half turned toward the room, studying it like a sea chart. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
@@ -1058,13 +1058,13 @@ Image 1 is Klaus. Image 2 is the setting. In the dim break room in image 2 at ni
 
 **KF-7A · edit of KF-7A-BASE · image 2 = E-2026**
 
-`Run: python3 flux.py image KF-7A --images out/keyframes/KF-7A-BASE.jpg out/characters/E-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-7A --images draft-1/out/keyframes/KF-7A-BASE.jpg cast/characters/E-2026.jpg`
 
 ```
 Image 1 is the break room with the painted man. Image 2 is a group of eleven office workers. Add the eleven office workers from image 2 standing around the room holding coffee mugs, tired, most of them seen from the side or behind. The woman in the mustard cardigan stands closest to him, in three-quarter profile, looking at the whiteboard. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes and amber varnish; the new people and the room are fully photographic. Keep the framing and the room exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 7A --mode i2v --aspect 21:9 --duration 6 --keyframes out/keyframes/KF-7A.jpg`
+`Run: python3 flux.py --draft draft-1 video 7A --mode i2v --aspect 21:9 --duration 6 --keyframes draft-1/out/keyframes/KF-7A.jpg`
 
 ```
 Core summary: A tired accountant asks a pirate if he means a formal complaint, and he turns from the org chart and proposes a mutiny.
@@ -1091,13 +1091,13 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 **KF-8A · 21:9 · text-to-image · done; came back 16:9, cropped to 21:9 in the centre (8B, 8C, 8D too)**
 
-`Run: python3 flux.py image KF-8A --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image KF-8A --aspect 21:9`
 
 ```
 A fleet of medieval cogs seen head-on at dawn, arranged in even ranks receding to the horizon like a grid. On every ship a square sail is halfway up its mast. Perfectly symmetrical composition, vanishing point in the centre. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 8A --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8A.jpg`
+`Run: python3 flux.py --draft draft-1 video 8A --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8A.jpg`
 
 ```
 Core summary: A pirate fleet raises its sails as one.
@@ -1114,13 +1114,13 @@ Style: {{LOOK_1400}}
 
 **KF-8B · edit of KF-8A · image 2 = P-OFFICE-DAY · redo after KF-8A**
 
-`Run: python3 flux.py image KF-8B --images out/keyframes/KF-8A.jpg out/plates/P-OFFICE-DAY.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8B --images draft-1/out/keyframes/KF-8A.jpg cast/plates/P-OFFICE-DAY.jpg`
 
 ```
 Image 1 is the fleet. Image 2 is the office. Replace every ship with a grey office cubicle from image 2 and every half-raised sail with an office worker halfway out of their chair. Replace the sea with beige carpet and the sky with a ceiling of fluorescent panels. Add low amber sunlight from the left. Image 1 is a painting; render the result as a real photograph. Keep the composition, vanishing point, spacing and horizon line of image 1 exactly.
 ```
 
-`Run: python3 flux.py video 8B --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8B.jpg`
+`Run: python3 flux.py --draft draft-1 video 8B --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8B.jpg`
 
 ```
 Core summary: An entire office stands up at the same moment.
@@ -1137,13 +1137,13 @@ Style: {{LOOK_EPIC}}
 
 **KF-8C · 21:9 · text-to-image · redo, painted**
 
-`Run: python3 flux.py image KF-8C --aspect 21:9`
+`Run: python3 flux.py --draft draft-1 image KF-8C --aspect 21:9`
 
 ```
 The massive iron-studded wooden gates of a medieval harbour fortress, seen head-on and perfectly symmetrical, closed, with a thin line of bright light down the central seam. Torches on both sides. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 8C --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8C.jpg`
+`Run: python3 flux.py --draft draft-1 video 8C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8C.jpg`
 
 ```
 Core summary: Fortress gates grind open.
@@ -1160,13 +1160,13 @@ Style: {{LOOK_1400}}
 
 **KF-8D · edit of KF-8C · redo after KF-8C**
 
-`Run: python3 flux.py image KF-8D --images out/keyframes/KF-8C.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8D --images draft-1/out/keyframes/KF-8C.jpg`
 
 ```
 Image 1 is the gates. Replace the wooden gates with tall brushed-steel executive elevator doors set in a marble wall, and replace the torches with two wall lights. Image 1 is a painting; render the result as a real photograph. Keep the framing, the symmetry and the bright central seam of image 1 exactly.
 ```
 
-`Run: python3 flux.py video 8D --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8D.jpg`
+`Run: python3 flux.py --draft draft-1 video 8D --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8D.jpg`
 
 ```
 Core summary: Executive elevator doors slide open and a painted sea pours out across a real marble floor.
@@ -1185,13 +1185,13 @@ Style: {{LOOK_EPIC}}
 
 **KF-8E · 21:9 · image 1 = K-02, image 2 = E-1400, image 3 = P-DECK · redo, painted**
 
-`Run: python3 flux.py image KF-8E --aspect 21:9 --images out/characters/K-02.jpg out/characters/E-1400.jpg out/plates/P-DECK.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8E --aspect 21:9 --images cast/characters/K-02.jpg cast/characters/E-1400.jpg cast/plates/P-DECK.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the crew of eleven. Image 3 is the setting. A low-angle symmetrical shot down the centre of the deck in image 3. Klaus from image 1 strides straight toward the camera in the centre of the frame. The woman in the headscarf from image 2 walks at his right shoulder, and the other ten sailors follow in a V formation behind them. Smoke and wind, coats and hair blowing. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 8E --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8E.jpg`
+`Run: python3 flux.py --draft draft-1 video 8E --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8E.jpg`
 
 ```
 Core summary: A pirate captain leads his crew across the deck toward the camera.
@@ -1211,7 +1211,7 @@ Style: {{LOOK_1400}}
 
 **KF-8F · edit of KF-8E · image 2 = E-2026, image 3 = P-CORRIDOR**
 
-`Run: python3 flux.py image KF-8F --images out/keyframes/KF-8E.jpg out/characters/E-2026.jpg out/plates/P-CORRIDOR.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8F --images draft-1/out/keyframes/KF-8E.jpg cast/characters/E-2026.jpg cast/plates/P-CORRIDOR.jpg`
 
 ```
 Image 1 is the deck shot. Image 2 is the group of eleven office workers. Image 3 is the corridor. Replace the eleven sailors with the eleven office workers from image 2 in the same positions, their lanyards swinging; the woman in the mustard cardigan takes the place of the woman in the headscarf at the man's right shoulder. Replace the ship's deck with the corridor in image 3. The office workers and the corridor are real and photographic. The man in the centre stays an oil painting exactly as he is in image 1. Keep the framing, the low angle and every figure's position and pose from image 1. {{LOOK_EPIC}} {{PAINT_IN_OFFICE}}
@@ -1219,13 +1219,13 @@ Image 1 is the deck shot. Image 2 is the group of eleven office workers. Image 3
 
 **KF-8F-END · edit of KF-8F**
 
-`Run: python3 flux.py image KF-8F-END --images out/keyframes/KF-8F.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8F-END --images draft-1/out/keyframes/KF-8F.jpg`
 
 ```
 Image 1 is the corridor shot. Change only the eleven office workers: they are now painted in the same Old Master oil style as the man in the centre, with thick brushstrokes and warm varnish, still in their office clothes and lanyards. Keep the corridor fully photographic, and keep every person's face, position and pose and the framing exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 8F --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8F.jpg out/keyframes/KF-8F-END.jpg`
+`Run: python3 flux.py --draft draft-1 video 8F --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8F.jpg draft-1/out/keyframes/KF-8F-END.jpg`
 
 ```
 Core summary: A painted pirate leads eleven real office workers down a real executive corridor like a boarding party, and as they follow him they turn into paint too.
@@ -1245,7 +1245,7 @@ Style: {{LOOK_EPIC}} {{PAINT_BLEED}}
 
 A version composing Klaus straight into the hall was refused. Fill the hall first, then add the painted boarding party.
 
-`Run: python3 flux.py image KF-8G-HALL --images out/plates/P-HALL.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8G-HALL --images cast/plates/P-HALL.jpg`
 
 ```
 Image 1 is the conference hall. Fill every seat with shareholders in dark suits, seen from behind, all facing away from the camera toward the back of the hall. The tall double doors at the back stand wide open with bright amber light pouring through. Keep the hall, the podium in the foreground and the framing exactly as in image 1. Photorealistic.
@@ -1253,13 +1253,13 @@ Image 1 is the conference hall. Fill every seat with shareholders in dark suits,
 
 **KF-8G · edit of KF-8G-HALL · image 2 = K-02, image 3 = E-2026 · done**
 
-`Run: python3 flux.py image KF-8G --images out/keyframes/KF-8G-HALL.jpg out/characters/K-02.jpg out/characters/E-2026.jpg`, then crop to 21:9 in the centre.
+`Run: python3 flux.py --draft draft-1 image KF-8G --images draft-1/out/keyframes/KF-8G-HALL.jpg cast/characters/K-02.jpg cast/characters/E-2026.jpg`, then crop to 21:9 in the centre.
 
 ```
 Image 1 is the full conference hall. Image 2 is a painted man. Image 3 is a group of eleven office workers. In the bright open doorway at the back of the hall, add the painted man from image 2 in the centre, and the eleven office workers from image 3 in a group behind him. The man and all eleven are painted as Old Master oil paintings with thick brushstrokes and amber varnish, small in the frame, backlit by the light from the doorway. The hall, the podium and the shareholders stay fully photographic and unchanged. Keep the framing exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 8G --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8G.jpg`
+`Run: python3 flux.py --draft draft-1 video 8G --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8G.jpg`
 
 ```
 Core summary: A painted pirate and his eleven painted office workers walk into a real shareholder meeting.
@@ -1277,7 +1277,7 @@ Style: {{LOOK_EPIC}} {{PAINT_BLEED}}
 
 **KF-8H-1 · 21:9 · image 1 = K-02, image 2 = V-2026, image 3 = P-HALL**
 
-`Run: python3 flux.py image KF-8H-1 --aspect 21:9 --images out/characters/K-02.jpg out/characters/V-2026.jpg out/plates/P-HALL.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8H-1 --aspect 21:9 --images cast/characters/K-02.jpg cast/characters/V-2026.jpg cast/plates/P-HALL.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is Voss. Image 3 is the setting. An over-the-shoulder shot from behind Klaus from image 1, standing in the centre aisle of the hall in image 3, his right arm raised, pointing a slide clicker at the stage. On the stage, small in the frame, Voss from image 2 stands at the podium. Behind Voss the huge screen shows "RECORD PROFITS" in large white letters on navy. Shareholders' heads in the foreground. Klaus is painted; Voss, the hall and the shareholders are fully photographic. {{LOOK_EPIC}} {{PAINT_BLEED}}
@@ -1285,13 +1285,13 @@ Image 1 is Klaus. Image 2 is Voss. Image 3 is the setting. An over-the-shoulder 
 
 **KF-8H-2 · edit of KF-8H-1**
 
-`Run: python3 flux.py image KF-8H-2 --images out/keyframes/KF-8H-1.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8H-2 --images draft-1/out/keyframes/KF-8H-1.jpg`
 
 ```
 Image 1 is the hall shot. Change only the huge screen: it now reads "EQUAL SHARES" in the same font, colour and position, and below the words a long row of identical stacks of gold coins, all exactly the same height, each with a small name label underneath. Keep the rest of the image unchanged.
 ```
 
-`Run: python3 flux.py video 8H --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8H-1.jpg@0 out/keyframes/KF-8H-2.jpg@2.5`
+`Run: python3 flux.py --draft draft-1 video 8H --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8H-1.jpg@0 draft-1/out/keyframes/KF-8H-2.jpg@2.5`
 
 ```
 Core summary: A painted pirate clicks a slide remote, and the giant screen behind a real chief executive changes from record profits to equal shares.
@@ -1314,13 +1314,13 @@ No subtitles or captions. The only text is on the screen, as described.
 
 **KF-8I · 21:9 · image 1 = V-2026, image 2 = P-HALL**
 
-`Run: python3 flux.py image KF-8I --aspect 21:9 --images out/characters/V-2026.jpg out/plates/P-HALL.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8I --aspect 21:9 --images cast/characters/V-2026.jpg cast/plates/P-HALL.jpg`
 
 ```
 Image 1 is Voss. Image 2 is the setting. A medium close-up of Voss from image 1 at the podium in the hall in image 2, both hands on the lectern, a microphone in front of him. Behind him the huge screen glows with "EQUAL SHARES" in large white letters on navy above a row of identical stacks of gold coins, partly out of focus. He stares past the camera, very still. {{LOOK_EPIC}}
 ```
 
-`Run: python3 flux.py video 8I --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8I.jpg`
+`Run: python3 flux.py --draft draft-1 video 8I --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8I.jpg`
 
 ```
 Core summary: A chief executive at a podium says three quiet words into a live microphone.
@@ -1341,7 +1341,7 @@ Style: {{LOOK_EPIC}}
 
 **KF-8J-BASE · 21:9 · image 1 = K-02, image 2 = P-HALL · two-step**
 
-`Run: python3 flux.py image KF-8J-BASE --aspect 21:9 --images out/characters/K-02.jpg out/plates/P-HALL.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8J-BASE --aspect 21:9 --images cast/characters/K-02.jpg cast/plates/P-HALL.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. A medium close-up of Klaus from image 1 standing in the centre aisle of the hall in image 2, looking toward the stage just past the camera, face composed, with room at his right shoulder for a second person. Shareholders blurred behind him. {{LOOK_EPIC}} {{PAINT_IN_OFFICE}}
@@ -1349,13 +1349,13 @@ Image 1 is Klaus. Image 2 is the setting. A medium close-up of Klaus from image 
 
 **KF-8J · edit of KF-8J-BASE · image 2 = A-2026**
 
-`Run: python3 flux.py image KF-8J --images out/keyframes/KF-8J-BASE.jpg out/characters/A-2026.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-8J --images draft-1/out/keyframes/KF-8J-BASE.jpg cast/characters/A-2026.jpg`
 
 ```
 Image 1 is the hall with the painted man. Image 2 is a woman in a mustard cardigan. Add the woman from image 2 at his right shoulder, slightly behind him and out of focus, painted in the same Old Master oil style as the man. The shareholders behind them stay photographic. Keep the painted man and the framing exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 8J --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-8J.jpg`
+`Run: python3 flux.py --draft draft-1 video 8J --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-8J.jpg`
 
 ```
 Core summary: A pirate answers an accusation of piracy with a slow smile.
@@ -1381,13 +1381,13 @@ Three short clips cut together, painted from edge to edge. No dialogue. If BFL m
 
 **KF-9A · 21:9 · image 1 = K-02, image 2 = P-SQUARE**
 
-`Run: python3 flux.py image KF-9A --aspect 21:9 --images out/characters/K-02.jpg out/plates/P-SQUARE.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-9A --aspect 21:9 --images cast/characters/K-02.jpg cast/plates/P-SQUARE.jpg`
 
 ```
 Image 1 is Klaus. Image 2 is the setting. A medium close-up of Klaus from image 1 standing on the platform in the square in image 2 at dawn, low orange sun behind him rim-lighting his hair and beard, wind in his coat. He looks down to the right of the frame, calm. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 9A --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-9A.jpg`
+`Run: python3 flux.py --draft draft-1 video 9A --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-9A.jpg`
 
 ```
 Core summary: A condemned captain looks down at his crew in silence.
@@ -1405,13 +1405,13 @@ Style: {{LOOK_1400}}
 
 **KF-9B · 21:9 · image 1 = A-1400, image 2 = P-SQUARE**
 
-`Run: python3 flux.py image KF-9B --aspect 21:9 --images out/characters/A-1400.jpg out/plates/P-SQUARE.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-9B --aspect 21:9 --images cast/characters/A-1400.jpg cast/plates/P-SQUARE.jpg`
 
 ```
 Image 1 is Anna. Image 2 is the setting. A medium close-up of Anna from image 1 standing at the front of a line of sailors below the platform in the square in image 2 at dawn, looking up toward the top left of the frame. Warm low sunlight on her face. The other sailors behind her are out of focus. {{LOOK_1400}}
 ```
 
-`Run: python3 flux.py video 9B --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-9B.jpg`
+`Run: python3 flux.py --draft draft-1 video 9B --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-9B.jpg`
 
 ```
 Core summary: A first mate looks up at her captain on the platform above her.
@@ -1433,13 +1433,13 @@ Style: {{LOOK_1400}}
 
 Both the shadow version and the plain-planks fallback, composed from K-02 and the plate, were refused. An edit of KF-9A passed. The shadow and the sword are gone, so the step carries the scene on its own.
 
-`Run: python3 flux.py image KF-9C --images out/keyframes/KF-9A.jpg`
+`Run: python3 flux.py --draft draft-1 image KF-9C --images draft-1/out/keyframes/KF-9A.jpg`
 
 ```
 Image 1 is a painting of a man at dawn in a harbour square. Show a new low shot along the wooden planks of the raised platform in image 1: in the centre of the frame only his salt-stained boots and the hem of his oxblood coat, standing still on the planks. The rest of him is out of frame. Dawn light low across the wet planks, the timber houses soft in the background. The same Old Master oil painting style as image 1.
 ```
 
-`Run: python3 flux.py video 9C --mode i2v --aspect 21:9 --duration 5 --keyframes out/keyframes/KF-9C.jpg`
+`Run: python3 flux.py --draft draft-1 video 9C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-9C.jpg`
 
 ```
 Core summary: On a platform at dawn, a man stands still while a figure passes in front of the sun, then calmly takes one step forward.
@@ -1465,7 +1465,7 @@ Style: {{LOOK_1400}}
 
 Same keyframe as 3A.
 
-`Run: python3 flux.py video PT --mode i2v --aspect 16:9 --duration 8 --keyframes out/keyframes/KF-3A.jpg`
+`Run: python3 flux.py --draft draft-1 video PT --mode i2v --aspect 16:9 --duration 8 --keyframes draft-1/out/keyframes/KF-3A.jpg`
 
 ```
 Core summary: A deadpan documentary interview with a pirate who is a living oil painting and works in a real modern office.
@@ -1497,7 +1497,7 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
   - 44 keyframes. New: KF-2A-CALL, KF-T1-END, KF-5B-END, KF-T2-END, KF-8F-END.
   - At about $0.02 each, still under $2.
 - **Keyframes to keep from v5:** KF-2A, KF-4A-1, KF-4A-2, KF-4C, KF-4E-1, KF-4E-2, KF-8B (regenerate if KF-8A changes much).
-- **Redo:** every keyframe with Klaus in it (now from K-02), every 1400 keyframe (now painted), and KF-8H-2 and KF-8I (the coin row on the screen). Move the v5 files to `out/takes/` first so the new ones keep their names.
+- **Redo:** every keyframe with Klaus in it (now from K-02), every 1400 keyframe (now painted), and KF-8H-2 and KF-8I (the coin row on the screen). Move the v5 files to `draft-1/out/takes/` first so the new ones keep their names.
 - **Video:** 37 clips (35 plus the transitions T1 and T2), about 225 seconds requested for about 122 on screen. At about $0.06 a second for drafts, one draft of everything is about $14, before retakes and finals. The existing `1A.draft` and `3A.draft` are photographic and must be redone.
 - **Klaus speaks in 12 clips:** 1A (voiceover), 1B, 2B, 3A, 4B, 4D, 4F, 5A, 5C (voiceover), 6D, 7A, 8J, PT. If his voice drifts between them, convert them to one voice in an audio tool.
 - **Order of work:**
@@ -1507,7 +1507,7 @@ Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 
 ## v7 retake list (not rendered yet)
 
-From the frame audit of `cut/trailer-v6.mp4` (December 2026). Each clip above has a **v7 retake** note with the cause and the fix. The edit already hides what it can (see the comments in `cut/assemble.py`); these need new renders:
+From the frame audit of `draft-1/cut/trailer-v6.mp4` (December 2026). Each clip above has a **v7 retake** note with the cause and the fix. The edit already hides what it can (see the comments in `draft-1/cut/assemble.py`); these need new renders:
 
 | Clip | Why | New keyframes |
 |---|---|---|
@@ -1521,7 +1521,7 @@ From the frame audit of `cut/trailer-v6.mp4` (December 2026). Each clip above ha
 | 9C | Figure and sword pop in | — (same keyframe) |
 | 8F | Bleed reads as mud (optional) | KF-8F-END |
 
-About 55 s of video and 12 keyframes: roughly $7 for two draft takes each, $13 to enhance the kept takes at `fhd`, $2 for keyframes, so about $22. The spend in `out/log.jsonl` is already past `BUDGET_USD` in `flux.py`, so raise it to about $90 first. Afterwards run `python3 cut/assemble.py` and `python3 cut/transitions.py`, and remove any in/out workarounds the new clips no longer need.
+About 55 s of video and 12 keyframes: roughly $7 for two draft takes each, $13 to enhance the kept takes at `fhd`, $2 for keyframes, so about $22. The spend in `log.jsonl` is already past `BUDGET_USD` in `flux.py`, so raise it to about $90 first. Afterwards run `python3 draft-1/cut/assemble.py` and `python3 draft-1/cut/transitions.py`, and remove any in/out workarounds the new clips no longer need.
 
 ## If the paint drifts
 
