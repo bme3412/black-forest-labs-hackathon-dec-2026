@@ -66,6 +66,8 @@ NO_SUBS: No subtitles, no captions, and no on-screen text other than what is des
 
 # Phase A — Risk tests
 
+Phase A's headings carry an `-A` suffix (2C-A, 1C-A, 2A-A, KF-2A-A, KF-2C-A). The scene sections below hold the current prompts under the real names, and phase A's files are kept in `draft-2/out/takes/` as `.r1`.
+
 From `render-plan-v7.md`, phase A (about $8, guard 73). One or two drafts of each risky shot before anything else is built around it. Review each with a frame grab every 0.5 s. If a test passes, its keyframes and take become the real shot.
 
 ### 8F-TEST · A1 · image-to-video · 21:9 · 6 s · the wake turns to paint and the cog rises
@@ -105,11 +107,11 @@ Style: Real aerial footage for the yacht and the sea ahead of it; {{LOOK_1400}} 
 {{NO_SUBS}}
 ```
 
-### 2C · A2 · image-to-video · 16:9 · 6 s · the coffee chug
+### 2C-A · A2 · image-to-video · 16:9 · 6 s · the coffee chug
 
 It tests a performance: one unbroken pull from a litre tankard, with his throat working, while Klaus stays painted in a photographic office. There's no woman in the frame, so it avoids the moderation problem. If the take passes, it is the real 2C.
 
-**KF-2C · 16:9 · image 1 = K-02, image 2 = P-OFFICE-DAY**
+**KF-2C-A · 16:9 · image 1 = K-02, image 2 = P-OFFICE-DAY**
 
 `Run: python3 flux.py image KF-2C --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-OFFICE-DAY.jpg`
 
@@ -117,7 +119,7 @@ It tests a performance: one unbroken pull from a litre tankard, with his throat 
 Image 1 is Klaus. Image 2 is the office. A locked-off medium shot of Klaus from image 1 sitting at the nearest desk in the office of image 2, facing the camera across his monitor, wearing a black office headset over his ears. In his right hand, resting on the desk, is a large pewter tankard full to the brim with black coffee. The brass ship's lantern glows beside his keyboard; the sword leans on the filing cabinet behind him. Klaus stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure on his face, hands and coat. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
 ```
 
-**KF-2C-END · edit of KF-2C**
+**KF-2C-A-END · edit of KF-2C-A**
 
 `Run: python3 flux.py image KF-2C-END --images draft-2/out/keyframes/KF-2C.jpg`
 
@@ -183,7 +185,7 @@ Style: Photorealistic anamorphic widescreen footage. {{PAINT_IN_OFFICE}}
 {{NO_SUBS}}
 ```
 
-### 1C · A4 · image-to-video · 21:9 · 5 s · the matched close-up, part 1
+### 1C-A · A4 · image-to-video · 21:9 · 5 s · the matched close-up, part 1
 
 The API's minimum clip length is 5 s. Take 1 was rendered with a prompt timed for 4 s.
 
@@ -213,9 +215,9 @@ Style: {{LOOK_1400}}
 {{NO_SUBS}}
 ```
 
-### 2A · A4 · image-to-video · 16:9 · 5 s · the matched close-up, part 2: the call tile
+### 2A-A · A4 · image-to-video · 16:9 · 5 s · the matched close-up, part 2: the call tile
 
-**KF-2A · edit of KF-1C-END · 16:9**
+**KF-2A-A · edit of KF-1C-END · 16:9**
 
 Take 1 came out framed by a monitor bezel, and Klaus lost his paint. Take 2 adds the paint lines and "no bezel" to the prompt.
 
@@ -353,6 +355,713 @@ Spent $1.14 of the $5 budget for phase B: 9 stills, including 1 reroll. Each new
 # Part 2 — Clips
 
 _Written scene by scene in phase C, in the order of `render-plan-v7.md`. Every shot is a 5 s minimum. Each clip with Klaus in it has painted start and end keyframes._
+
+## Phase C results (8 Dec)
+
+Every keyframe for draft 2 is done: 58 in `draft-2/out/keyframes/`, including the phase A frames still in use and the T1 frame grab. Phase C cost $8.44 of its $17 budget, Scene 8 included. Every still was checked against its references before any video was rendered. 11 rerolls are in `draft-2/out/takes/`.
+
+**The repeating failure, and its fix:** when someone is added to a crowded frame, the model duplicates them (Klaus in 8A twice, Anna in 9B-END), seats them in the wrong place (Anna in 4M), or leaks paint over the whole frame (8A). These prompts fix it: "add exactly one new person", "there are exactly two people", "only Klaus is painted; everything else keeps image 1's colours", and saying exactly where the person sits.
+
+**Known small flaws:** KF-2B shows Anna at her own keyboard, not yet reaching, so the reach is left to the video. KF-2C-END has the tankard upright. KF-9D puts Anna on the sofa beside Felix. KF-INS-9's figures are in dollars, which the edit can cover. KF-8F-END paints the whole frame amber.
+
+**API limit:** at most 8 jobs at a time per endpoint. More return 429 and aren't charged.
+
+## Scene 1 — The legend · 21:9
+
+1A and 1B are reused from draft 1. The edit cuts 1B before Klaus shouts, so the shout plays in 1C's close-up. Draft 1's 1A voice-over is replaced in the edit.
+
+### 1C · image-to-video · 21:9 · 5 s · keyframe KF-1C-END
+
+Phase A showed that a push-in asked for inside a clip becomes a hard cut, so 1C is the close-up only, starting from KF-1C-END (phase A). Its last frame is the match into 2A.
+
+`Run: python3 flux.py video 1C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-1C-END.jpg`
+
+```
+Core summary: In a storm at sea, a painted pirate captain roars the start of a rousing speech to his crew, in a tight close-up.
+Scene: The bow of a medieval cog at night in a storm, 1400. Tight close-up, locked off, one continuous take, no cuts.
+Subjects: {{KLAUS}}
+Beat 1 [0.0s-5.0s]: Close-up of Klaus's face, rain streaming down it. He shouts at full voice with total conviction, eyes blazing. His last word is cut off abruptly.
+Audio:
+Beat 1: Klaus shouts at full voice, "Hear me, all of you! Today, we—"
+Ambience: storm wind, rain on timber, waves slamming the hull.
+{{V_KLAUS}}
+{{NO_MUSIC}}
+Style: {{LOOK_1400}}
+{{NO_SUBS}}
+```
+
+## Scene 2 — The office · 16:9
+
+A video-call window (a red muted-microphone icon on Klaus's tile, Sabine's tile) is added to 2A and 2E in the edit. The HAMBURG title card is also added in the edit.
+
+### 2A · image-to-video · 16:9 · 5 s · keyframe KF-2A
+
+**KF-2A · edit of KF-1C-END · 16:9 · take 3**
+
+Phase A's take 2 passed but had garbled whiteboard text and a painted left wall. This take asks for a blank whiteboard and a photographic room.
+
+`Run: python3 flux.py image KF-2A --aspect 16:9 --images draft-2/out/keyframes/KF-1C-END.jpg`
+
+```
+Image 1 is the painted close-up. Keep the man's face exactly the same size, in the same position, with the same open-mouthed shouting expression. He stays an Old Master oil painting exactly as in image 1: thick visible brushstrokes, amber varnish, craquelure and Rembrandt chiaroscuro on his face, beard and coat, never photographic skin. The image fills the whole frame edge to edge: no monitor, no screen bezel, no border. Change three things: he now wears a black office headset with a small microphone boom by his mouth; the rain is gone from his face; and the storm behind him is replaced by a real, photographic, slightly blurred office: a plain grey wall and a completely blank white whiteboard with nothing written on it, seen through a laptop webcam with slight wide-angle distortion and flat fluorescent light. Only the man is painted; the wall and the whiteboard are a real photograph.
+```
+
+`Run: python3 flux.py video 2A --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-2A.jpg`
+
+```
+Core summary: Seen through a laptop webcam, a pirate who is a living oil painting keeps shouting a rousing speech, with total conviction, into a muted video call.
+Scene: A webcam view of a man in an office, head and shoulders. Locked-off webcam, one continuous take, no cuts.
+Subjects: {{KLAUS}} He wears a black office headset.
+Beat 1 [0.0s-5.0s]: Klaus keeps shouting into the webcam with total conviction, fist rising into frame once, eyes blazing. His mouth moves constantly, but we hear nothing from him.
+Audio:
+Beat 1: no voice at all. Only a faint fluorescent hum and the soft hiss of a laptop microphone.
+{{NO_MUSIC}}
+Style: Photorealistic webcam footage of a real office; flat fluorescent light, slight wide-angle distortion. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 2B · image-to-video · 16:9 · 6 s · keyframes KF-2B at start, KF-2B-END at end
+
+**KF-2B-BASE · 16:9 · image 1 = K-HEADSET, image 2 = P-OFFICE-DAY · two-step**
+
+`Run: python3 flux.py image KF-2B-BASE --aspect 16:9 --images cast/characters/K-HEADSET.jpg cast/plates/P-OFFICE-DAY.jpg`
+
+```
+Image 1 is Klaus, painted, in a headset. Image 2 is the office. A locked-off medium-wide shot of the open-plan office in image 2. Klaus from image 1 sits at his desk on the right of the frame, wearing his headset, half-risen from his chair, one fist raised, mouth wide open in mid-shout at his monitor, which shows a video call. A pewter tankard full of black coffee stands by his keyboard, the brass ship's lantern glows on the desk and the sword leans on the filing cabinet. The adjoining desk on the left, touching his, is empty: an office chair, a keyboard and a monitor showing a spreadsheet. Colleagues work at desks in the background. Klaus stays an Old Master oil painting exactly as in image 1. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+```
+
+**KF-2B · edit of KF-2B-BASE · image 2 = A-2026**
+
+`Run: python3 flux.py image KF-2B --images draft-2/out/keyframes/KF-2B-BASE.jpg cast/characters/A-2026.jpg`
+
+```
+Image 1 is the office with the painted man. Image 2 is Anna. Add Anna from image 2, seated at the empty adjoining desk on the left, her eyes on her own spreadsheet, not looking at him; her left arm stretches across to his keyboard, one finger on a key. She is a real photograph. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes and amber varnish, and keep the room, the framing and the light exactly as in image 1.
+```
+
+**KF-2B-END · edit of KF-2B**
+
+`Run: python3 flux.py image KF-2B-END --images draft-2/out/keyframes/KF-2B.jpg`
+
+```
+Image 1 is the office. Change three things: the painted man's mouth is open at full shout, his fist high; every colleague in the background has turned in their seat to stare at him; and the woman at the next desk has taken her hand back to her own mouse, still looking at her own screen. Keep the painted man an Old Master oil painting exactly as in image 1, and keep the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 2B --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2B.jpg draft-2/out/keyframes/KF-2B-END.jpg`
+
+```
+Core summary: In a real office, a colleague silently unmutes a pirate who is a living oil painting, and his battle cry booms across the open-plan floor.
+Scene: An open-plan corporate office in daytime. One single unbroken shot from a fixed tripod: no cuts, no new angles, the framing never changes.
+Subjects: {{KLAUS}} He wears a black office headset. At the adjoining desk: {{ANNA_2026}}
+Beat 1 [0.0s-1.5s]: Klaus is mid-gesture, fist raised, mouth moving. Without looking up from her spreadsheet, Anna presses one key on his keyboard.
+Beat 2 [1.5s-3.5s]: Klaus's voice booms out at full volume. Anna takes her hand back.
+Beat 3 [3.5s-6.0s]: Silence. Every head across the floor turns to stare at him. Anna keeps working.
+Audio:
+Beat 1: one key tap.
+Beat 2: Klaus shouts at full voice, "—AND TAKE WHAT IS OURS!"
+Beat 3: dead silence apart from the fluorescent hum.
+{{V_KLAUS}}
+Ambience: fluorescent hum, keyboards that stop.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 2C · image-to-video · 16:9 · 6 s · keyframes KF-2C at start, KF-2C-END at end
+
+Take 2 of the phase A test. It's tighter, so his throat reads, and it's built from 2B's room. Phase A's KF-2C and KF-2C-END are in `draft-2/out/takes/` as `.r1`.
+
+**KF-2C · edit of KF-2B-END**
+
+`Run: python3 flux.py image KF-2C --images draft-2/out/keyframes/KF-2B-END.jpg`
+
+```
+Image 1 is the office. Reframe it as a locked-off medium close-up of the painted man alone, seated back down at his desk, chest and head filling the frame, his headset on, the pewter tankard full of black coffee in his right hand at chest height, his left hand flat on the desk. The woman at the next desk is out of frame. The office behind him is soft and photographic. He stays an Old Master oil painting exactly as in image 1.
+```
+
+**KF-2C-END · edit of KF-2C**
+
+`Run: python3 flux.py image KF-2C-END --images draft-2/out/keyframes/KF-2C.jpg`
+
+```
+Image 1 is the medium close-up. Change only this: the pewter tankard now stands upside down and empty on the desk in front of him, he sits upright with his mouth closed, utterly calm, looking straight ahead, and a drop of coffee hangs in his beard. Keep his painted rendering, the headset, the framing, the office and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 2C --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2C.jpg draft-2/out/keyframes/KF-2C-END.jpg`
+
+```
+Core summary: A pirate who is a living oil painting, on a video call, drains a litre tankard of coffee in one long unbroken pull while his HR manager drones on.
+Scene: An open-plan corporate office in daytime. One single unbroken shot from a fixed tripod: no cuts, no new angles, the framing never changes.
+Subjects: {{KLAUS}} He wears a black office headset.
+Beat 1 [0.0s-1.0s]: Klaus lifts the heavy pewter tankard to his mouth. His left hand stays flat on the desk.
+Beat 2 [1.0s-5.0s]: He tips his head back and drinks in one long unbroken pull, his throat working with each gulp, the tankard rising higher and higher, never pausing for breath. His left hand never moves.
+Beat 3 [5.0s-6.0s]: He sets the empty tankard down upside down on the desk and sits perfectly still, mouth closed.
+Audio:
+Beat 1-2: steady loud gulping. From his headset, thin and compressed, a cheerful woman's voice says, "…Great. Thanks, Klaus. So, circling back on the action items from our last alignment session…"
+Beat 3: the tankard thuds on the desk.
+Ambience: fluorescent hum, distant keyboards.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 2D · image-to-video · 16:9 · 6 s · keyframes KF-2D at start, KF-2D-END at end
+
+The belch is added in the edit. Klaus only holds still for it, so the clip must not generate any sound from him in beat 3.
+
+**KF-2D · edit of KF-2B-END**
+
+Take 1 left Anna facing her screen. Take 2 swivels her chair round to face him.
+
+`Run: python3 flux.py image KF-2D --images draft-2/out/keyframes/KF-2B-END.jpg`
+
+```
+Image 1 is the office. Change three things: the painted man sits upright in his chair, mouth closed, the empty pewter tankard standing upside down on his desk; the woman at the next desk has swivelled her chair fully round to face the painted man, her back to her own screen, looking straight at him, eyebrows raised, her face turned toward him and clearly visible; and the colleagues in the background are back at work. Keep the painted man an Old Master oil painting exactly as in image 1, and keep the room, the framing and the light exactly as in image 1.
+```
+
+**KF-2D-END · edit of KF-2D**
+
+`Run: python3 flux.py image KF-2D-END --images draft-2/out/keyframes/KF-2D.jpg`
+
+```
+Image 1 is the office. Change only the painted man's face: his cheeks are puffed out slightly and his eyes are half closed in deep contentment, lips parted. Keep everything else, including the woman's expression, exactly as in image 1.
+```
+
+`Run: python3 flux.py video 2D --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2D.jpg draft-2/out/keyframes/KF-2D-END.jpg`
+
+```
+Core summary: A dry accountant asks her painted pirate colleague if he really just drank that whole coffee in one go; he says yes, and prepares, with great dignity, to belch.
+Scene: An open-plan corporate office in daytime. One single unbroken shot from a fixed tripod: no cuts, no new angles, the framing never changes.
+Subjects: {{KLAUS}} He wears a black office headset. At the adjoining desk: {{ANNA_2026}}
+Beat 1 [0.0s-3.0s]: Anna looks at Klaus and speaks, flat and precise.
+Beat 2 [3.0s-4.0s]: Klaus answers without looking at her.
+Beat 3 [4.0s-6.0s]: Klaus's chest swells, his cheeks puff out slightly, his lips part, and his eyes half close in deep contentment. Anna keeps looking at him.
+Audio:
+Beat 1: Anna says, "Did you seriously just drink that entire coffee in one pull?"
+Beat 2: Klaus says, "Yes."
+Beat 3: no sound from Klaus at all; only the fluorescent hum.
+{{V_ANNA}} {{V_KLAUS}}
+Ambience: fluorescent hum, distant keyboards.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 2E · image-to-video · 16:9 · 5 s · keyframe draft-1 KF-2A
+
+This reuses draft 1's webcam frame of Sabine (`draft-1/out/keyframes/KF-2A.jpg`), so it needs no new still.
+
+`Run: python3 flux.py video 2E --mode i2v --aspect 16:9 --duration 5 --keyframes draft-1/out/keyframes/KF-2A.jpg`
+
+```
+Core summary: On a video call, a cheerful HR manager pauses, then tells a colleague he is not on mute.
+Scene: A webcam view of a woman in a meeting room, head and shoulders. Locked-off webcam, one continuous take, no cuts.
+Subjects: {{SABINE_2026}}
+Beat 1 [0.0s-2.5s]: Sabine stops mid-sentence. Her smile holds, slightly frozen.
+Beat 2 [2.5s-5.0s]: She leans a little toward the lens and speaks, still smiling.
+Audio:
+Beat 2: Sabine says, "…Klaus, you're not on mute."
+{{V_SABINE}} Her voice has the thin, compressed sound of a laptop speaker.
+Ambience: a faint hum in her meeting room.
+{{NO_MUSIC}}
+Style: Photorealistic webcam footage; slight wide-angle distortion, flat office light.
+{{NO_SUBS}}
+```
+
+## Scene 3 — Meet Klaus · 16:9 with one 21:9 insert
+
+3A and 3B are reused from draft 1. 3B already has Felix diving behind the barrel. T1 is retaken as draft 1's audit asked.
+
+### T1 · image-to-video · 16:9 · 5 s · keyframes KF-T1-START at start, KF-T1-END at end
+
+**KF-T1-START · frame grab from draft 1's 3A at 6.5 s, where the edit leaves 3A**
+
+`Run: ffmpeg -ss 6.5 -i draft-1/out/video/3A.mp4 -frames:v 1 -q:v 2 draft-2/out/keyframes/KF-T1-START.jpg`
+
+**KF-T1-END · edit of KF-T1-START · image 2 = P-DECK**
+
+`Run: python3 flux.py image KF-T1-END --images draft-2/out/keyframes/KF-T1-START.jpg cast/plates/P-DECK.jpg`
+
+```
+Image 1 is the interview. Image 2 is the ship's deck. Repaint the whole of image 1 as an Old Master oil painting, in the same style as the man. The walls of the break room are dissolving into painted smoke, sails and rigging like those in image 2; the poster has become a torn sail, and the mug in his hands is now a pewter tankard. Keep the man's position, pose, head angle and face exactly as in image 1. {{LOOK_1400}}
+```
+
+`Run: python3 flux.py video T1 --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-T1-START.jpg draft-2/out/keyframes/KF-T1-END.jpg`
+
+```
+Core summary: In a real break room, the oil paint of a painted pirate spreads out from him until the whole room becomes a painting of a ship in battle.
+Scene: A corporate break room that turns into a painted ship's deck. One continuous take, no cuts.
+Subjects: {{KLAUS}}
+Beat 1 [0.0s-1.0s]: Medium shot, locked off. Klaus sits still with the mug, in the real, photographic break room.
+Beat 2 [1.0s-5.0s]: {{PAINT_SPREAD}} The walls dissolve into painted smoke and sails, and the mug becomes a pewter tankard. Klaus does not move.
+Audio:
+Beat 2: wet brushstrokes swelling into wind, creaking timber and distant shouting.
+{{NO_MUSIC}}
+Style: Starts as photographic office footage. {{LOOK_OFFICE}} Ends as a painting. {{LOOK_1400}}
+{{NO_SUBS}}
+```
+
+## Scene 4 — Record profits · 16:9
+
+4A is reused from draft 1, but only up to "The strongest year in our company's history" and the applause. Its second line ("some difficult decisions on headcount") is replaced by 4C. Slides are added to the wall screen in the edit, including OCEAN 2.0 with a headshot cropped from F-2026.
+
+The master is draft 1's KF-4B (the board around the table, Klaus at the near end, Voss standing), edited in two steps. First, Klaus's hand comes down, the case is added and Felix joins. Then Anna is added. Every other angle is an edit of the master. 4D and 4H share keyframes, and so do 4C and 4G.
+
+**KF-4M-1 · edit of draft-1 KF-4B · image 2 = P-BOARD-CASE, image 3 = F-2026**
+
+`Run: python3 flux.py image KF-4M-1 --images draft-1/out/keyframes/KF-4B.jpg cast/plates/P-BOARD-CASE.jpg cast/characters/F-2026.jpg`
+
+```
+Image 1 is the board meeting. Image 2 shows a glass display case holding an iron-bound medieval chest. Image 3 is Felix. Change three things. First, the painted man at the near end of the table has lowered his raised hand and sits with his hands folded on the table. Second, against the window wall beside the standing silver-haired man, add the glass display case with the iron-bound chest from image 2, on its black plinth. Third, replace the seated executive furthest from the camera with Felix from image 3, in his slim grey suit, grinning. Keep the painted man an Old Master oil painting exactly as in image 1; everything and everyone else stays a real photograph. Keep the room, the framing, the other executives and the light exactly as in image 1.
+```
+
+**KF-4M · edit of KF-4M-1 · image 2 = A-2026**
+
+Take 1 seated Anna mid-table next to Voss. Take 2 puts her at Klaus's shoulder.
+
+`Run: python3 flux.py image KF-4M --images draft-2/out/keyframes/KF-4M-1.jpg cast/characters/A-2026.jpg`
+
+```
+Image 1 is the board meeting with the painted man. Image 2 is Anna. Add exactly one new person, Anna from image 2, seated in the chair immediately beside the painted man, at the corner of the table nearest the camera, close enough that their shoulders almost touch, with a notepad, looking down the table toward the standing man. She is not near the standing man and not in the middle of the table. She is a real photograph. Keep the painted man an Old Master oil painting exactly as in image 1, and keep everyone else, the room, the framing and the light exactly as in image 1.
+```
+
+### 4B · image-to-video · 16:9 · 5 s · keyframe KF-4B
+
+**KF-4B · edit of KF-4M**
+
+`Run: python3 flux.py image KF-4B --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a medium shot of the standing silver-haired man beside the glass display case, his hand resting on the top of the glass, smiling with pride; the iron-bound chest is clearly visible inside the case, and the harbour lies beyond the window. Keep his face, glasses, suit, the case, the chest and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 4B --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-4B.jpg`
+
+```
+Core summary: A chief executive pats the display case holding his company's founding treasure chest and praises six centuries of stewardship.
+Scene: An executive boardroom high above Hamburg harbour. Locked-off camera, one continuous take, no cuts.
+Subjects: {{VOSS_2026}}
+Beat 1 [0.0s-1.5s]: Voss pats the top of the glass case twice, fondly.
+Beat 2 [1.5s-5.0s]: He speaks to the room, one hand still on the glass.
+Audio:
+Beat 1: two soft pats on glass.
+Beat 2: Voss says, "Six centuries of responsible stewardship."
+{{V_VOSS}}
+Ambience: quiet air conditioning, a pen clicking.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4C · image-to-video · 16:9 · 5 s · keyframe KF-4C
+
+**KF-4C · edit of KF-4M**
+
+`Run: python3 flux.py image KF-4C --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a medium close-up of the standing silver-haired man, one hand on a chair back, a thin smile, the harbour behind him through the glass. Keep his face, rimless glasses, suit and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 4C --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-4C.jpg`
+
+```
+Core summary: A chief executive smoothly announces job cuts as a sign of confidence.
+Scene: An executive boardroom high above Hamburg harbour. Locked-off camera, one continuous take, no cuts.
+Subjects: {{VOSS_2026}}
+Beat 1 [0.0s-1.0s]: Voss glances at a slide off screen.
+Beat 2 [1.0s-5.0s]: He turns back to the room and speaks pleasantly.
+Audio:
+Beat 1: the click of a slide clicker.
+Beat 2: Voss says, "Which gives us the confidence to rightsize."
+{{V_VOSS}}
+Ambience: quiet air conditioning.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4D · image-to-video · 16:9 · 5 s · keyframes KF-4D at start, KF-4D-END at end
+
+Beat 1 doubles as the shot of Klaus staring at the chest.
+
+**KF-4D · edit of KF-4M**
+
+`Run: python3 flux.py image KF-4D --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a locked-off medium close-up of the painted man at the near end of the table, hands folded on the table, staring flatly down the table toward the far end. The woman beside him is out of frame. The executives behind him are soft and photographic. He stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure.
+```
+
+**KF-4D-END · edit of KF-4D**
+
+`Run: python3 flux.py image KF-4D-END --images draft-2/out/keyframes/KF-4D.jpg`
+
+```
+Image 1 is the medium close-up. Change only this: the painted man leans forward slightly, his mouth closed, his eyes hard. Keep his painted rendering, the framing, the room and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 4D --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-4D.jpg draft-2/out/keyframes/KF-4D-END.jpg`
+
+```
+Core summary: In a boardroom, a pirate who is a living oil painting tells the chief executive he is throwing men overboard in calm seas.
+Scene: An executive boardroom. One single unbroken shot from a fixed tripod: no cuts, the framing never changes.
+Subjects: {{KLAUS}}
+Beat 1 [0.0s-2.0s]: Klaus sits motionless, staring at something off to one side, saying nothing.
+Beat 2 [2.0s-5.0s]: He turns his eyes to the far end of the table, leans forward slightly and speaks, flat and certain.
+Audio:
+Beat 2: Klaus says, "You're throwing men overboard in calm seas."
+{{V_KLAUS}}
+Ambience: quiet air conditioning; nobody moves.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4G · image-to-video · 16:9 · 6 s · keyframe KF-4C
+
+`Run: python3 flux.py video 4G --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-4C.jpg`
+
+```
+Core summary: A chief executive, with a thin smile, insists nobody is being thrown anywhere: they are being invited to explore other opportunities.
+Scene: An executive boardroom high above Hamburg harbour. Locked-off camera, one continuous take, no cuts.
+Subjects: {{VOSS_2026}}
+Beat 1 [0.0s-6.0s]: Voss holds his thin smile and speaks softly and reasonably, one hand on a chair back.
+Audio:
+Beat 1: Voss says, "Nobody is being thrown anywhere. They're being invited to explore other opportunities."
+{{V_VOSS}}
+Ambience: quiet air conditioning.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4H · image-to-video · 16:9 · 6 s · keyframes KF-4D-END at start, KF-4D at end
+
+`Run: python3 flux.py video 4H --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-4D-END.jpg draft-2/out/keyframes/KF-4D.jpg`
+
+```
+Core summary: A pirate who is a living oil painting tells the board he has made men that same offer before, when they were standing on a plank.
+Scene: An executive boardroom. One single unbroken shot from a fixed tripod: no cuts, the framing never changes.
+Subjects: {{KLAUS}}
+Beat 1 [0.0s-4.5s]: Klaus speaks slowly and plainly, holding the chief executive's eye.
+Beat 2 [4.5s-6.0s]: He sits back and folds his hands. Nobody breathes.
+Audio:
+Beat 1: Klaus says, "I have made men that offer. They were standing on a plank."
+Beat 2: total silence.
+{{V_KLAUS}}
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4E · image-to-video · 16:9 · 6 s · keyframe KF-4E
+
+**KF-4E · edit of KF-4M**
+
+`Run: python3 flux.py image KF-4E --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a medium shot of the young man with slick dark hair in the slim grey suit, rising from his chair at the far end of the table with a very pleased grin, white sneakers visible under the table. Keep his face, hair, suit and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 4E --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-4E.jpg`
+
+```
+Core summary: The chief executive introduces his young new head of strategy, who stands up beaming and promises to disrupt the ocean.
+Scene: An executive boardroom. Locked-off camera, one continuous take, no cuts.
+Subjects: {{FELIX_2026}}
+Beat 1 [0.0s-3.0s]: Felix rises from his chair, grinning, buttoning his jacket, while an off-screen voice introduces him.
+Beat 2 [3.0s-6.0s]: He spreads his hands and speaks to the room.
+Audio:
+Beat 1: an off-screen man's voice, soft and smooth like a chairman at a press conference, says exactly once, "And steering us through this transformation: Felix, our new Head of Maritime Strategy."
+Beat 2: Felix says, "Super excited to disrupt the ocean."
+{{V_FELIX}}
+Ambience: a few polite claps.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 4F · image-to-video · 16:9 · 7 s · keyframes KF-4F at start, KF-4F-END at end
+
+**KF-4F · edit of KF-4M**
+
+`Run: python3 flux.py image KF-4F --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a close two-shot of the painted man and the woman beside him at the near end of the table, both looking down the table toward the far end; she leans slightly toward him. Keep both their faces and clothes exactly as in image 1. The painted man stays an Old Master oil painting exactly as in image 1; the woman and the room stay a real photograph.
+```
+
+**KF-4F-END · edit of KF-4F**
+
+`Run: python3 flux.py image KF-4F-END --images draft-2/out/keyframes/KF-4F.jpg`
+
+```
+Image 1 is the two-shot. Change only the painted man: his chin has dropped in a slow, knowing nod. Keep everything else exactly as in image 1.
+```
+
+`Run: python3 flux.py video 4F --mode i2v --aspect 16:9 --duration 7 --keyframes draft-2/out/keyframes/KF-4F.jpg draft-2/out/keyframes/KF-4F-END.jpg`
+
+```
+Core summary: At the end of the boardroom table, a pirate who is a living oil painting quietly asks his accountant colleague whether the new head of strategy has ever commanded a ship, and her answer explains everything.
+Scene: An executive boardroom. One single unbroken shot from a fixed tripod: no cuts, the framing never changes.
+Subjects: {{KLAUS}} Beside him: {{ANNA_2026}}
+Beat 1 [0.0s-2.5s]: Klaus leans toward Anna and speaks low, eyes still on the far end of the table.
+Beat 2 [2.5s-4.5s]: Anna answers without turning her head.
+Beat 3 [4.5s-7.0s]: Klaus nods slowly and speaks.
+Audio:
+Beat 1: Klaus says quietly, "Has he ever commanded a ship?"
+Beat 2: Anna says, "His father's on the board."
+Beat 3: Klaus says, "Ah. A monarchy."
+{{V_KLAUS}} {{V_ANNA}}
+Ambience: quiet air conditioning, distant polite applause.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+## Scene 5 — The list · 16:9 with one 21:9 insert
+
+Draft 1's 5B (the finger on ANNA WEBER) and T2 (the names becoming gold) are reused. Draft 1's 5A picture is the base, but its line has changed, so 5A-1, 5A-2 and 5D are new clips, built as edits of draft 1's KF-5A.
+
+### 5A-1 · image-to-video · 16:9 · 6 s · keyframes draft-1 KF-5A at start, KF-5A-P2 at end
+
+**KF-5A-P2 · edit of draft-1 KF-5A**
+
+`Run: python3 flux.py image KF-5A-P2 --images draft-1/out/keyframes/KF-5A.jpg`
+
+```
+Image 1 is the night office. Change two things: the woman now lays a second printed page on top of the first in the pool of lantern light, and the painted man has stopped typing and looks down at the pages. Keep both their faces and clothes, the painted man's Old Master oil-painting rendering, the dark office and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 5A-1 --mode i2v --aspect 16:9 --duration 6 --keyframes draft-1/out/keyframes/KF-5A.jpg draft-2/out/keyframes/KF-5A-P2.jpg`
+
+```
+Core summary: In a dark office at night, an accountant lays the executive bonus figures in front of her painted pirate colleague.
+Scene: An empty open-plan office at night, lit only by a brass ship's lantern on one desk. One single unbroken shot from a fixed tripod: no cuts.
+Subjects: {{KLAUS}} Standing beside his desk: {{ANNA_2026}}
+Beat 1 [0.0s-3.5s]: Anna places a printed page in the lantern light and speaks, flat and precise.
+Beat 2 [3.5s-6.0s]: She lays a second page on top of it. Klaus stops typing and looks down.
+Audio:
+Beat 1: paper on the desk. Anna says, "The executive bonus pool. Forty million."
+Beat 2: a second page sliding onto the first.
+{{V_ANNA}}
+Ambience: a dark office at night, a distant hum, the faint hiss of the lantern.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 5A-2 · image-to-video · 16:9 · 7 s · keyframes KF-5A-P2 at start, KF-5A-FINGER at end
+
+**KF-5A-FINGER · edit of KF-5A-P2**
+
+`Run: python3 flux.py image KF-5A-FINGER --images draft-2/out/keyframes/KF-5A-P2.jpg`
+
+```
+Image 1 is the night office. Change two things: the painted man's forefinger now rests at the top of the second page; the woman stands beside the desk with her arms folded, looking at him. Keep both their faces and clothes, the painted man's Old Master oil-painting rendering, the office and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 5A-2 --mode i2v --aspect 16:9 --duration 7 --keyframes draft-2/out/keyframes/KF-5A-P2.jpg draft-2/out/keyframes/KF-5A-FINGER.jpg`
+
+```
+Core summary: The accountant explains that eleven salaries are being cut to pay for the bonuses, and that it doesn't even cover the cost.
+Scene: An empty open-plan office at night, lit only by a brass ship's lantern. One single unbroken shot from a fixed tripod: no cuts.
+Subjects: {{KLAUS}} Standing beside his desk: {{ANNA_2026}}
+Beat 1 [0.0s-6.0s]: Anna speaks, flat and tired, tapping the second page once. Klaus reads it.
+Beat 2 [6.0s-7.0s]: She folds her arms. Klaus puts his forefinger at the top of the page.
+Audio:
+Beat 1: Anna says, "And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive."
+{{V_ANNA}}
+Ambience: a dark office at night, the faint hiss of the lantern.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 5D · image-to-video · 16:9 · 5 s · keyframes KF-5D at start, KF-5D-END at end
+
+After draft 1's 5B insert (the finger reaching ANNA WEBER).
+
+**KF-5D · edit of KF-5A-FINGER**
+
+`Run: python3 flux.py image KF-5D --images draft-2/out/keyframes/KF-5A-FINGER.jpg`
+
+```
+Image 1 is the night office. Reframe it as a close two-shot in the lantern light: the painted man, seated, looks up at the woman; she looks down at him, arms folded, deadpan. Keep both their faces and clothes, the painted man's Old Master oil-painting rendering and the warm lantern light exactly as in image 1.
+```
+
+**KF-5D-END · edit of KF-5D**
+
+`Run: python3 flux.py image KF-5D-END --images draft-2/out/keyframes/KF-5D.jpg`
+
+```
+Image 1 is the two-shot. Change only the woman's face: the corner of her mouth lifts in the smallest almost-smile. The painted man stays exactly as he is, unsmiling. Keep everything else exactly as in image 1.
+```
+
+`Run: python3 flux.py video 5D --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-5D.jpg draft-2/out/keyframes/KF-5D-END.jpg`
+
+```
+Core summary: The pirate tells the accountant her own name is on the list; she replies that she formatted it.
+Scene: A dark office at night, lantern light. One single unbroken shot from a fixed tripod: no cuts.
+Subjects: {{KLAUS}} Beside him: {{ANNA_2026}}
+Beat 1 [0.0s-2.0s]: Klaus looks up at Anna and speaks.
+Beat 2 [2.0s-3.5s]: Anna answers, deadpan.
+Beat 3 [3.5s-5.0s]: She almost smiles. He doesn't.
+Audio:
+Beat 1: Klaus says, "You are on it."
+Beat 2: Anna says, "I formatted it."
+{{V_KLAUS}} {{V_ANNA}}
+Ambience: the faint hiss of the lantern.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 5C · image-to-video · 21:9 · 5 s · keyframes KF-5C at start, KF-5C-END at end
+
+Retake from draft 1's audit. It's built from draft 1's KF-T2-END, so the hand matches the end of T2, and it adds the founding chest from P-BOARD-CASE. The voice-over is added in the edit, so the clip has effects only.
+
+**KF-5C · edit of draft-1 KF-T2-END · image 2 = P-BOARD-CASE**
+
+`Run: python3 flux.py image KF-5C --aspect 21:9 --images draft-1/out/keyframes/KF-T2-END.jpg cast/plates/P-BOARD-CASE.jpg`
+
+```
+Image 1 is the captain's table, painted. Image 2 shows an iron-bound medieval oak chest in a display case. Add that same chest from image 2, now standing open on the table at the left of the frame, out of its case, lid thrown back, heaped with gold coins, painted in exactly the same Old Master style as image 1. Keep the weathered painted hand, the oxblood sleeve, the coins, the candles and the cabin exactly as in image 1. {{LOOK_1400}}
+```
+
+**KF-5C-END · edit of KF-5C**
+
+`Run: python3 flux.py image KF-5C-END --images draft-2/out/keyframes/KF-5C.jpg`
+
+```
+Image 1 is the captain's table. Change only the hands: the man's weathered right hand now presses a single gold coin into the small open palm of a ship's boy, whose hand enters from the right, in the centre of the frame. Keep the chest, the piles of coins, the candles and the painted style exactly as in image 1. No faces.
+```
+
+`Run: python3 flux.py video 5C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-5C.jpg draft-2/out/keyframes/KF-5C-END.jpg`
+
+```
+Core summary: A captain shares out gold from an iron-bound chest in exactly equal piles and presses a coin into a ship's boy's hand.
+Scene: The candlelit captain's quarters of a medieval cog at night, 1400. Hands only, no faces. One continuous take.
+Beat 1 [0.0s-3.0s]: Close shot. A man's weathered hands in oxblood wool sleeves slide coins from the open chest into equal piles.
+Beat 2 [3.0s-5.0s]: His right hand presses one coin into a ship's boy's small open palm in the centre of the frame and holds it there.
+Audio:
+Effects throughout: coins clinking on wood, a candle flame fluttering, timber creaking. No voices.
+{{NO_MUSIC}}
+Style: {{LOOK_1400}}
+{{NO_SUBS}}
+```
+
+## Scene 6 — The bargain · 21:9 in 1400, 16:9 in the HR office
+
+6A, 6B and 6C are reused from draft 1, and their lines match v7. 6D is retaken, because draft 1's HR room came out painted.
+
+### 6D · image-to-video · 16:9 · 8 s · keyframes KF-6D-1 at start, KF-6D-2 at end
+
+**KF-6D-1-BASE · 16:9 · image 1 = K-02, image 2 = P-HR · two-step**
+
+`Run: python3 flux.py image KF-6D-1-BASE --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-HR.jpg`
+
+```
+Image 1 is Klaus. Image 2 is the setting. A frontal medium shot of Klaus from image 1 seated in the visitor's chair in image 2, in the centre of the frame, looking down at a single printed letter on the desk in front of him. The corridor behind the glass wall is empty. Only Klaus is painted: the walls, the desk, the glass, the chair and the corridor are a real photograph with no paint texture. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+```
+
+**KF-6D-1 · edit of KF-6D-1-BASE · image 2 = E-2026**
+
+`Run: python3 flux.py image KF-6D-1 --images draft-2/out/keyframes/KF-6D-1-BASE.jpg cast/characters/E-2026.jpg`
+
+```
+Image 1 is the HR office with the painted man. Image 2 is a group of eleven office workers. Add the eleven office workers from image 2 standing in a line in the corridor behind the glass wall, small in the frame, holding cardboard boxes and watching. The woman in the mustard cardigan stands first, nearest the glass. Keep the painted man exactly as in image 1, an Old Master oil painting with thick brushstrokes and amber varnish; the new people and the room are fully photographic, with no paint texture. Keep the framing and the room exactly as in image 1.
+```
+
+**KF-6D-2 · edit of KF-6D-1**
+
+`Run: python3 flux.py image KF-6D-2 --images draft-2/out/keyframes/KF-6D-1.jpg`
+
+```
+Image 1 is the seated shot. Change only the man in the chair and the letter: he now leans forward with his right hand flat on the letter, pushing it across the desk toward the camera, and looks straight into the lens. Keep the room, the camera position, his face and clothes, and the people behind the glass exactly as in image 1.
+```
+
+`Run: python3 flux.py video 6D --mode i2v --aspect 16:9 --duration 8 --keyframes draft-2/out/keyframes/KF-6D-1.jpg draft-2/out/keyframes/KF-6D-2.jpg`
+
+```
+Core summary: A pirate reads an exit offer, asks about his crew, gets no answer, looks back at them through the glass and pushes the letter back.
+Scene: A small human resources office with a glass wall onto a corridor. One continuous frontal take, no cuts.
+Subjects: {{KLAUS}} Behind the glass: {{ELEVEN_2026}}
+Beat 1 [0.0s-2.0s]: Frontal medium shot, locked off. Klaus looks down at the letter.
+Beat 2 [2.0s-3.5s]: He raises his eyes to the camera and speaks quietly.
+Beat 3 [3.5s-5.0s]: Silence. Nobody answers. He does not move.
+Beat 4 [5.0s-6.5s]: He turns his head and looks over his shoulder through the glass at the woman in the mustard cardigan.
+Beat 5 [6.5s-8.0s]: He turns back, leans forward and pushes the letter across the desk toward the camera, unopened.
+Audio:
+Beat 2: Klaus says, "And my crew?"
+Beat 5: paper sliding on a desk.
+{{V_KLAUS}}
+Ambience: soft air conditioning, a clock ticking.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+## Scene 7 — The plan · 21:9, shown at 16:9 until the offsite line
+
+Draft 1's KF-7A is the start frame. It's shown cropped to 16:9, and the edit opens it to 21:9 on "We crash the executive offsite meeting". The four lines are split into two clips, keeping to no more than three lines per clip.
+
+### 7A · image-to-video · 21:9 · 5 s · keyframes draft-1 KF-7A at start, KF-7A-END at end
+
+**KF-7A-END · edit of draft-1 KF-7A**
+
+`Run: python3 flux.py image KF-7A-END --images draft-1/out/keyframes/KF-7A.jpg`
+
+```
+Image 1 is the break room at night. Change only the painted man: he has turned from the whiteboard to face the woman in the mustard cardigan beside him. Keep his Old Master oil-painting rendering, everyone else, the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 7A --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-7A.jpg draft-2/out/keyframes/KF-7A-END.jpg`
+
+```
+Core summary: In a break room at night, the accountant suggests a mutiny; the painted pirate turns from the org chart and says mutinies get you hanged.
+Scene: A dim corporate break room at night. One single unbroken take, steady camera: no cuts, no new angles.
+Subjects: {{KLAUS}} Beside him: {{ANNA_2026}} Around them: {{ELEVEN_2026}} holding coffee.
+Beat 1 [0.0s-2.0s]: Klaus studies the org chart. Anna speaks, dry.
+Beat 2 [2.0s-5.0s]: Klaus turns from the whiteboard to face her and answers flatly.
+Audio:
+Beat 1: Anna says, "So. A mutiny."
+Beat 2: Klaus says, "No. Mutinies get you hanged."
+{{V_KLAUS}} {{V_ANNA}}
+Ambience: a coffee machine gurgling, a refrigerator humming.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 7B · image-to-video · 21:9 · 6 s · keyframes KF-7A-END at start, KF-7B-END at end
+
+**KF-7B-END · edit of KF-7A-END**
+
+`Run: python3 flux.py image KF-7B-END --images draft-2/out/keyframes/KF-7A-END.jpg`
+
+```
+Image 1 is the break room at night. Change two things: the painted man now faces the whole room, chin up, completely certain; and the eleven office workers have all looked up from their coffee at him. Keep his Old Master oil-painting rendering, every face, the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 7B --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-7A-END.jpg draft-2/out/keyframes/KF-7B-END.jpg`
+
+```
+Core summary: Asked what then, the painted pirate turns to his eleven colleagues and announces they will crash the executive offsite meeting.
+Scene: A dim corporate break room at night. One single unbroken take, steady camera: no cuts, no new angles.
+Subjects: {{KLAUS}} Beside him: {{ANNA_2026}} Around them: {{ELEVEN_2026}} holding coffee.
+Beat 1 [0.0s-1.5s]: Anna speaks, flat.
+Beat 2 [1.5s-6.0s]: Klaus turns to face the whole room and speaks with calm certainty. One by one, the others look up from their coffee.
+Audio:
+Beat 1: Anna says, "Then what?"
+Beat 2: Klaus says, "We crash the executive offsite meeting."
+{{V_KLAUS}} {{V_ANNA}}
+Ambience: a refrigerator humming; mugs set down.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
 
 ## Scene 8 — The offsite · 21:9
 
@@ -666,5 +1375,167 @@ Beat 2: Klaus says, "Finally. Something we agree on."
 Ambience: waves, engine hum.
 {{NO_MUSIC}}
 Style: Photorealistic anamorphic widescreen footage. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+## Scene 9 — The invoice · 21:9
+
+The salon master is built in three steps: the board, then Klaus, then Anna in catering whites. Every other angle is an edit of it. The invoice number is added in the edit over KF-INS-9.
+
+**KF-9A-BASE · 21:9 · image 1 = P-SALON, image 2 = V-QZIP, image 3 = F-2026**
+
+`Run: python3 flux.py image KF-9A-BASE --aspect 21:9 --images cast/plates/P-SALON.jpg cast/characters/V-QZIP.jpg cast/characters/F-2026.jpg`
+
+```
+Image 1 is the yacht's salon. Image 2 is Voss. Image 3 is Felix. A wide locked-off shot of the salon in image 1: the company board sits in a tidy row on the long white sofa, knees together, like schoolboys waiting outside the headmaster's office. Voss from image 2, in his navy quarter-zip, sits in the middle; Felix from image 3, in his slim grey suit, sits at the end; between and beside them sit three other silver-haired executives in navy and grey offsite casual wear. In front of them, the glass coffee table. There is a clear empty space standing in front of the table, facing them. Keep Voss's and Felix's faces as in images 2 and 3. Real photograph, anamorphic widescreen, soft daylight from the windows.
+```
+
+**KF-9A-K · edit of KF-9A-BASE · image 2 = K-STEWARD**
+
+`Run: python3 flux.py image KF-9A-K --images draft-2/out/keyframes/KF-9A-BASE.jpg cast/characters/K-STEWARD.jpg`
+
+```
+Image 1 is the board on the sofa. Image 2 is Klaus, painted. Add exactly one new person, Klaus from image 2, standing in the empty space in front of the glass table, seen in three-quarter view from behind his shoulder, towering over the seated board, in his too-small white steward's jacket over his oxblood coat. He stays an Old Master oil painting exactly as in image 2, with thick brushstrokes, amber varnish and craquelure. Only Klaus is painted: the salon and the board stay a real, cool-daylight photograph exactly as in image 1. Keep the framing and every face exactly as in image 1.
+```
+
+**KF-9A · edit of KF-9A-K · image 2 = A-2026**
+
+`Run: python3 flux.py image KF-9A --images draft-2/out/keyframes/KF-9A-K.jpg cast/characters/A-2026.jpg`
+
+```
+Image 1 is the salon with the painted man and the board. Image 2 is Anna. Add exactly one new person, Anna from image 2, standing just behind the painted man's left shoulder, now wearing a white catering jacket instead of her cardigan, a folded printout in her hand. She is a real photograph. Keep the painted man an Old Master oil painting exactly as in image 1, and keep the board, the framing and the light exactly as in image 1.
+```
+
+### 9A · image-to-video · 21:9 · 5 s · keyframes KF-9A at start, KF-9A-END at end
+
+**KF-9A-END · edit of KF-9A**
+
+`Run: python3 flux.py image KF-9A-END --images draft-2/out/keyframes/KF-9A.jpg`
+
+```
+Image 1 is the salon. Change only this: the painted man has leaned forward and slapped a sheet of rough paper flat onto the glass table, his hand still on it. Keep everyone else, the framing, the painted man's rendering and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 9A --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-9A.jpg draft-2/out/keyframes/KF-9A-END.jpg`
+
+```
+Core summary: On the captured yacht, the chief executive asks the painted pirate what he wants; the pirate says his gold and slaps a sheet of paper onto the table.
+Scene: The salon of a yacht at sea. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Subjects: {{KLAUS}} He wears a small white steward's jacket over his coat. Behind him: {{ANNA_2026}} She wears a white catering jacket. On the sofa: {{VOSS_2026}} He wears a navy quarter-zip. Beside him: {{FELIX_2026}}
+Beat 1 [0.0s-2.0s]: Voss looks up at Klaus and speaks, polite and nervous.
+Beat 2 [2.0s-3.5s]: Klaus answers, flat.
+Beat 3 [3.5s-5.0s]: Klaus leans forward and slaps a sheet of paper onto the glass table.
+Audio:
+Beat 1: Voss says, "What do you want?"
+Beat 2: Klaus says, "My gold."
+Beat 3: a hard slap of a hand on glass.
+{{V_VOSS}} {{V_KLAUS}}
+Ambience: the hum of the engine, waves against the hull.
+{{NO_MUSIC}}
+Style: Photorealistic anamorphic widescreen footage. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 9B · image-to-video · 21:9 · 6 s · keyframes KF-9B at start, KF-9B-END at end
+
+**KF-9B · edit of KF-9A-END**
+
+`Run: python3 flux.py image KF-9B --images draft-2/out/keyframes/KF-9A-END.jpg`
+
+```
+Image 1 is the salon. Reframe it as a medium two-shot from the sofa's side of the table, looking up at the painted man and the woman in the white catering jacket beside him; his hand is flat on the sheet of rough paper on the glass table, and she holds a printed spreadsheet. Keep both their faces and clothes exactly as in image 1. The painted man stays an Old Master oil painting exactly as in image 1; the woman and the salon stay a real photograph.
+```
+
+**KF-9B-END · edit of KF-9B**
+
+Take 1 duplicated Anna. Take 2 says there are exactly two people.
+
+`Run: python3 flux.py image KF-9B-END --images draft-2/out/keyframes/KF-9B.jpg`
+
+```
+Image 1 is the two-shot. There are exactly two people, the painted man and one woman, and no one else is added. The same woman, standing where she stands in image 1, now leans forward and reaches down to lay her printed spreadsheet over the rough paper on the glass table, her fingertips on it. Keep the painted man, the framing and the salon exactly as in image 1.
+```
+
+`Run: python3 flux.py video 9B --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-9B.jpg draft-2/out/keyframes/KF-9B-END.jpg`
+
+```
+Core summary: The accountant slides a printed spreadsheet over the pirate's tally sheet and explains it's with interest, compounded since 1401.
+Scene: The salon of a yacht at sea. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Subjects: {{KLAUS}} He wears a small white steward's jacket over his coat. Beside him: {{ANNA_2026}} She wears a white catering jacket.
+Beat 1 [0.0s-2.5s]: Anna leans in and slides a printed spreadsheet over Klaus's sheet.
+Beat 2 [2.5s-6.0s]: She straightens and speaks, dry and precise. Klaus doesn't move.
+Audio:
+Beat 1: paper sliding on glass.
+Beat 2: Anna says, "With interest. Compounded since 1401."
+{{V_ANNA}}
+Ambience: the hum of the engine.
+{{NO_MUSIC}}
+Style: Photorealistic anamorphic widescreen footage. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### INS-9 · still insert · 21:9 · moved in the edit
+
+Take 1 printed a household "MONTHLY EXPENSES" sheet. Take 2 spells out the invoice text.
+
+**KF-INS-9 · 21:9 · insert still, moved in the edit · text to image**
+
+`Run: python3 flux.py image KF-INS-9 --aspect 21:9`
+
+```
+Top-down close-up of a glass coffee table. A sheet of rough, stained paper covered in rows of hand-drawn ink tally marks, with a crude ink drawing of an iron-bound treasure chest in one corner. Laid half over it, a crisp white printed corporate invoice headed "INVOICE" in bold capitals, with a short table whose rows read "Principal (1401)", "Interest, compounded annually, 1401–2026" and "Late fee", each with a column of long figures, and at the bottom a large empty box outlined in bold black labelled "TOTAL DUE", with nothing written inside it. A painted man's weathered hand rests at the edge of the frame. Real photograph, shallow depth of field, soft daylight.
+```
+
+### 9C · image-to-video · 21:9 · 5 s · keyframe KF-9C
+
+**KF-9C · edit of KF-9A**
+
+`Run: python3 flux.py image KF-9C --images draft-2/out/keyframes/KF-9A.jpg`
+
+```
+Image 1 is the salon. Reframe it as a medium close-up of the silver-haired man in the navy quarter-zip on the sofa, holding a printed spreadsheet in both hands, reading it, his rimless glasses on. Keep his face, glasses, clothes and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 9C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-9C.jpg`
+
+```
+Core summary: The chief executive reads the six-hundred-year invoice and his mouth falls open.
+Scene: The salon of a yacht. Locked-off camera, one continuous take, no cuts.
+Subjects: {{VOSS_2026}} He wears a navy quarter-zip.
+Beat 1 [0.0s-2.5s]: Voss reads down the spreadsheet, calm.
+Beat 2 [2.5s-5.0s]: His eyes reach the bottom. He stops. His mouth slowly falls open. He says nothing.
+Audio:
+Beat 2: a single sharp intake of breath, then silence.
+Ambience: the hum of the engine.
+{{NO_MUSIC}}
+Style: Photorealistic anamorphic widescreen footage, soft daylight.
+{{NO_SUBS}}
+```
+
+### 9D · image-to-video · 21:9 · 5 s · keyframe KF-9D
+
+**KF-9D · edit of KF-9A**
+
+`Run: python3 flux.py image KF-9D --images draft-2/out/keyframes/KF-9A.jpg`
+
+```
+Image 1 is the salon. Reframe it as a medium close-up of the young man with slick dark hair in the slim grey suit at the end of the sofa, leaning over to peer at the paper in the older man's hands, eager and blank. Keep his face, hair, suit and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 9D --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-9D.jpg`
+
+```
+Core summary: The young head of strategy peers at the invoice and asks whether that is a lot.
+Scene: The salon of a yacht. Locked-off camera, one continuous take, no cuts.
+Subjects: {{FELIX_2026}}
+Beat 1 [0.0s-2.0s]: Felix leans over and peers at the paper, eager.
+Beat 2 [2.0s-3.5s]: He looks up and asks, genuinely curious.
+Beat 3 [3.5s-5.0s]: He waits for an answer, smiling hopefully.
+Audio:
+Beat 2: Felix says, "Is that a lot?"
+{{V_FELIX}}
+Ambience: the hum of the engine.
+{{NO_MUSIC}}
+Style: Photorealistic anamorphic widescreen footage, soft daylight.
 {{NO_SUBS}}
 ```
