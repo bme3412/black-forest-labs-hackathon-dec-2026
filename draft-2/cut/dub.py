@@ -33,6 +33,7 @@ CAST = {
     "Chairman (off-screen)": {"voice_id": "onwK4e9ZLuTAKqWW03F9", "say": "Eddy (English (UK))", "brief": "soft and smooth, a chairman at a press conference"},
 }
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+PY313 = "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"  # has torchaudio, for align.py
 SHOUT = {"1C", "2B"}  # lines delivered at full voice
 
 
@@ -113,12 +114,21 @@ def dub(clip, take, say=False):
         wav = voice_line(x["speaker"], x["line"], clip, say)
         speed = duration(wav) / length
         tempo = min(speed, 1.3) if speed > 1.05 else 1.0  # speed up to fit, never slow down
+        how = f"tempo {tempo:.2f}"
+        if not say and "off-screen" not in x["speaker"] and speed <= 1.7:
+            warped = VOICE / "aligned" / f"{clip}.t{take}.{i}.wav"
+            warped.parent.mkdir(exist_ok=True)
+            r = subprocess.run([PY313, str(Path(__file__).with_name("align.py")), str(src), f"{start:.3f}",
+                                f"{length:.3f}", str(wav), str(warped)], check=True, capture_output=True, text=True)
+            off, length = (float(v) for v in r.stdout.split()[-2:])
+            start += off
+            wav, tempo, how = warped, 1.0, r.stderr.strip().splitlines()[-1]
         inputs += ["-i", str(wav)]
         filters.append(f"[{i}:a]atempo={tempo:.3f},adelay={int(start * 1000)}:all=1[v{i}]")
         spoken = duration(wav) / tempo
         mutes.append(f"between(t,{max(start - 0.1, 0):.2f},{min(start + max(spoken, length) + 0.15, clip_len):.2f})")
         mix.append(f"[v{i}]")
-        print(f"  {clip} t{take} {x['speaker']}: {start:.1f}s, slot {length:.1f}s, voice {duration(wav):.1f}s, tempo {tempo:.2f}")
+        print(f"  {clip} t{take} {x['speaker']}: {start:.1f}s, slot {length:.1f}s, {how}")
     bed = f"[0:a]volume=0.0:enable='{'+'.join(mutes)}'[bed]" if mutes else "[0:a]anull[bed]"
     graph = ";".join([bed] + filters + [f"[bed]{''.join(mix)}amix=inputs={len(mix) + 1}:normalize=0:duration=first[a]"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]",
