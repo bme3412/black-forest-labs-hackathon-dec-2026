@@ -57,11 +57,201 @@ LOOK_EPIC: A photorealistic modern office shot like an epic: anamorphic widescre
 PAINT_IN_OFFICE: Klaus is the only painted thing in the frame, and he stays an oil painting in every single frame of the shot: his face, hands and coat always show thick brushstrokes and amber varnish, never photographic skin. Everything and everyone else is fully photorealistic, like a real photograph, and nobody reacts to him. He casts a real shadow on the real floor.
 PAINT_BLEED: Klaus's oil paint is leaking into the real world: brushstroke texture and warm varnish spread from him onto the people closest behind him, as if they are joining his painting, while the room, everyone further away and every executive stay fully photorealistic.
 PAINT_SPREAD: The oil paint spreads outward from Klaus like wet paint soaking through canvas, turning the photographic room into a painting stroke by stroke, from the centre of the frame to the edges, until the whole frame is painted.
+IT_ADMIN: the IT administrator, a tall man in his thirties with long hair and a black hoodie, one of the eleven.
 NO_MUSIC: Music: none. No score and no background music.
 NO_SUBS: No subtitles, no captions, and no on-screen text other than what is described above.
 <!-- END BLOCKS -->
 
 ---
+
+# Phase A — Risk tests
+
+From `render-plan-v7.md`, phase A (about $8, guard 73). One or two drafts of each risky shot before anything else is built around it. Review each with a frame grab every 0.5 s. If a test passes, its keyframes and take become the real shot.
+
+### 8F-TEST · A1 · image-to-video · 21:9 · 6 s · the wake turns to paint and the cog rises
+
+The climax of Scene 8. It tests whether FLUX can turn a photographic sea into paint partway through a single shot, and bring the painted cog up out of it. It doesn't use the real yacht plate yet (P-YACHT comes in phase B).
+
+**KF-8F-TEST · 21:9 · text to image**
+
+`Run: python3 flux.py image KF-8F-TEST --aspect 21:9`
+
+```
+A high aerial drone shot looking down and back along a sleek white corporate motor yacht speeding across the grey-green North Sea off the mouth of Hamburg harbour on a bright overcast day. A long, wide, white foaming wake fans out behind the yacht across the whole lower half of the frame. Distant harbour cranes on the horizon. Real photograph, anamorphic widescreen, fine film grain, no text, no people visible.
+```
+
+**KF-8F-TEST-END · edit of KF-8F-TEST**
+
+`Run: python3 flux.py image KF-8F-TEST-END --images draft-2/out/keyframes/KF-8F-TEST.jpg`
+
+```
+Image 1 is the aerial yacht shot. Change two things. First, the wake and the sea behind the yacht have become a moving Old Master oil painting: thick visible brushstrokes, warm amber varnish and deep painted greys and blues spreading outward from the wake, while the yacht itself and the sea ahead of it stay a real photograph. Second, in the painted water beside the wake, a single-masted medieval cog with one square sail sails alongside the yacht, painted in the same Old Master style. Keep the camera angle, the yacht, its position and the horizon exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8F-TEST --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8F-TEST.jpg draft-2/out/keyframes/KF-8F-TEST-END.jpg`
+
+```
+Core summary: A modern yacht speeds out to sea, and its wake turns into a living oil painting from which a medieval ship rises to sail alongside it.
+Scene: The North Sea off Hamburg harbour, overcast day. One continuous aerial shot, no cuts; the drone keeps pace with the yacht.
+Beat 1 [0.0s-2.0s]: High aerial tracking shot. The white yacht speeds forward, its photographic wake fanning out behind it.
+Beat 2 [2.0s-4.0s]: The wake turns into oil paint, stroke by stroke, spreading outward from the yacht's stern across the sea behind it, like wet paint soaking through canvas.
+Beat 3 [4.0s-6.0s]: Out of the painted water, a painted medieval cog with one square sail rises and surges forward until it sails alongside the yacht.
+Audio:
+Beat 1: a powerful engine, hull slapping waves, wind.
+Beat 2: the wind deepens; the hiss of foam slows and softens.
+Beat 3: water pouring off timber, canvas snapping taut, creaking rope.
+{{NO_MUSIC}}
+Style: Real aerial footage for the yacht and the sea ahead of it; {{LOOK_1400}} for everything the paint touches.
+{{NO_SUBS}}
+```
+
+### 2C · A2 · image-to-video · 16:9 · 6 s · the coffee chug
+
+It tests a performance: one unbroken pull from a litre tankard, with his throat working, while Klaus stays painted in a photographic office. There's no woman in the frame, so it avoids the moderation problem. If the take passes, it is the real 2C.
+
+**KF-2C · 16:9 · image 1 = K-02, image 2 = P-OFFICE-DAY**
+
+`Run: python3 flux.py image KF-2C --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-OFFICE-DAY.jpg`
+
+```
+Image 1 is Klaus. Image 2 is the office. A locked-off medium shot of Klaus from image 1 sitting at the nearest desk in the office of image 2, facing the camera across his monitor, wearing a black office headset over his ears. In his right hand, resting on the desk, is a large pewter tankard full to the brim with black coffee. The brass ship's lantern glows beside his keyboard; the sword leans on the filing cabinet behind him. Klaus stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure on his face, hands and coat. {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+```
+
+**KF-2C-END · edit of KF-2C**
+
+`Run: python3 flux.py image KF-2C-END --images draft-2/out/keyframes/KF-2C.jpg`
+
+```
+Image 1 is the office shot. Change only the painted man: he has set the pewter tankard down on the desk, upside down and empty, and sits upright with his mouth closed, utterly calm, looking straight ahead. A drop of coffee on his beard. Keep his painted rendering, the headset, the office, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 2C --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2C.jpg draft-2/out/keyframes/KF-2C-END.jpg`
+
+```
+Core summary: A pirate who is a living oil painting sits on a video call in a real office and drains a litre tankard of coffee in one long unbroken pull.
+Scene: An open-plan corporate office in daytime. One single unbroken shot from a fixed tripod: no cuts, no new angles, the framing never changes.
+Subjects: {{KLAUS}} He wears a black office headset.
+Beat 1 [0.0s-1.0s]: Klaus lifts the heavy pewter tankard to his mouth.
+Beat 2 [1.0s-5.0s]: He tips his head back and drinks in one long unbroken pull, his throat working with each gulp, the tankard rising higher and higher, never pausing for breath.
+Beat 3 [5.0s-6.0s]: He sets the empty tankard down upside down on the desk and sits perfectly still, mouth closed.
+Audio:
+Beat 1: pewter scraping on the desk.
+Beat 2: steady loud gulping. From his headset, faintly, a cheerful woman's voice keeps talking: "…so if we can just align on the key deliverables going forward…"
+Beat 3: the tankard thuds on the desk.
+Ambience: fluorescent hum, distant keyboards.
+{{NO_MUSIC}}
+Style: {{LOOK_OFFICE}} {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 8C-TEST · A3 · image-to-video · 21:9 · 6 s · the touchscreen helm
+
+It tests a gag with a device: a painted hand on a real touchscreen, the wipers responding, and a second person's hand coming in to tap. This test uses the bridge plate, which will be kept for the real shot. Klaus wears his plain coat here; the steward jacket comes in phase B.
+
+**P-BRIDGE · 21:9 · text to image**
+
+`Run: python3 flux.py image P-BRIDGE --aspect 21:9`
+
+```
+The bridge of a sleek modern luxury motor yacht in daylight. There is no ship's wheel: the helm is a single large glossy touchscreen console showing a navigation chart, set into white leather and carbon fibre, with a captain's chair before it. A wide raked windscreen with two windscreen wipers at rest looks out over the white foredeck onto the grey North Sea and the cranes of Hamburg harbour falling behind. No people. Real photograph, anamorphic widescreen, no readable text, no logos.
+```
+
+**KF-8C-TEST · 21:9 · image 1 = K-02, image 2 = P-BRIDGE**
+
+`Run: python3 flux.py image KF-8C-TEST --aspect 21:9 --images cast/characters/K-02.jpg cast/plates/P-BRIDGE.jpg`
+
+```
+Image 1 is Klaus. Image 2 is the yacht's bridge. A locked-off medium-wide shot from the side of the bridge in image 2: Klaus from image 1 stands at the touchscreen helm, frowning down at it, his right index finger raised above the screen. Beside him at the edge of the frame stands {{IT_ADMIN}} The windscreen and its wipers are clearly visible behind them. Klaus stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure on his face, hands and coat; everything and everyone else is a real photograph. Anamorphic widescreen, real daylight.
+```
+
+`Run: python3 flux.py video 8C-TEST --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8C-TEST.jpg`
+
+```
+Core summary: A pirate who is a living oil painting tries to steer a modern yacht by jabbing its touchscreen and turns on the windscreen wipers instead; a young IT administrator quietly taps the right button.
+Scene: The bridge of a modern luxury yacht at sea, daylight. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Subjects: {{KLAUS}} Beside him: {{IT_ADMIN}}
+Beat 1 [0.0s-2.0s]: Klaus jabs the touchscreen hard with one finger, like pressing a stubborn latch.
+Beat 2 [2.0s-4.0s]: Outside on the windscreen, both wipers swing back and forth across the dry glass. Klaus stares at them, offended.
+Beat 3 [4.0s-6.0s]: Without a word, the IT administrator leans in and taps the screen once. The wipers stop. Klaus nods as if he meant that.
+Audio:
+Beat 1: a hard tap on glass, a cheerful electronic chime.
+Beat 2: wipers squeaking on dry glass.
+Beat 3: one soft tap, a second chime; the engine note rises smoothly.
+Ambience: a deep engine hum, wind over the deck.
+{{NO_MUSIC}}
+Style: Photorealistic anamorphic widescreen footage. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+### 1C · A4 · image-to-video · 21:9 · 5 s · the matched close-up, part 1
+
+The API's minimum clip length is 5 s. Take 1 was rendered with a prompt timed for 4 s.
+
+It tests the opening cut: 1400's close-up and the call tile must hold the same face at the same size. 1C pushes in from KF-1B-END. 2A is the same framing with the storm swapped for a webcam view of the office and a headset added. The call window itself is added in the edit.
+
+**KF-1C-END · edit of KF-1B-END · 21:9**
+
+`Run: python3 flux.py image KF-1C-END --images draft-1/out/keyframes/KF-1B-END.jpg`
+
+```
+Image 1 is the bow painting. Reframe it as a tight close-up on the shouting man's face, centred, his eyes and open mouth filling the middle of the frame, the raised sword now out of frame above, rain on his face, the storm dark and soft behind him. Keep his face, beard, scar, expression and the Old Master oil-painting rendering exactly as in image 1.
+```
+
+`Run: python3 flux.py video 1C --mode i2v --aspect 21:9 --duration 5 --keyframes draft-1/out/keyframes/KF-1B-END.jpg draft-2/out/keyframes/KF-1C-END.jpg`
+
+```
+Core summary: A painted pirate captain shouts to his crew in a storm as the camera pushes in to a tight close-up of his face.
+Scene: The bow of a medieval cog at night in a storm, 1400. One continuous take, no cuts.
+Subjects: {{KLAUS}}
+Beat 1 [0.0s-5.0s]: Steady push-in from the medium shot to a tight close-up of Klaus's face as he shouts, sword raised above him.
+Audio:
+Beat 1: Klaus shouts at full voice, "Hear me, all of you! Today, we—"
+Ambience: storm wind, rain on timber, waves slamming the hull.
+{{V_KLAUS}}
+{{NO_MUSIC}}
+Style: {{LOOK_1400}}
+{{NO_SUBS}}
+```
+
+### 2A · A4 · image-to-video · 16:9 · 5 s · the matched close-up, part 2: the call tile
+
+**KF-2A · edit of KF-1C-END · 16:9**
+
+Take 1 came out framed by a monitor bezel, and Klaus lost his paint. Take 2 adds the paint lines and "no bezel" to the prompt.
+
+`Run: python3 flux.py image KF-2A --aspect 16:9 --images draft-2/out/keyframes/KF-1C-END.jpg`
+
+```
+Image 1 is the painted close-up. Keep the man's face exactly the same size, in the same position, with the same open-mouthed shouting expression. He stays an Old Master oil painting exactly as in image 1: thick visible brushstrokes, amber varnish, craquelure and Rembrandt chiaroscuro on his face, beard and coat, never photographic skin. The image fills the whole frame edge to edge: no monitor, no screen bezel, no border. Change three things: he now wears a black office headset with a small microphone boom by his mouth; the rain is gone from his face; and the storm behind him is replaced by a real, photographic, slightly blurred office wall with a whiteboard, seen through a laptop webcam with slight wide-angle distortion and flat fluorescent light. He stays the only painted thing in the frame.
+```
+
+`Run: python3 flux.py video 2A --mode i2v --aspect 16:9 --duration 5 --keyframes draft-2/out/keyframes/KF-2A.jpg`
+
+```
+Core summary: Seen through a laptop webcam, a pirate who is a living oil painting keeps shouting a rousing speech, with total conviction, into a muted video call.
+Scene: A webcam view of a man in an office, head and shoulders. Locked-off webcam, one continuous take, no cuts.
+Subjects: {{KLAUS}} He wears a black office headset.
+Beat 1 [0.0s-5.0s]: Klaus keeps shouting into the webcam with total conviction, fist rising into frame once, eyes blazing. His mouth moves constantly, but we hear nothing from him.
+Audio:
+Beat 1: no voice at all. Only a faint fluorescent hum and the soft hiss of a laptop microphone.
+{{NO_MUSIC}}
+Style: Photorealistic webcam footage of a real office; flat fluorescent light, slight wide-angle distortion. {{PAINT_IN_OFFICE}}
+{{NO_SUBS}}
+```
+
+## Phase A results (8 Dec)
+
+Spent $2.71 of the $8 budget for phase A: 9 stills (1 reroll) and 5 drafts of 5–6 s. Each draft was reviewed on a contact sheet at 2 frames per second.
+
+| Test | Verdict | What happened | Change for the real shot |
+|---|---|---|---|
+| 8F-TEST, wake to paint | **Pass** | The paint spreads out from the wake at about 1–2 s, and the cog appears beside the yacht at about 3 s and holds | The paint reads as a brown tint, like draft 1's 8F. Say the sea keeps its greys and blues and gains brushstrokes and varnish. Build from P-YACHT, so the yacht is heading out of the harbour, not into it |
+| 2C, the coffee chug | **Pass, with notes** | A full tip-back pull, and Klaus stays painted. A stray hand-to-head at about 4.5 s, and he sets the tankard down upright | Frame it tighter (a medium close-up) so his throat reads. Add "his free hand stays on the desk". Take 2 |
+| 8C-TEST, touchscreen helm | **Weak** | The wipers barely move, the jab is soft, the IT administrator taps at about 4.5 s, and the shot is too wide for the gag | Split it: 8C-1 is a closer shot from behind Klaus, with the screen and the windscreen both large, the jab and the wipers going full speed. 8C-2 is the IT administrator's hand tapping Autopilot as an insert |
+| 1C, push-in | **Fail** | No push-in: the model held the wide shot, the sword changed shape, then it cut hard to the close-up at about 4 s | Drop the push-in. 1C becomes a clip of the close-up only, starting from KF-1C-END. The edit cuts from 1B to 1C, or punches in |
+| 2A, call tile | **Pass** | Painted throughout, mouth going, fist up, and the face size matches KF-1C-END | The whiteboard text is garbled. Reroll KF-2A with "a blank whiteboard" and a photographic wall (the left wall came out painted) |
+
+**What the tests show:** keyframes with an edited end frame hold the paint and carry a single transformation well (8F, 2C). A camera move asked for inside a clip becomes a hard cut, so any reframing should be a separate keyframe or done in the edit. Gags need framing tight enough that the thing being reacted to fills the frame.
 
 # Part 1 — New looks (stills)
 

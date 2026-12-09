@@ -81,6 +81,10 @@ Takes per draft by tier. **T1 is 5 takes:** shots that depend on a performance o
 
 New video comes to about 147 s requested, for about 70 s on screen.
 
+## Findings from phase A
+
+The results are in `prompts.md` under "Phase A results". 8F, 2C and 2A pass. 8C needs splitting into two shots. 1C's push-in fails, so it becomes a clip of the close-up only. The API's minimum clip length is **5 s**, so every 3–4 s shot in the table above is requested at 5 s and trimmed in the edit. That adds about 12 s of drafts, roughly $1.
+
 ## Schedule
 
 - **Tue 8 Dec:** phase A tests. Run the 8F test first, because if it fails, Scene 8's climax needs a different idea. Then phase B.
