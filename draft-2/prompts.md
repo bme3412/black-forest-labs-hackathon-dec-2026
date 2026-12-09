@@ -366,6 +366,202 @@ Every keyframe for draft 2 is done: 58 in `draft-2/out/keyframes/`, including th
 
 **API limit:** at most 8 jobs at a time per endpoint. More return 429 and aren't charged.
 
+## Phase C audit and rerolls (9 Dec)
+
+Before phase D, all 58 keyframes were checked at full size for continuity, story beats and physics, along with the first and last frames of the ten draft-1 clips the cut reuses (1A, 3A, 3B, 4A, 5A, 5B, T2, 6A, 6B, 6C). This section lists what the audit found, the rerolls that fix it, in the order they must run, and the budget.
+
+**Physics:** clean apart from one frame. No extra fingers or limbs, nobody merging into furniture, nobody unsupported. The one violation is the floating champagne glass in KF-8D-END (R5).
+
+**Found, to fix (R1–R10 below):**
+
+- Scene 4: Anna vanishes from KF-4D, 4D-END and 4E, though she sits at Klaus's shoulder in 4M and 4F, and her chair is in frame. KF-4D asked for a medium close-up with her out of frame; the model went wide instead, so the fix adds her back rather than tightening the shot. KF-4E also loses two of the four executives.
+- Scene 4: the man in the grey suit in KF-4F and 4F-END isn't Felix, though "His father's on the board" is about him.
+- Scene 9: the three other board members are silver-haired Voss lookalikes, unlike anyone in Scene 4's board, and KF-9C reads as Voss triplets. One board member vanishes in 9A-END. The whole board vanishes in 9B and 9B-END, though the camera faces the sofa's wall. 9D seats Anna on the sofa. 9C's sheet is headed "OPERATIONS SUMMARY", not the invoice.
+- Scene 8: KF-8E still flies the navy flag, though it plays after the flag swap in 8D. Voss has no glasses in 8D and 8D-END, though he wears them in 4B, 4C and 8G. In 8D-END his glass floats beside his chest.
+- Beats the keyframes miss: KF-7A-END (Klaus never turns to Anna) and KF-5A-FINGER (no finger on the page).
+- KF-INS-9 is in dollars; 4A's screen says €2.4 billion.
+- Smaller: Klaus reads as photographic in KF-8A and 8A-END. The tankard is upright in KF-2C-END and 2D. In 2D the colleagues are still staring. In 2B-END only three or four heads have turned.
+
+**Found, accepted:**
+
+- 4A (draft 1, enhanced) shows about nine executives in navy suits, no visible Klaus or Anna, and a screen on the side wall; 4M has four executives with Klaus and Anna and a TV on the back wall. To be judged in the rough cut (decision 1).
+- The 7A/7B break room holds ten of the eleven: the long-haired IT administrator is missing. It comes from draft 1's KF-7A, which is 7A's start frame.
+- 2A's loose hair against the bun from 2B on (2A matches 1C for the cut). 5B's desk is dark wood, 5A's is grey. The garbled "SOVUL SHAKES" sign in 5A (from draft 1's KF-5A). 8H's painted sky. The garbled logo on Anna's jacket in 9D. KF-2B's missing reach and KF-8F-END's amber frame (already decided above).
+
+**Corrections to the first pass:** five men on the sofa in Scene 9 is intended (the script says "the board"). KF-5C-END is fine: the open palm comes from the left, Klaus's hand from the right.
+
+**How to run a reroll.** `flux.py` never overwrites: a second render lands as `KF-X.2.jpg`. Compare it with the current `KF-X.jpg` against the "Check" line. If it passes, move the old file to `draft-2/out/takes/KF-X.rN.jpg` (the next free N) and rename the new one to `KF-X.jpg`. If it fails, move the new file to `takes/` and try again, up to three tries before rethinking the prompt. Run each chain top to bottom, because later frames are edits of earlier ones. Independent chains can run side by side, at most 8 jobs at a time.
+
+**Budget:** 26 stills at about 1.7 tries each, about 44 renders at $0.14, so about $6.20. That leaves about $2.40 of phase C's $17. Logged spend before the rerolls is $77.59 against the $95 guard, so the guard doesn't need raising.
+
+**Decisions to make:**
+
+1. 4A's boardroom: accept for now and judge it in the rough cut (recommended), or re-render 4A in phase D (about $3 with the enhance).
+2. INS-9 euros: reroll R8 for $0.14 (recommended), or cover the figures in the edit.
+3. R10 (Klaus's paint in 8A): run it, or accept him as he is at that size.
+
+**R1 · Scene 9 chain (8 stills).** The board is rebuilt from Scene 4's executives, using KF-4D as the reference for their faces. Voss sits next to Felix, so 9C and 9D frame them together.
+
+`Run: python3 flux.py image KF-9A-BASE --aspect 21:9 --images cast/plates/P-SALON.jpg cast/characters/V-QZIP.jpg cast/characters/F-2026.jpg draft-2/out/keyframes/KF-4D.jpg`
+
+```
+Image 1 is the yacht's salon. Image 2 is Voss. Image 3 is Felix. Image 4 is a board meeting. A wide locked-off shot of the salon in image 1: exactly five men sit in a tidy row on the long white sofa, knees together, like schoolboys waiting outside the headmaster's office. From left to right: the dark-haired man in the navy suit from image 4; the grey-haired man with dark-rimmed glasses from image 4; the man with short greying hair in the navy suit from image 4; Voss from image 2, in his navy quarter-zip and rimless glasses; and at the right end, Felix from image 3, in his slim grey suit and white sneakers. The three men from image 4 wear their suits without ties. Every face is different, and each keeps its face from images 2, 3 and 4. Do not include the painted man from image 4. In front of them, the glass coffee table, with a clear empty space in front of the table. Real photograph, anamorphic widescreen, soft daylight from the windows.
+```
+
+Check: five different men, the three from Scene 4 recognisable, Voss with glasses next to Felix, no painted figure.
+
+`Run: python3 flux.py image KF-9A-K --images draft-2/out/keyframes/KF-9A-BASE.jpg cast/characters/K-STEWARD.jpg` with the KF-9A-K prompt in its scene section, adding at the end: "All five men stay seated on the sofa exactly as in image 1; the painted man stands to the right of the table and hides none of their faces."
+
+`Run: python3 flux.py image KF-9A --images draft-2/out/keyframes/KF-9A-K.jpg cast/characters/A-2026.jpg` with the KF-9A prompt in its scene section, adding: "She stands on the near side of the table, beside the painted man, not between the table and the sofa. All five seated men stay exactly as in image 1."
+
+`Run: python3 flux.py image KF-9A-END --images draft-2/out/keyframes/KF-9A.jpg` with the KF-9A-END prompt in its scene section, adding: "All five men stay seated on the sofa, and none of them is removed."
+
+`Run: python3 flux.py image KF-9B --images draft-2/out/keyframes/KF-9A-END.jpg`
+
+```
+Image 1 is the salon. Move the camera closer, keeping it on the same side of the room and facing the same way as in image 1: a medium shot of the painted man leaning over the glass table, his hand flat on the sheet of rough paper, and the woman in the white catering jacket standing beside him holding a printed spreadsheet. Behind the table, the five men still sit in a row on the white sofa, slightly soft, their knees and faces visible past the table. Keep every face and costume exactly as in image 1. The painted man stays an Old Master oil painting exactly as in image 1; everyone else and the salon stay a real photograph.
+```
+
+`Run: python3 flux.py image KF-9B-END --images draft-2/out/keyframes/KF-9B.jpg`
+
+```
+Image 1 is the salon. Change only the woman in the white catering jacket: standing where she stands in image 1, she leans forward and lays her printed spreadsheet flat on top of the rough paper on the glass table, her fingertips on it. No one is added. The painted man, the five seated men, the framing and the salon stay exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-9C --images draft-2/out/keyframes/KF-9A.jpg`
+
+```
+Image 1 is the salon. Reframe it as a medium close-up of the silver-haired man in the navy quarter-zip and rimless glasses on the sofa, holding a crisp printed sheet headed "INVOICE" in both hands and reading it. Beside him on the sofa, softer, the young man in the slim grey suit on one side and the man with short greying hair on the other, each with his own face exactly as in image 1. Keep the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-9D --images draft-2/out/keyframes/KF-9A.jpg`
+
+```
+Image 1 is the salon. Reframe it as a medium close-up of the young man with slick dark hair in the slim grey suit at the right end of the sofa, leaning over toward the silver-haired man in the navy quarter-zip beside him to peer at the printed sheet in that man's hands, eager and blank. The only two people in the frame are these two seated men; no woman is in the frame. Keep both faces, their clothes and the light exactly as in image 1.
+```
+
+Check, whole chain: the same five faces in every frame; nobody vanishes; Anna is always standing; 9C's sheet says INVOICE.
+
+**R2 · Scene 4: Anna back in 4D and 4E (3 stills).** KF-4D keeps its Klaus and gains Anna; 4D-END is rebuilt from it.
+
+`Run: python3 flux.py image KF-4D --images draft-2/out/keyframes/KF-4D.jpg cast/characters/A-2026.jpg`
+
+```
+Image 1 is the board meeting. Image 2 is Anna. Add exactly one new person, Anna from image 2, seated in the chair immediately to the right of the painted man at the near corner of the table, close enough that their shoulders almost touch, a notepad in front of her, looking down the table. She is a real photograph. Keep the painted man an Old Master oil painting exactly as in image 1, and keep the four executives, the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-4D-END --images draft-2/out/keyframes/KF-4D.jpg` with the KF-4D-END prompt in its scene section, adding: "The woman beside him stays exactly as in image 1."
+
+`Run: python3 flux.py image KF-4E --images draft-2/out/keyframes/KF-4M.jpg`
+
+```
+Image 1 is the board meeting. Reframe it as a medium shot down the table toward the young man with slick dark hair in the slim grey suit, who rises from his chair with a very pleased grin. Everyone else stays seated exactly where they sit in image 1: the painted man and the woman beside him at the near corner, the dark-haired man and the man with short greying hair in navy suits, and the grey-haired man with dark-rimmed glasses. Keep every face, the painted man's Old Master oil-painting rendering, the room and the light exactly as in image 1.
+```
+
+Check: Anna at Klaus's shoulder; four executives in 4E.
+
+**R3 · Scene 4: Felix in 4F (2 stills).**
+
+`Run: python3 flux.py image KF-4F --images draft-2/out/keyframes/KF-4F.jpg cast/characters/F-2026.jpg`
+
+```
+Image 1 is the board meeting. Image 2 is Felix. Change only the man in the light grey suit at the table: he is Felix from image 2, young, with slick dark hair and a pleased grin, in the same seat and pose. Keep the painted man, the woman, the other executives, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-4F-END --images draft-2/out/keyframes/KF-4F.jpg` with the KF-4F-END prompt in its scene section.
+
+Check: Felix matches 4E and 4M.
+
+**R4 · Scene 8: the skull flag in 8E (1 still).**
+
+`Run: python3 flux.py image KF-8E --images draft-2/out/keyframes/KF-8E.jpg draft-2/out/keyframes/KF-8D-END.jpg`
+
+```
+Image 1 is the sun deck. Image 2 shows the new flag. Change only the flag on the flagpole: it is now the black flag with the white skull from image 2, snapping in the wind. Keep Felix, the caterer, the tray, the deck, the framing and the light exactly as in image 1.
+```
+
+**R5 · Scene 8: Voss's glasses and the floating glass (2 stills).**
+
+`Run: python3 flux.py image KF-8D --images draft-2/out/keyframes/KF-8D.jpg`
+
+```
+Image 1 is the sun deck. Change only this: the silver-haired man wears thin rimless glasses. Keep his face, everything else, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-8D-END --images draft-2/out/keyframes/KF-8D.jpg`
+
+```
+Image 1 is the flag being lowered. Change three things: at the top of the flagpole now flies a black flag with a simple white skull, snapping in the wind; the navy flag lies folded over the caterer's arm; and the silver-haired man has set his champagne glass down on the flat top of the rail beside him and applauds politely with both hands, delighted. Keep his rimless glasses, the faces, the framing, the yacht and the light exactly as in image 1.
+```
+
+Check: glasses in both; the glass stands on the rail, held by nothing.
+
+**R6 · Scene 7: Klaus turns to Anna (1–2 stills).**
+
+`Run: python3 flux.py image KF-7A-END --images draft-1/out/keyframes/KF-7A.jpg`
+
+```
+Image 1 is the break room at night. Change only the painted man: he has turned his back on the whiteboard and faces the woman in the mustard cardigan beside him, his body turned toward her and his face in three-quarter view to the camera, looking down at her. Keep his Old Master oil-painting rendering, everyone else, the room, the framing and the light exactly as in image 1.
+```
+
+Then compare the room and the people with the current KF-7B-END. If they match, keep 7B-END. If not, rebuild it with the KF-7B-END prompt in its scene section, from the new 7A-END.
+
+**R7 · Scene 5: the finger (1 still).**
+
+`Run: python3 flux.py image KF-5A-FINGER --images draft-2/out/keyframes/KF-5A-P2.jpg`
+
+```
+Image 1 is the night office. Change two things: the painted man's right hand has left the mouse and rests on the second printed page on the desk, his forefinger extended and touching the top line of the page, his left hand off the keyboard; and the woman stands beside the desk with her arms folded, looking at him. Keep both their faces and clothes, the painted man's Old Master oil-painting rendering, the office and the light exactly as in image 1.
+```
+
+KF-5D and 5D-END are reframes that don't show his hands, so they stay.
+
+**R8 · INS-9 in euros (1 still, decision 2).** The KF-INS-9 prompt in its scene section, adding: "Every figure is in euros, written with the € sign; there are no dollar signs."
+
+**R9 · Scene 2 (4 stills).**
+
+`Run: python3 flux.py image KF-2B-END --images draft-2/out/keyframes/KF-2B-END.jpg`
+
+```
+Image 1 is the office. Change only the colleagues in the background: every one of them has turned in their seat to stare at the painted man. Keep the painted man, the woman at the next desk, the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-2C-END --images draft-2/out/keyframes/KF-2C-END.jpg`
+
+```
+Image 1 is the medium close-up. Change only the pewter tankard: it stands upside down on the desk, its open mouth on the desk and its base in the air. Keep the painted man, the drop of coffee in his beard, the framing, the office and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-2D --images draft-2/out/keyframes/KF-2D.jpg`
+
+```
+Image 1 is the office. Change two things: the pewter tankard on the painted man's desk stands upside down, its open mouth on the desk; and every colleague in the background is back at work, looking at their own screen. Keep the painted man, the woman, the room, the framing and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py image KF-2D-END --images draft-2/out/keyframes/KF-2D.jpg` with the KF-2D-END prompt in its scene section.
+
+**R10 · Scene 8: Klaus painted on the gangway (2 stills, decision 3).**
+
+`Run: python3 flux.py image KF-8A --images draft-2/out/keyframes/KF-8A.jpg cast/characters/K-STEWARD.jpg`
+
+```
+Image 1 is the caterers boarding the yacht. Image 2 is Klaus, painted. Change only the man in the steward's jacket on the quay: render him as an Old Master oil painting exactly like image 2, with thick brushstrokes, amber varnish and craquelure, in the same place and pose. Only he is painted: the sky, the water, the warehouses, the yacht, the quay and the caterers stay exactly the photograph of image 1, with no paint texture and no amber tint.
+```
+
+`Run: python3 flux.py image KF-8A-END --images draft-2/out/keyframes/KF-8A-END.jpg cast/characters/K-STEWARD.jpg` with the same prompt, changing "on the quay" to "on the yacht".
+
+Check: one Klaus, painted; the rest of the frame unchanged.
+
+**Reroll results (9 Dec).** All ten done: 24 keyframes replaced, 34 renders including one moderated refusal, $4.64 (logged spend $82.23). Every replaced frame's old version is in `draft-2/out/takes/` as its next `.rN`. Decisions taken: 4A is accepted for now, INS-9 was rerolled in euros, and R10 was run.
+
+- **R1, Scene 9:** done, with changes to the plan. KF-9A-K's first take hid Voss behind Klaus, so the second puts Klaus to the right of the sofa. KF-9A with Anna's A-2026 sheet was refused by moderation ("Protected Content", charged). The retry used Anna cropped from the old KF-9A in her catering jacket as image 2, and put her across the room from Klaus. A third take moved the two of them together in front of the table: Klaus towers over the board and hides the executive with the glasses, but Voss and Felix stay clear. 9A-END, 9B, 9B-END, 9C and 9D are all built from that 9A and passed first time. 9B keeps the board on the sofa behind Klaus. In 9B-END Anna has already straightened up, her spreadsheet lying on the tally sheet, which is where the clip's beat ends. Known flaw: 9C and 9D put Voss's neighbours on the opposite sides from the wide shot.
+- **R2, R3, Scene 4:** done. Anna is back in 4D, 4D-END and 4E, and 4E has all four executives. KF-4F's first take gave Felix a tie; the second adds "open-collared white shirt, no tie".
+- **R4, R5, Scene 8:** done. 8E flies the skull flag; Voss wears his glasses in 8D and 8D-END. In 8D-END's first take the caterer held a second skull flag; in the kept take the floating glass is gone, and neither the glass nor the navy flag is in frame. The 8D clip prompt now has Voss set his glass down on the rail.
+- **R6, R7:** done. Klaus faces Anna in 7A-END, and the current 7B-END still matches its room, so it stays. His finger is on the page in 5A-FINGER.
+- **R8:** done. INS-9 is in euros. Its figures came out smaller (€12.48 million principal); the TOTAL DUE box is still empty for the edit.
+- **R9, Scene 2:** partly. 2B-END's second take turns every head while Anna keeps working; the first had her stare too. 2D's colleagues are back at work. FLUX would not turn the tankard upside down: two takes of 2C-END left it upright, and on 2D it melted into a metal dish. So the tankard stays upright in 2C-END, 2D and 2D-END, and the 2C clip prompt now sets it down "with a thud" rather than upside down.
+- **R10:** done. Klaus is a little more painted in 8A and 8A-END. The gain is small at that size.
+
 ## Scene 1 — The legend · 21:9
 
 1A and 1B are reused from draft 1. The edit cuts 1B before Klaus shouts, so the shout plays in 1C's close-up. Draft 1's 1A voice-over is replaced in the edit.
@@ -494,7 +690,7 @@ Scene: An open-plan corporate office in daytime. One single unbroken shot from a
 Subjects: {{KLAUS}} He wears a black office headset.
 Beat 1 [0.0s-1.0s]: Klaus lifts the heavy pewter tankard to his mouth. His left hand stays flat on the desk.
 Beat 2 [1.0s-5.0s]: He tips his head back and drinks in one long unbroken pull, his throat working with each gulp, the tankard rising higher and higher, never pausing for breath. His left hand never moves.
-Beat 3 [5.0s-6.0s]: He sets the empty tankard down upside down on the desk and sits perfectly still, mouth closed.
+Beat 3 [5.0s-6.0s]: He sets the empty tankard down on the desk with a thud and sits perfectly still, mouth closed.
 Audio:
 Beat 1-2: steady loud gulping. From his headset, thin and compressed, a cheerful woman's voice says, "…Great. Thanks, Klaus. So, circling back on the action items from our last alignment session…"
 Beat 3: the tankard thuds on the desk.
@@ -1235,7 +1431,7 @@ Scene: The sun deck of the yacht SYNERGY at sea, daylight. One continuous take f
 Subjects: {{VOSS_2026}} He wears a navy quarter-zip instead of the suit. At the flagpole: an older caterer in a white jacket with a grey moustache.
 Beat 1 [0.0s-2.5s]: The caterer hauls down the navy corporate flag hand over hand.
 Beat 2 [2.5s-4.5s]: He runs a black flag with a white skull up the pole; it snaps open in the wind.
-Beat 3 [4.5s-6.0s]: Voss tucks his glass under his arm, applauds politely and speaks, delighted.
+Beat 3 [4.5s-6.0s]: Voss sets his glass down on the rail beside him, applauds politely and speaks, delighted.
 Audio:
 Beat 1-2: the halyard rattling against the pole, flag cloth cracking in the wind.
 Beat 3: polite clapping. Voss says, "Love the new branding."
@@ -1502,7 +1698,7 @@ Image 1 is the salon. Reframe it as a medium close-up of the silver-haired man i
 Core summary: The chief executive reads the six-hundred-year invoice and his mouth falls open.
 Scene: The salon of a yacht. Locked-off camera, one continuous take, no cuts.
 Subjects: {{VOSS_2026}} He wears a navy quarter-zip.
-Beat 1 [0.0s-2.5s]: Voss reads down the spreadsheet, calm.
+Beat 1 [0.0s-2.5s]: Voss reads down the invoice, calm.
 Beat 2 [2.5s-5.0s]: His eyes reach the bottom. He stops. His mouth slowly falls open. He says nothing.
 Audio:
 Beat 2: a single sharp intake of breath, then silence.
