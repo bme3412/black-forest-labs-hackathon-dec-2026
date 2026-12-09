@@ -25,13 +25,14 @@ OUT = ROOT / "draft-2/out/dub"
 
 # Fill voice_id from `dub.py voices`. Briefs follow the V_ blocks in prompts.md.
 CAST = {
-    "Klaus":   {"voice_id": "", "say": "Daniel", "brief": "low gravelly baritone, faint North German accent, slow and flat; shouts only where scripted"},
-    "Anna":    {"voice_id": "", "say": "Moira", "brief": "quiet dry alto, flat and tired, an accountant at the end of a double shift"},
-    "Voss":    {"voice_id": "", "say": "Reed (English (UK))", "brief": "soft smooth tenor, a chairman reading prepared remarks, never raised"},
-    "Felix":   {"voice_id": "", "say": "Fred", "brief": "fast, loud and bright, a young founder pitching on stage"},
-    "Sabine":  {"voice_id": "", "say": "Samantha", "brief": "bright and friendly, sing-song lift at the end of each line"},
-    "Chairman (off-screen)": {"voice_id": "", "say": "Eddy (English (UK))", "brief": "soft and smooth, a chairman at a press conference"},
+    "Klaus":   {"voice_id": "N2lVS1w4EtoT3dr4eOWO", "say": "Daniel", "brief": "low gravelly baritone, faint North German accent, slow and flat; shouts only where scripted"},
+    "Anna":    {"voice_id": "Xb7hH8MSUJpSbSDYk0k2", "say": "Moira", "brief": "quiet dry alto, flat and tired, an accountant at the end of a double shift"},
+    "Voss":    {"voice_id": "cjVigY5qzO86Huf0OWal", "say": "Reed (English (UK))", "brief": "soft smooth tenor, a chairman reading prepared remarks, never raised"},
+    "Felix":   {"voice_id": "TX3LPaxmHKxFdv7VOQHJ", "say": "Fred", "brief": "fast, loud and bright, a young founder pitching on stage"},
+    "Sabine":  {"voice_id": "cgSgspJ2msm6clMCkdW9", "say": "Samantha", "brief": "bright and friendly, sing-song lift at the end of each line"},
+    "Chairman (off-screen)": {"voice_id": "onwK4e9ZLuTAKqWW03F9", "say": "Eddy (English (UK))", "brief": "soft and smooth, a chairman at a press conference"},
 }
+TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 SHOUT = {"1C", "2B"}  # lines delivered at full voice
 
 
@@ -76,7 +77,7 @@ def voice_line(speaker, text, clip, say):
         sys.exit(f"ElevenLabs {r.status_code}: {r.text[:300]}")
     mp3 = wav.with_suffix(".mp3")
     mp3.write_bytes(r.content)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", str(wav)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", TRIM, "-ar", "44100", "-ac", "1", str(wav)], check=True)
     mp3.unlink()
     return wav
 
