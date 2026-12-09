@@ -293,4 +293,319 @@ Spent $1.14 of the $5 budget for phase B: 9 stills, including 1 reroll. Each new
 
 # Part 2 — Clips
 
-_To be written shot by shot, following the table in `render-plan-v7.md`._
+_Written scene by scene in phase C, in the order of `render-plan-v7.md`. Every shot is a 5 s minimum. Each clip with Klaus in it has painted start and end keyframes._
+
+## Scene 8 — The offsite · 21:9
+
+Scene 8 is photographic, apart from Klaus and the paint in 8F. The eleven wear the E-CATER whites and Klaus wears K-STEWARD. On the sun deck, KF-8B is the master, and 8D, 8E, 8G and 8H are edits of it. The master's caterer is the older accountant with the grey moustache, so the master holds no woman's face, and Klaus can be added to it in one step.
+
+**Scene 8 keyframes, done 8 Dec:** 15 keyframes plus 5 rerolls, $2.94. Rejected takes are in `draft-2/out/takes/`. KF-8A took three tries: the paint leaked over the frame, then Klaus was duplicated. Rerolls also fixed Voss's glasses (8G), the flag behind Klaus (8H) and a second duplicated Klaus (8A-END). KF-8F-END painted the whole frame in warm amber rather than just the wake. It's kept, because the video spreads it gradually.
+
+### 8A · image-to-video · 21:9 · 6 s · keyframes KF-8A at start, KF-8A-END at end
+
+**KF-8A-BASE · 21:9 · image 1 = P-YACHT, image 2 = E-CATER**
+
+Step 1 of the two-step build: the eleven without Klaus.
+
+`Run: python3 flux.py image KF-8A-BASE --aspect 21:9 --images cast/plates/P-YACHT.jpg cast/characters/E-CATER.jpg`
+
+```
+Image 1 is the yacht at the quay. Image 2 is eleven caterers. A wide locked-off shot from the quay in image 1, side-on to the yacht's stern and gangway: the eleven people from image 2, in their white catering jackets and black trousers, file up the gangway in single file, each carrying a silver tray of champagne flutes or canapés at shoulder height. The first ones are already stepping onto the stern deck; the last is still on the quay at the foot of the gangway, and there is room behind the last one for one more person. Keep the yacht, its name "SYNERGY", the quay and the warehouses exactly as in image 1, and keep every face as in image 2. Real photograph, anamorphic widescreen, bright overcast morning.
+```
+
+**KF-8A · edit of KF-8A-BASE · image 2 = K-STEWARD**
+
+Take 1 painted the whole frame amber. Take 2 says that only Klaus is painted, and that the rest stays exactly as photographed. Take 2 came out photographic, but with two Klauses. Take 3 asks for exactly one new person.
+
+`Run: python3 flux.py image KF-8A --images draft-2/out/keyframes/KF-8A-BASE.jpg cast/characters/K-STEWARD.jpg`
+
+```
+Image 1 is the caterers boarding the yacht. Image 2 is Klaus, painted. Add exactly one new person, Klaus from image 2, and change none of the eleven caterers: there is only one Klaus in the picture. He is last in the line, on the quay at the foot of the gangway, carrying a silver tray like the others, in his too-small white steward's jacket over his long oxblood coat. He stays an Old Master oil painting exactly as in image 2, with thick brushstrokes, amber varnish and craquelure. Only Klaus is painted: the sky, the water, the warehouses, the cranes, the yacht, the quay and the eleven caterers stay a real, cool, grey-daylight photograph with exactly the colours of image 1, with no paint texture, no amber tint and no varnish anywhere except on Klaus. Keep the framing, the yacht, the gangway and the eleven caterers exactly as in image 1.
+```
+
+**KF-8A-END · edit of KF-8A**
+
+Take 1 added a second Klaus and turned the yacht around. Take 2 says he moves off the quay, and that there is exactly one of him.
+
+`Run: python3 flux.py image KF-8A-END --images draft-2/out/keyframes/KF-8A.jpg`
+
+```
+Image 1 is the caterers boarding the yacht. The one painted man in the steward's jacket has walked from the quay onto the gangway: he is no longer standing on the quay, which is now empty, and he is halfway up the gangway with his tray, the last person in the line. The caterers ahead of him have each moved a few steps further onto the stern deck. There is exactly one painted man in the picture. He stays an Old Master oil painting exactly as in image 1; everything else stays a real, cool, grey-daylight photograph with no paint texture. Keep the camera position, the framing, the yacht's angle and position, the quay and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8A --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8A.jpg draft-2/out/keyframes/KF-8A-END.jpg`
+
+```
+Core summary: Eleven caterers in white jackets file up the gangway of a corporate yacht with silver trays, and last in line, a pirate who is a living oil painting follows them in a steward's jacket.
+Scene: A stone quay in Hamburg harbour on an overcast morning, beside the white motor yacht SYNERGY. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Subjects: eleven tired office workers in plain business-casual clothes and company lanyards, men and women of different ages, Anna among them. They wear white catering jackets and carry silver trays. Last in line: Klaus, a tall broad-shouldered man in his mid-forties with a weather-beaten face, dark-blond hair tied back, a short thick beard streaked with grey and a scar through his left eyebrow, wearing a long oxblood wool coat over a leather jerkin, a wide belt and salt-stained boots. Klaus is a living Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure and Rembrandt chiaroscuro on his face, lit by his own candle-warm light wherever he stands. He wears a small white steward's jacket over his coat.
+Beat 1 [0.0s-3.0s]: The caterers walk briskly up the gangway in single file, trays level, eyes front.
+Beat 2 [3.0s-6.0s]: Klaus follows them up the gangway, tray held high and perfectly level, completely composed.
+Audio:
+Beat 1: footsteps ringing on the aluminium gangway, glasses chiming on the trays.
+Beat 2: heavy boots on the gangway, gulls.
+Ambience: harbour water lapping the quay, a distant ship's horn.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage. Klaus is the only painted thing in the frame, and he stays an oil painting in every single frame of the shot: his face, hands and coat always show thick brushstrokes and amber varnish, never photographic skin. Everything and everyone else is fully photorealistic, like a real photograph, and nobody reacts to him. He casts a real shadow on the real floor.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8B · image-to-video · 21:9 · 5 s · keyframe KF-8B
+
+**KF-8B · 21:9 · sun deck master · image 1 = P-SUNDECK, image 2 = V-QZIP, image 3 = F-2026, image 4 = E-CATER**
+
+`Run: python3 flux.py image KF-8B --aspect 21:9 --images cast/plates/P-SUNDECK.jpg cast/characters/V-QZIP.jpg cast/characters/F-2026.jpg cast/characters/E-CATER.jpg`
+
+```
+Image 1 is the yacht's sun deck. Image 2 is Voss. Image 3 is Felix. Image 4 is the caterers. A medium-wide shot of the sun deck in image 1 at sea, the Hamburg harbour cranes falling away behind. Voss from image 2, in his navy quarter-zip, stands at the stern rail holding a glass of champagne, smiling at nobody. Felix from image 3, in his slim grey suit and white sneakers, lounges on the white sofa with his phone. Beside the bar stands the older caterer with the grey moustache from image 4, in his white jacket, holding a silver tray of flutes. The navy flag with the white wave emblem flies from the flagpole. Keep every face as in images 2, 3 and 4. Real photograph, anamorphic widescreen, bright overcast daylight.
+```
+
+`Run: python3 flux.py video 8B --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8B.jpg`
+
+```
+Core summary: On the sun deck of a corporate yacht leaving Hamburg harbour, the chief executive raises a glass of champagne to nobody in particular.
+Scene: The sun deck of the yacht SYNERGY, heading out to sea, the harbour cranes receding. Locked-off camera, one continuous take, no cuts.
+Subjects: Voss, a lean man in his late fifties with silver hair swept back, pale eyes and a thin smile, wearing a navy suit and rimless glasses. He wears a navy quarter-zip instead of the suit. On the sofa: Felix, a man of twenty-six with slick dark hair and a very pleased grin, wearing a slim grey suit and white sneakers. By the bar: a caterer in a white jacket with a tray.
+Beat 1 [0.0s-2.5s]: Voss gazes out at the sea, pleased with himself.
+Beat 2 [2.5s-5.0s]: He raises his champagne glass toward the horizon in a small toast to nobody. Felix doesn't look up from his phone.
+Audio:
+Beat 1: wind over the deck, the engine's deep hum.
+Beat 2: a faint clink of glass on the caterer's tray.
+Ambience: waves rushing along the hull, gulls.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage, bright overcast daylight.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8C-1 · image-to-video · 21:9 · 5 s · keyframes KF-8C-1 at start, KF-8C-1-END at end
+
+Replaces 8C-TEST. It's closer, and the windscreen and wipers fill the top of the frame.
+
+**KF-8C-1 · 21:9 · image 1 = K-STEWARD, image 2 = P-BRIDGE**
+
+`Run: python3 flux.py image KF-8C-1 --aspect 21:9 --images cast/characters/K-STEWARD.jpg cast/plates/P-BRIDGE.jpg`
+
+```
+Image 1 is Klaus, painted. Image 2 is the yacht's helm. A locked-off medium shot from just behind and beside Klaus's right shoulder at the helm in image 2: Klaus from image 1, in his too-small white steward's jacket over his oxblood coat, glares down at the big touchscreen, his right index finger jabbing at it. The raked windscreen and its two wipers, at rest, fill the top half of the frame, with the grey sea beyond. Klaus stays an Old Master oil painting exactly as in image 1, with thick brushstrokes, amber varnish and craquelure on his face, hands and clothes; everything else is a real photograph. Anamorphic widescreen, daylight.
+```
+
+**KF-8C-1-END · edit of KF-8C-1**
+
+`Run: python3 flux.py image KF-8C-1-END --images draft-2/out/keyframes/KF-8C-1.jpg`
+
+```
+Image 1 is Klaus at the helm. Change two things: both windscreen wipers are now swung up across the middle of the glass, mid-sweep; and Klaus has straightened up, finger withdrawn, staring at the wipers with deep offence. He stays an Old Master oil painting exactly as in image 1. Keep the framing, the helm, the screen, the windscreen and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8C-1 --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8C-1.jpg draft-2/out/keyframes/KF-8C-1-END.jpg`
+
+```
+Core summary: A pirate who is a living oil painting jabs a yacht's touchscreen to take the helm, and the windscreen wipers come on instead.
+Scene: The helm of a modern yacht at sea, daylight. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Subjects: Klaus, a tall broad-shouldered man in his mid-forties with a weather-beaten face, dark-blond hair tied back, a short thick beard streaked with grey and a scar through his left eyebrow, wearing a long oxblood wool coat over a leather jerkin, a wide belt and salt-stained boots. Klaus is a living Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure and Rembrandt chiaroscuro on his face, lit by his own candle-warm light wherever he stands. He wears a small white steward's jacket over his coat.
+Beat 1 [0.0s-1.5s]: Klaus jabs the touchscreen hard with one finger, twice, like hammering a stubborn latch.
+Beat 2 [1.5s-5.0s]: Both windscreen wipers start sweeping back and forth at full speed across the dry glass. Klaus straightens up and stares at them, deeply offended.
+Audio:
+Beat 1: two hard taps on glass, a cheerful electronic chime.
+Beat 2: wipers squeaking fast on dry glass.
+Ambience: deep engine hum, wind.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage. Klaus is the only painted thing in the frame, and he stays an oil painting in every single frame of the shot: his face, hands and coat always show thick brushstrokes and amber varnish, never photographic skin. Everything and everyone else is fully photorealistic, like a real photograph, and nobody reacts to him. He casts a real shadow on the real floor.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8C-2 · image-to-video · 21:9 · 5 s · keyframe KF-8C-2
+
+**KF-8C-2 · edit of KF-8C-1 · image 2 = E-CATER**
+
+The insert: the IT administrator's hand taps Autopilot.
+
+`Run: python3 flux.py image KF-8C-2 --images draft-2/out/keyframes/KF-8C-1.jpg cast/characters/E-CATER.jpg`
+
+```
+Image 1 is the yacht's helm. Image 2 is the caterers. Reframe image 1 as a close-up insert of the touchscreen alone: the navigation chart, and in its lower corner one large clear on-screen button reading "AUTOPILOT". Entering from the right edge of the frame, a man's hand in the white sleeve of a catering jacket, the tall long-haired man from image 2, reaches toward the button, one finger extended. Keep the screen, the console and the light as in image 1. Real photograph.
+```
+
+`Run: python3 flux.py video 8C-2 --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8C-2.jpg`
+
+```
+Core summary: A hand calmly taps the autopilot button on a yacht's touchscreen.
+Scene: Close-up of a yacht's touchscreen console, daylight. Locked-off camera, one continuous take, no cuts.
+Beat 1 [0.0s-2.0s]: A hand in a white catering sleeve reaches in and taps the "AUTOPILOT" button once.
+Beat 2 [2.0s-5.0s]: The button lights up green. The hand withdraws. Outside the frame, the wipers stop.
+Audio:
+Beat 1: one soft tap, a pleasant chime.
+Beat 2: the squeak of the wipers stops; the engine note rises smoothly.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage, shallow depth of field.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8D · image-to-video · 21:9 · 6 s · keyframes KF-8D at start, KF-8D-END at end
+
+**KF-8D · edit of KF-8B**
+
+`Run: python3 flux.py image KF-8D --images draft-2/out/keyframes/KF-8B.jpg`
+
+```
+Image 1 is the sun deck. Reframe it as a low-angle medium shot toward the stern flagpole: the caterer with the grey moustache stands at the foot of the flagpole hauling on the halyard, lowering the navy flag with the white wave emblem. In the foreground, Voss watches with his champagne glass, smiling. Keep Voss's and the caterer's faces and clothes, the yacht and the light exactly as in image 1.
+```
+
+**KF-8D-END · edit of KF-8D**
+
+`Run: python3 flux.py image KF-8D-END --images draft-2/out/keyframes/KF-8D.jpg`
+
+```
+Image 1 is the flag being lowered. Change two things: at the top of the flagpole now flies a black flag with a simple white skull, snapping in the wind, and the navy flag lies folded over the caterer's arm; and Voss has tucked his glass under one arm and is applauding politely, delighted. Keep the framing, the faces, the yacht and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8D --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8D.jpg draft-2/out/keyframes/KF-8D-END.jpg`
+
+```
+Core summary: A caterer swaps the corporate flag on a yacht for a black pirate flag, and the chief executive applauds it.
+Scene: The sun deck of the yacht SYNERGY at sea, daylight. One continuous take from a fixed low angle, no cuts.
+Subjects: Voss, a lean man in his late fifties with silver hair swept back, pale eyes and a thin smile, wearing a navy suit and rimless glasses. He wears a navy quarter-zip instead of the suit. At the flagpole: an older caterer in a white jacket with a grey moustache.
+Beat 1 [0.0s-2.5s]: The caterer hauls down the navy corporate flag hand over hand.
+Beat 2 [2.5s-4.5s]: He runs a black flag with a white skull up the pole; it snaps open in the wind.
+Beat 3 [4.5s-6.0s]: Voss tucks his glass under his arm, applauds politely and speaks, delighted.
+Audio:
+Beat 1-2: the halyard rattling against the pole, flag cloth cracking in the wind.
+Beat 3: polite clapping. Voss says, "Love the new branding."
+Voss's voice: a soft, smooth tenor, like a chairman reading prepared remarks at a press conference. Quiet, pleasant, never raised.
+Ambience: wind, engine hum, waves.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage, bright overcast daylight.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8E · image-to-video · 21:9 · 5 s · keyframe KF-8E
+
+**KF-8E · edit of KF-8B**
+
+`Run: python3 flux.py image KF-8E --images draft-2/out/keyframes/KF-8B.jpg`
+
+```
+Image 1 is the sun deck. Reframe it as a medium two-shot by the bar: Felix, delighted, has sat up on the sofa and turns to the caterer with the grey moustache, who offers him the silver tray of flutes. Keep Felix's and the caterer's faces and clothes, the deck and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8E --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8E.jpg`
+
+```
+Core summary: A young executive on a yacht, thrilled, asks a caterer whether this is the team-building.
+Scene: The sun deck of a yacht at sea, daylight. Locked-off camera, one continuous take, no cuts.
+Subjects: Felix, a man of twenty-six with slick dark hair and a very pleased grin, wearing a slim grey suit and white sneakers. Beside him: an older caterer in a white jacket with a grey moustache, holding a tray of champagne flutes.
+Beat 1 [0.0s-1.5s]: Felix takes a flute from the tray.
+Beat 2 [1.5s-3.5s]: He leans toward the caterer and speaks, eyes bright.
+Beat 3 [3.5s-5.0s]: The caterer says nothing and gives one slow nod.
+Audio:
+Beat 2: Felix says, "Is this the team-building?"
+Felix's voice: fast, loud and bright, like a young founder pitching on stage.
+Ambience: wind, engine hum, waves.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage, bright overcast daylight.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8F · image-to-video · 21:9 · 6 s · keyframes KF-8F at start, KF-8F-END at end
+
+The hero shot. It repeats 8F-TEST, which passed in phase A, built from P-YACHT. The yacht heads out of the harbour toward the camera, and the paint keeps the sea's colours.
+
+**KF-8F · 21:9 · image 1 = P-YACHT**
+
+`Run: python3 flux.py image KF-8F --aspect 21:9 --images cast/plates/P-YACHT.jpg`
+
+```
+Image 1 is the yacht SYNERGY. A high aerial drone shot looking back toward Hamburg harbour: this same white yacht speeds out of the harbour mouth toward the camera across the grey-green Elbe, a long wide white wake fanning out behind it toward the cranes and red-brick warehouses on the horizon. A black flag flies at its stern. Real photograph, anamorphic widescreen, fine film grain, bright overcast day.
+```
+
+**KF-8F-END · edit of KF-8F**
+
+`Run: python3 flux.py image KF-8F-END --images draft-2/out/keyframes/KF-8F.jpg`
+
+```
+Image 1 is the aerial yacht shot. Change two things. First, the wake and the water behind the yacht have become a moving Old Master oil painting: thick visible brushstrokes, warm amber varnish and craquelure, but keeping the sea's own deep greys, greens and blues and the white of the foam, not brown. The yacht itself and the water ahead of it stay a real photograph. Second, in the painted water beside the wake, a single-masted medieval cog with one square sail, painted in the same Old Master style, sails alongside the yacht. Keep the camera angle, the yacht, its position and the harbour on the horizon exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8F --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8F.jpg draft-2/out/keyframes/KF-8F-END.jpg`
+
+```
+Core summary: A corporate yacht races out of Hamburg harbour, and its wake turns into a living oil painting from which a medieval ship rises to sail alongside it.
+Scene: The mouth of Hamburg harbour, overcast day. One continuous aerial shot, no cuts; the drone keeps pace ahead of the yacht.
+Beat 1 [0.0s-2.0s]: High aerial tracking shot. The white yacht speeds toward camera, its photographic wake fanning out behind it.
+Beat 2 [2.0s-4.0s]: The wake turns into oil paint stroke by stroke, spreading outward from the yacht's stern like wet paint soaking through canvas. The water keeps its greys, greens and blues and gains brushstrokes and varnish.
+Beat 3 [4.0s-6.0s]: Out of the painted water a painted medieval cog with one square sail rises and surges forward until it sails alongside the yacht.
+Audio:
+Beat 1: a powerful engine, hull slapping waves, wind.
+Beat 2: the wind deepens; the hiss of foam softens.
+Beat 3: water pouring off timber, canvas snapping taut, creaking rope.
+Music: none. No score and no background music.
+Style: Real aerial footage for the yacht and the water ahead of it; A moving Old Master oil painting brought to life at epic scale: Flemish and Dutch chiaroscuro, thick visible brushstrokes, warm amber varnish and fine craquelure, deep North Sea greys and blues lit by candle, fire and storm light, sweeping camera movement. Grounded Hanseatic detail of the year 1400: single-mast cogs with one square sail, wool hoods and cloaks, timber and rope. for everything the paint touches.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8G · image-to-video · 21:9 · 5 s · keyframe KF-8G
+
+**KF-8G · edit of KF-8B**
+
+Take 1 gave Voss thick dark glasses. Take 2 asks for the rimless glasses.
+
+`Run: python3 flux.py image KF-8G --images draft-2/out/keyframes/KF-8B.jpg`
+
+```
+Image 1 is the sun deck. Reframe it as a medium close-up of Voss at the stern rail, glass still raised, his smile just beginning to fade, the sea and the receding harbour behind him. He wears thin rimless glasses, barely visible, never thick or dark frames. Keep his face, quarter-zip and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8G --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8G.jpg`
+
+```
+Core summary: The chief executive on a yacht finally realises what is happening.
+Scene: The stern rail of a yacht at sea, daylight. Locked-off camera, one continuous take, no cuts.
+Subjects: Voss, a lean man in his late fifties with silver hair swept back, pale eyes and a thin smile, wearing a navy suit and rimless glasses. He wears a navy quarter-zip instead of the suit.
+Beat 1 [0.0s-2.0s]: Voss slowly lowers his champagne glass; the smile drains from his face.
+Beat 2 [2.0s-5.0s]: He speaks quietly, as if noticing a typo.
+Audio:
+Beat 2: Voss says, "Wait. This is piracy."
+Voss's voice: a soft, smooth tenor, like a chairman reading prepared remarks at a press conference. Quiet, pleasant, never raised.
+Ambience: wind, waves, engine hum.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage, bright overcast daylight.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
+
+### 8H · image-to-video · 21:9 · 5 s · keyframes KF-8H at start, KF-8H-END at end
+
+**KF-8H · edit of KF-8B · image 2 = K-STEWARD**
+
+Take 1 kept the navy flag. Take 2 names the swap.
+
+`Run: python3 flux.py image KF-8H --images draft-2/out/keyframes/KF-8B.jpg cast/characters/K-STEWARD.jpg`
+
+```
+Image 1 is the sun deck. Image 2 is Klaus, painted. Reframe image 1 as the reverse angle: a medium close-up of Klaus from image 2 standing by the bar on this deck, in his too-small white steward's jacket over his oxblood coat, a silver tray under his arm, looking straight ahead at someone just off camera, face calm and closed. Behind him, the navy corporate flag is gone: the flagpole now flies a black flag with a simple white skull, snapping in the wind against the sea. He stays an Old Master oil painting exactly as in image 2, with thick brushstrokes, amber varnish and craquelure; the deck, the sea and the sky stay a real photograph as in image 1.
+```
+
+**KF-8H-END · edit of KF-8H**
+
+`Run: python3 flux.py image KF-8H-END --images draft-2/out/keyframes/KF-8H.jpg`
+
+```
+Image 1 is Klaus on the deck. Change only his expression: a slow, satisfied smile through his beard. He stays an Old Master oil painting exactly as in image 1. Keep the framing, his pose, the tray, the flag, the deck and the light exactly as in image 1.
+```
+
+`Run: python3 flux.py video 8H --mode i2v --aspect 21:9 --duration 5 --keyframes draft-2/out/keyframes/KF-8H.jpg draft-2/out/keyframes/KF-8H-END.jpg`
+
+```
+Core summary: A pirate who is a living oil painting, dressed as a steward, smiles and agrees with the chief executive for the first time.
+Scene: The sun deck of a yacht at sea under a black flag, daylight. Locked-off camera, one continuous take, no cuts.
+Subjects: Klaus, a tall broad-shouldered man in his mid-forties with a weather-beaten face, dark-blond hair tied back, a short thick beard streaked with grey and a scar through his left eyebrow, wearing a long oxblood wool coat over a leather jerkin, a wide belt and salt-stained boots. Klaus is a living Old Master oil painting: thick visible brushstrokes, warm amber varnish, fine craquelure and Rembrandt chiaroscuro on his face, lit by his own candle-warm light wherever he stands. He wears a small white steward's jacket over his coat.
+Beat 1 [0.0s-2.0s]: Klaus holds still, looking at someone just off camera. Then a slow smile spreads through his beard.
+Beat 2 [2.0s-5.0s]: He speaks, low and satisfied.
+Audio:
+Beat 1: wind; the black flag cracking overhead.
+Beat 2: Klaus says, "Finally. Something we agree on."
+Klaus's voice: a low, gravelly baritone with a faint North German accent, recorded close to the microphone. He speaks slowly and flatly, like a sea captain stating facts, and only raises his voice where the prompt says he shouts.
+Ambience: waves, engine hum.
+Music: none. No score and no background music.
+Style: Photorealistic anamorphic widescreen footage. Klaus is the only painted thing in the frame, and he stays an oil painting in every single frame of the shot: his face, hands and coat always show thick brushstrokes and amber varnish, never photographic skin. Everything and everyone else is fully photorealistic, like a real photograph, and nobody reacts to him. He casts a real shadow on the real floor.
+No subtitles, no captions, and no on-screen text other than what is described above.
+```
