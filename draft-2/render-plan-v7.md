@@ -92,6 +92,64 @@ The results are in `prompts.md` under "Phase A results". 8F, 2C and 2A pass. 8C 
 - **Thu 10 Dec:** decide on the reserve. Retakes. Phase E enhance.
 - **Fri 11 Dec:** voices, music and the burp. Final assembly, the vertical cut, and updates to the note and README. Leave a buffer: no new renders after midday.
 
+## Phase D plan (9 Dec)
+
+Phase C finished at $82.23 logged, after the audit and rerolls (results in `prompts.md`). Phase D drafts every new clip in Part 2 of `prompts.md`: 34 clips and 189 s requested. Not included: the INS-9 still, the phase A tests, and the ten draft-1 clips kept as they are. Scene 4's names follow `prompts.md`, not the shot table above: 4B is the pat on the case, 4C "rightsize", 4D "overboard", 4G "other opportunities", 4H "the plank".
+
+**Takes are earned, not fixed.** The table above gives T1 five takes. Applied to all 34 clips, that comes to about $50, over the $45 budget, and most of it would go on takes of clips that were already fine. So takes are added in passes:
+
+| Pass | What | Seconds | Cost |
+|---|---|---|---|
+| 1 | Two takes of every T1 and T2 clip, one of every T3 | 352 | $21.12 |
+| 2 | Up to three more takes of each T1 clip with no keeper, two more of each such T2 clip, one more of each such T3 clip (estimate: half the clips) | about 240 | about $14.40 |
+| Spare | Moderation refusals, prompt fixes, takes of clips still failing after pass 2 | | about $9.50 |
+| | | | **$45** |
+
+**Tiers.** T1 (23 clips, 129 s): 2B, 2C, 2D, 4C, 4D, 4E, 4F, 4G, 4H, 5A-1, 5A-2, 5D, 7A, 7B, 8C-1, 8D, 8E, 8G, 8H, 9A, 9B, 9C, 9D. T2 (6 clips, 34 s): 1C, 2A, T1, 5C, 6D, 8F. T3 (5 clips, 26 s): 2E, 4B, 8A, 8B, 8C-2. 9A moves up from T3 because it now carries two lines ("What do you want?" / "My gold.") and the slap.
+
+No clip goes past five takes for T1, four for T2 or two for T3. Past that, the fix is a new keyframe or a cheat in the edit, not more takes.
+
+**Pass 1 order, riskiest first.** Up to 8 clips at a time (the API limit), never two takes of the same clip at once (`flux.py` numbers files when it saves them, so parallel takes of one clip could collide). Each batch runs once for take 1, then again for take 2.
+
+| Batch | Clips | Why first |
+|---|---|---|
+| 1 | 2B, 2C, 2D, 4F, 5A-2, 6D, 8C-1, 9B | New mechanics or long dialogue: the mute-key reach, the chug, the silent belch beat, three lines in 7 s, 8 s in one take, the wipers, the paper slide |
+| 2 | 4C, 4D, 4E, 4G, 4H, 5A-1, 5D, 7A | Dialogue close-ups |
+| 3 | 7B, 8D, 8E, 8G, 8H, 9A, 9C, 9D | Scene 8 and 9 dialogue |
+| 4 | 1C, 2A, T1, 5C, 8F, then 2E, 4B, 8A, 8B, 8C-2 | Transitions and effects, then the T3 shots (one take each) |
+
+Batch 1's first take also measures how long a video job takes, which sets the timetable for the rest.
+
+**Reviewing a take.** Each take gets a frame sheet (0, 25, 50, 75 and 100 %, with the start and end keyframes beside it) and a transcript from `whisper`. I check:
+
+- Faces match the ID sheets and the keyframes. Klaus is painted and everyone else is photographic, with no paint leaking.
+- Nobody is added, duplicated or lost; the count matches the keyframes.
+- Physics: hands, contact, things held, nobody passing through furniture.
+- The camera stays locked and the clip doesn't cut itself up.
+- The line is spoken word for word, by the right character. No burned-in subtitles, no music. 2D's beat 3 has no sound from Klaus.
+- There's enough usable footage at the cut point.
+
+Each take is graded Keep, Maybe or Fail, with a one-line reason, in a "Phase D results" table in `prompts.md`. Lip sync, delivery and comic timing need ears, so Brendan judges the Keep and Maybe takes of the T1 clips from a local review page (`draft-2/review/index.html`, not published) that sets each clip's takes side by side with the notes.
+
+**Pass 2 rules.** A clip gets more takes only if it has no Keep. If a failure comes from the prompt (the wrong speaker, an extra line, music), fix the prompt before the next take and note the change.
+
+**Known risks and fallbacks.**
+
+- 2B: neither keyframe shows Anna reaching for the key, so the video has to invent it. Fallback: cut on the shout and lose the key press.
+- 2D: beat 3 must stay silent for the burp. If every take makes a sound, cut before beat 3 and hold a still for the burp.
+- 6D: at 8 s it's the longest clip, and a 10 s clip cut itself up in v6. Fallback: split it at the look over his shoulder into two 5 s clips (two new keyframes, $0.28).
+- 8D: Voss's glass has to leave his hand believably, now that 8D-END has no glass.
+- 9A: the board must stay at five. 9C and 9D mirror the seating (accepted).
+- Moderation: clips with Klaus and Anna's face (2B, 2D, 4F, 5A-1, 5A-2, 5D, 7A, 7B, 9A, 9B) may be refused, and a refused image was still charged. If a clip is refused twice, drop the `{{ANNA_2026}}` description from its prompt and let the keyframe carry her.
+
+**Files.** Drafts land in `draft-2/out/video/` as `NAME.draft.mp4`, `NAME.draft.2.mp4` and so on, each with a `.bin` of the same number. The `.bin` is what phase E enhances, so every one stays until phase E is done; `log.jsonl` records which `.bin` belongs to which take. Failed takes stay where they are until the rough cut is locked, because a Fail can still give a usable second.
+
+**Budget guard.** Raise `BUDGET_USD` to **128** ($82.23 + $45, rounded up), not 140. Phase C's $8.56 saving then stays in reserve for phase F instead of being absorbed into phase D.
+
+**Timetable.** Wed afternoon: pass 1. Wed evening: review, Brendan's listening pass, pass 2, and a rough cut from the keepers with `transitions.py` copied into `draft-2/cut/`. Thu morning: the transition review and the reserve decision, as scheduled.
+
+**Decided (9 Dec):** guard at 128, takes in passes, and Brendan judges performance on the Keep and Maybe takes of the T1 clips.
+
 ## Decisions
 
 1. **Dialogue:** on-camera lines are generated in the clip, with ambience and effects. Voice-over (Scene 1, Scene 5), the burp and music are added in the edit. Write each clip's line into its prompt verbatim, and judge takes on lip sync and delivery as well as faces.
