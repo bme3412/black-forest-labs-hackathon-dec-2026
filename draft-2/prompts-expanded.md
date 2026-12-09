@@ -196,7 +196,100 @@ Spent $2.71 of the $8 budget for phase A: 9 stills (1 reroll) and 5 drafts of 5�
 
 # Part 1 — New looks (stills)
 
-_To be written in phase B of the render plan: K-STEWARD, K-HEADSET, V-QZIP, E-CATER, and the plates P-YACHT, P-SUNDECK, P-BRIDGE and P-SALON._
+Phase B. Every new look is an edit of an existing sheet in `cast/`, so faces come from the draft 1 sheets and never from text. Results are saved to `cast/characters/` and `cast/plates/`, next to the originals.
+
+## Characters
+
+**K-STEWARD · Klaus as a steward · edit of K-02**
+
+`Run: python3 flux.py image K-STEWARD --images cast/characters/K-02.jpg`
+
+```
+Image 1 is Klaus, painted. Keep the three views, the poses, the dark painted ground, his face, scar, beard, hair, boots and the Old Master oil-painting rendering exactly as in image 1. Change only his clothes: over his long oxblood coat he now wears a short white catering steward's jacket with brass buttons, much too small for him, the coat's tails hanging out below it, and a small black bow tie at his throat. It must read clearly as a painting, not a photograph.
+```
+
+**K-HEADSET · Klaus in a headset · edit of K-02**
+
+Headset reference for 2B, 2C and 2D, matched to the headset in KF-2A and KF-2C.
+
+`Run: python3 flux.py image K-HEADSET --images cast/characters/K-02.jpg`
+
+```
+Image 1 is Klaus, painted. Keep the three views, the poses, the dark painted ground, his face, scar, beard, hair, clothes and the Old Master oil-painting rendering exactly as in image 1. Add only a black over-ear office headset with a thin microphone boom curving to the left corner of his mouth, painted in the same style. It must read clearly as a painting, not a photograph.
+```
+
+**V-QZIP · Voss at the offsite · edit of V-2026**
+
+`Run: python3 flux.py image V-QZIP --images cast/characters/V-2026.jpg`
+
+```
+Image 1 is Voss. Keep the three views, the poses, the plain mid-grey background, his face, silver hair, rimless glasses, age and build exactly as in image 1. Change only his clothes: a navy quarter-zip pullover over a pale blue open-collar shirt, beige chinos and brown leather boat shoes, the look of an executive at a company offsite on a yacht. Photorealistic, sharp detail.
+```
+
+**E-CATER · the eleven in catering whites · edit of E-2026**
+
+`Run: python3 flux.py image E-CATER --images cast/characters/E-2026.jpg`
+
+```
+Image 1 is the eleven office workers. Keep all eleven people, their faces, hair, glasses, ages, builds and their order in the line-up exactly as in image 1, on the same plain mid-grey background. Change only their clothes: every one of them now wears identical catering whites, a white double-breasted waiter's jacket, black trousers and black shoes, and no lanyards. The tall IT administrator keeps his long hair; the receptionist keeps her red glasses. Photorealistic, sharp detail.
+```
+
+## Plates
+
+**P-YACHT · 21:9 · text to image**
+
+The yacht SYNERGY at the quay, for 8A, and the model for every exterior shot of the yacht.
+
+`Run: python3 flux.py image P-YACHT --aspect 21:9`
+
+```
+A sleek white modern luxury motor yacht, about thirty metres long, with a raked windscreen and an open upper sun deck, moored stern-on at a stone quay in Hamburg harbour on a bright overcast morning. Its name "SYNERGY" is written in clean silver capital letters on the white hull near the stern. A narrow aluminium gangway with rope rails runs from the stern deck down to the quay. Red-brick warehouses and harbour cranes behind. No people. Real photograph, anamorphic widescreen, fine film grain.
+```
+
+**P-SUNDECK · 21:9 · image 1 = P-YACHT**
+
+For 8B, 8D, 8E and 8G. The flagpole is planted for the flag gag. P-YACHT came out as a sport yacht with no upper deck, so the "sun deck" is its open aft deck. Take 1 put garbled lettering ("SYNERST") on the flag, so take 2 asks for a wave emblem and no letters.
+
+`Run: python3 flux.py image P-SUNDECK --aspect 21:9 --images cast/plates/P-YACHT.jpg`
+
+```
+Image 1 is the yacht. Show the open aft deck of this same yacht at sea, used as its sun deck: the same white sofas and teak deck as in image 1, a small cocktail bar with champagne glasses, and at the very stern a tall flagpole flying a navy corporate flag with a simple white wave emblem and no letters or words on it. The grey-green North Sea all around and the Hamburg harbour cranes falling away behind. No people. Real photograph, anamorphic widescreen, bright overcast daylight.
+```
+
+**P-SALON · 21:9 · image 1 = P-YACHT**
+
+For Scene 9.
+
+`Run: python3 flux.py image P-SALON --aspect 21:9 --images cast/plates/P-YACHT.jpg`
+
+```
+Image 1 is the yacht. Show the main salon inside this same yacht: a long low white leather sofa against the windows, a glass coffee table in front of it, pale oak floor, brushed steel trim, and wide windows onto the grey North Sea. Clean, expensive and cold. No people. Real photograph, anamorphic widescreen, soft daylight from the windows.
+```
+
+**P-BOARD-CASE · edit of P-BOARD**
+
+The founding chest, planted for Scene 4. It's the same chest as in 5C (1400) and the drawing on the invoice in Scene 9. The plaque is left blank, and its text is added in the edit.
+
+`Run: python3 flux.py image P-BOARD-CASE --images cast/plates/P-BOARD.jpg`
+
+```
+Image 1 is the boardroom. Add one thing: against the side wall, a waist-high museum display case of clear glass on a black plinth, lit from above, holding a weathered medieval oak chest bound with black iron bands and studded with iron rivets, its heavy hasp padlocked. A small blank brass plaque is fixed to the plinth. Keep the room, the table, the chairs, the screen, the windows and the light exactly as in image 1. Photorealistic.
+```
+
+## Phase B results (8 Dec)
+
+Spent $1.14 of the $5 budget for phase B: 9 stills, including 1 reroll. Each new look was checked side by side with its source sheet.
+
+| Still | Verdict | Notes |
+|---|---|---|
+| K-STEWARD | Pass | The steward's jacket is too small, and the coat tails hang out below it like a skirt, which works as a gag. Still painted |
+| K-HEADSET | Pass | The headset matches KF-2A and KF-2C |
+| V-QZIP | Pass | Same face as V-2026 |
+| E-CATER | Pass | All eleven faces in the same order as E-2026. The IT administrator keeps his long hair, the receptionist her red glasses, and Anna her glasses on her head. The whites came out as chef's jackets, which still read as catering |
+| P-YACHT | Pass | A sport yacht with an open aft deck, "SYNERGY" legible on the stern, and the gangway to the quay |
+| P-SUNDECK | Pass on take 2 | Matches P-YACHT. Take 1's flag had garbled lettering; take 2 has a wave emblem (`draft-2/out/takes/P-SUNDECK.r1.jpg`) |
+| P-SALON | Pass | A white L-shaped sofa against the windows, and a glass table |
+| P-BOARD-CASE | Pass | The iron-bound chest in a glass case by the windows, with a blank plaque. The chest is small in the wide shot, so 4B frames it closer |
 
 # Part 2 — Clips
 

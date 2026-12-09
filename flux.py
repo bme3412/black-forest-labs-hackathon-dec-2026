@@ -37,7 +37,7 @@ CAST = HERE / "cast"          # identity sheets and location plates, shared by e
 LOG = HERE / "log.jsonl"      # one spend log for every draft
 DRAFT = HERE / os.environ.get("DRAFT", "draft-2")  # set by --draft; holds prompts and out/
 BASE = "https://api.bfl.ai"
-BUDGET_USD = 73.0  # phase A of draft-2/render-plan-v7.md; raise one phase at a time (78, 95, 140, 180, 214)
+BUDGET_USD = 78.0  # phase B of draft-2/render-plan-v7.md; raise one phase at a time (95, 140, 180, 214)
 WAITING = {"Pending", "Reasoning", "Generating"}
 
 
