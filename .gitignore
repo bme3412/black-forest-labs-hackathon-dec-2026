@@ -23,3 +23,5 @@ draft-*/storyboard/web/
 
 # Phase D review frame sheets (rebuild from the clips)
 draft-*/review/sheets/
+draft-*/out/dub/
+draft-*/out/voice/
