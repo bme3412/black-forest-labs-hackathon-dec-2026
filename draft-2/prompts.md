@@ -572,6 +572,36 @@ Risks from the plan: 2B's reach reads (Anna's hand goes to the keyboard at 1 s);
 
 Clips with no Keep yet: 4E, 4F, 5A-1, 5A-2, 8D, 9B (T1); 5C, 8F (T2); 4B, 8A, 8B (T3). Most are Maybes on muddy dialogue, which the listening pass may settle. The ones failing on picture: 8F (the cog sails in from the left instead of rising from the wake, twice), 9B (Anna's slide behind Klaus), 4B (camera creep and a heap of paper), 5C (the boy's palm arrives late).
 
+**Re-grade after dubbing (9 Dec).** With every line dubbed, takes are judged on picture and mouth timing only. Up to Keep: 4F take 1 (Anna glances at Klaus at 3.5-4.5 s; cut around it or accept), 5A-1 take 2, 5A-2 take 2 (trim before the arms fold at 4.5 s), 8D take 2 (the glass goes to the caterer, no float), 4E take 1 (trim before the clap at 4.8 s). Now 45 Keep, 17 Maybe, 1 Fail.
+
+**Pass 2 (run 9 Dec).** Only clips that fail on picture, each with a prompt fix first (marked "pass 2" in their sections):
+
+| Clip | Fix | Takes | Cost |
+|---|---|---|---|
+| 8F | New end keyframe KF-8F-END.2: cog in the wake behind the stern, sky and quays photographic; beat 3 says it rises from the wake | 1 image + 2 | $0.74 |
+| 9B | Anna steps up to his shoulder and holds the sheet up; no reach across him | 2 | $0.72 |
+| 5C | Boy's palm enters at 1.5 s and waits; press from 2.5 s | 2 | $0.60 |
+| 4B | Tripod lock and "the room never changes"; flat-palm pats | 1 (T3 cap) | $0.30 |
+| 8A | Yacht stays moored; single file evenly spaced | 1 (T3 cap) | $0.36 |
+| | | | **$2.72** |
+
+No retake: 8B (punch in on Voss in the edit), 4E, 8D. Fallbacks if pass 2 fails: 9B take 1's last 3.5 s, 4B take 1's first 2.5 s, 8A take 1's first 3.5 s.
+
+Pass 2 results: 8 takes and one keyframe, $2.84 (the keyframe was $0.14, not the $0.02 estimated), logged spend $106.19.
+
+| Clip | Take | Grade | Note |
+|---|---|---|---|
+| 8F | 3 | Maybe | Cog pops in at full size in the wake at 1 s, then shrinks |
+| 8F | 4 | Keep | Cog fades up out of the wake at 1.5-2 s; the paint change on the wake is faint |
+| 9B | 3 | Keep | Steps up to his left shoulder, never passes behind him; sheet held at her waist |
+| 9B | 4 | Keep | Holds the sheet up for the room at 2.5-3.5 s |
+| 5C | 3 | Maybe | Palm at 3 s, press only at 4 s |
+| 5C | 4 | Keep | Palm at 2.5 s, press at 3-3.5 s; cut by 3.8 s, before he lifts the coin again |
+| 4B | 2 | Keep | Camera locked, room holds |
+| 8A | 2 | Maybe | The yacht pivots again at 3-4 s, so the cause is the end keyframe's angle; T3 cap reached, the edit uses 0-3 s |
+
+Every clip now has a Keep except 8A and 8B, which are cheats in the edit (8A: first 3 s; 8B: punch in on Voss). 8F is at its four-take cap. 9B and 4B takes were dubbed and added to the review pages. Totals: 50 Keep, 20 Maybe, 1 Fail.
+
 ## Scene 1 — The legend · 21:9
 
 1A and 1B are reused from draft 1. The edit cuts 1B before Klaus shouts, so the shout plays in 1C's close-up. Draft 1's 1A voice-over is replaced in the edit.
@@ -844,9 +874,9 @@ Image 1 is the board meeting. Reframe it as a medium shot of the standing silver
 
 ```
 Core summary: A chief executive pats the display case holding his company's founding treasure chest and praises six centuries of stewardship.
-Scene: An executive boardroom high above Hamburg harbour. Locked-off camera, one continuous take, no cuts.
+Scene: An executive boardroom high above Hamburg harbour. Locked-off camera on a tripod: it never moves, zooms or pushes in, and the room behind Voss never changes. One continuous take, no cuts.
 Subjects: {{VOSS_2026}}
-Beat 1 [0.0s-1.5s]: Voss pats the top of the glass case twice, fondly.
+Beat 1 [0.0s-1.5s]: Voss lifts his hand and pats the top of the glass case twice with his flat palm, fondly.
 Beat 2 [1.5s-5.0s]: He speaks to the room, one hand still on the glass.
 Audio:
 Beat 1: two soft pats on glass.
@@ -1149,8 +1179,9 @@ Image 1 is the captain's table. Change only the hands: the man's weathered right
 ```
 Core summary: A captain shares out gold from an iron-bound chest in exactly equal piles and presses a coin into a ship's boy's hand.
 Scene: The candlelit captain's quarters of a medieval cog at night, 1400. Hands only, no faces. One continuous take.
-Beat 1 [0.0s-3.0s]: Close shot. A man's weathered hands in oxblood wool sleeves slide coins from the open chest into equal piles.
-Beat 2 [3.0s-5.0s]: His right hand presses one coin into a ship's boy's small open palm in the centre of the frame and holds it there.
+Beat 1 [0.0s-1.5s]: Close shot. A man's weathered hands in oxblood wool sleeves slide coins from the open chest into equal piles.
+Beat 2 [1.5s-2.5s]: A ship's boy's small open palm enters from the lower right and rests in the centre of the frame, waiting.
+Beat 3 [2.5s-5.0s]: The man's right hand presses one coin into the boy's palm and holds it there.
 Audio:
 Effects throughout: coins clinking on wood, a candle flame fluttering, timber creaking. No voices.
 {{NO_MUSIC}}
@@ -1311,7 +1342,7 @@ Image 1 is the caterers boarding the yacht. The one painted man in the steward's
 
 ```
 Core summary: Eleven caterers in white jackets file up the gangway of a corporate yacht with silver trays, and last in line, a pirate who is a living oil painting follows them in a steward's jacket.
-Scene: A stone quay in Hamburg harbour on an overcast morning, beside the white motor yacht SYNERGY. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Scene: A stone quay in Hamburg harbour on an overcast morning, beside the white motor yacht SYNERGY. One single unbroken shot from a fixed camera: no cuts, the framing never changes. The yacht stays moored alongside the quay and never moves or turns. The caterers stay in single file, evenly spaced, the whole time.
 Subjects: {{ELEVEN_2026}} They wear white catering jackets and carry silver trays. Last in line: {{KLAUS}} He wears a small white steward's jacket over his coat.
 Beat 1 [0.0s-3.0s]: The caterers walk briskly up the gangway in single file, trays level, eyes front.
 Beat 2 [3.0s-6.0s]: Klaus follows them up the gangway, tray held high and perfectly level, completely composed.
@@ -1494,20 +1525,24 @@ Image 1 is the yacht SYNERGY. A high aerial drone shot looking back toward Hambu
 
 **KF-8F-END · edit of KF-8F**
 
+Both pass 1 videos sailed the cog in from the left edge, because take 1 of this keyframe (`KF-8F-END.jpg`) parked it far out at the left, and they turned the whole frame amber because that keyframe did. Take 2 (pass 2, saved as `KF-8F-END.2.jpg`) puts the cog right in the wake behind the stern, streaming water as if it has just surfaced, and keeps the sky, quays and warehouses photographic.
+
 `Run: python3 flux.py image KF-8F-END --images draft-2/out/keyframes/KF-8F.jpg`
 
 ```
-Image 1 is the aerial yacht shot. Change two things. First, the wake and the water behind the yacht have become a moving Old Master oil painting: thick visible brushstrokes, warm amber varnish and craquelure, but keeping the sea's own deep greys, greens and blues and the white of the foam, not brown. The yacht itself and the water ahead of it stay a real photograph. Second, in the painted water beside the wake, a single-masted medieval cog with one square sail, painted in the same Old Master style, sails alongside the yacht. Keep the camera angle, the yacht, its position and the harbour on the horizon exactly as in image 1.
+Image 1 is the aerial yacht shot. Change two things and nothing else. First, only the wake and a narrow band of water on each side of it have become an Old Master oil painting: thick visible brushstrokes, varnish and craquelure, keeping the sea's own cool greys, greens and blues and the white of the foam, with no amber or brown tint. The yacht, the water ahead of it, the quays, the red-brick warehouses, the cranes and the sky stay a real, cool, overcast photograph with exactly the colours of image 1. Second, a single-masted medieval cog with one square sail, painted in the same Old Master style, rides in the painted wake just behind the yacht and slightly to its left, close enough that the wake breaks against its bow, white painted spray and water streaming off its hull as if it has just risen out of the sea. Keep the camera angle, the yacht, its position and the harbour on the horizon exactly as in image 1.
 ```
 
-`Run: python3 flux.py video 8F --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8F.jpg draft-2/out/keyframes/KF-8F-END.jpg`
+`Run: python3 flux.py video 8F --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-8F.jpg draft-2/out/keyframes/KF-8F-END.2.jpg`
+
+Pass 2 prompt: beat 2 keeps the paint to the wake, and beat 3 says where the cog comes from and that it never enters from an edge.
 
 ```
 Core summary: A corporate yacht races out of Hamburg harbour, and its wake turns into a living oil painting from which a medieval ship rises to sail alongside it.
 Scene: The mouth of Hamburg harbour, overcast day. One continuous aerial shot, no cuts; the drone keeps pace ahead of the yacht.
 Beat 1 [0.0s-2.0s]: High aerial tracking shot. The white yacht speeds toward camera, its photographic wake fanning out behind it.
-Beat 2 [2.0s-4.0s]: The wake turns into oil paint stroke by stroke, spreading outward from the yacht's stern like wet paint soaking through canvas. The water keeps its greys, greens and blues and gains brushstrokes and varnish.
-Beat 3 [4.0s-6.0s]: Out of the painted water a painted medieval cog with one square sail rises and surges forward until it sails alongside the yacht.
+Beat 2 [2.0s-4.0s]: The wake turns into oil paint stroke by stroke, spreading outward from the yacht's stern like wet paint soaking through canvas. The water keeps its greys, greens and blues and gains brushstrokes and varnish. Only the wake is painted: the sky, the quays and the warehouses stay a real photograph.
+Beat 3 [4.0s-6.0s]: In the painted wake directly behind the yacht, a painted medieval cog with one square sail rises up from beneath the surface, water pouring off its hull, and surges forward until it sails just behind the yacht's left side. It rises out of the wake; it never enters from the edge of the frame.
 Audio:
 Beat 1: a powerful engine, hull slapping waves, wind.
 Beat 2: the wind deepens; the hiss of foam softens.
@@ -1664,14 +1699,16 @@ Image 1 is the two-shot. There are exactly two people, the painted man and one w
 
 `Run: python3 flux.py video 9B --mode i2v --aspect 21:9 --duration 6 --keyframes draft-2/out/keyframes/KF-9B.jpg draft-2/out/keyframes/KF-9B-END.jpg`
 
+Pass 2 prompt. Klaus stands between Anna and the table in both keyframes, so she can't reach his sheet: in pass 1 she squeezed behind him in a blur (take 1) or a stray pair of hands did it (take 2). Now she steps up to his shoulder and holds the spreadsheet up for the room instead of sliding it across, which matches KF-9B-END.
+
 ```
-Core summary: The accountant slides a printed spreadsheet over the pirate's tally sheet and explains it's with interest, compounded since 1401.
-Scene: The salon of a yacht at sea. One single unbroken shot from a fixed camera: no cuts, the framing never changes.
+Core summary: The accountant steps up beside the pirate, holds up a printed spreadsheet and explains it's with interest, compounded since 1401.
+Scene: The salon of a yacht at sea. One single unbroken shot from a fixed camera: no cuts, the framing never changes. Exactly two people stand, Klaus and Anna; the men on the sofa stay seated, and no other hands or people enter the frame.
 Subjects: {{KLAUS}} He wears a small white steward's jacket over his coat. Beside him: {{ANNA_2026}} She wears a white catering jacket.
-Beat 1 [0.0s-2.5s]: Anna leans in and slides a printed spreadsheet over Klaus's sheet.
-Beat 2 [2.5s-6.0s]: She straightens and speaks, dry and precise. Klaus doesn't move.
+Beat 1 [0.0s-2.0s]: Anna steps forward to stand close at Klaus's left shoulder, holding her printed spreadsheet. She stays on his left and never passes behind him.
+Beat 2 [2.0s-6.0s]: She holds the spreadsheet up beside him for the room to see and speaks, dry and precise. Klaus doesn't move; his hand stays flat on his sheet.
 Audio:
-Beat 1: paper sliding on glass.
+Beat 1: two soft footsteps, paper rustling.
 Beat 2: Anna says, "With interest. Compounded since 1401."
 {{V_ANNA}}
 Ambience: the hum of the engine.
