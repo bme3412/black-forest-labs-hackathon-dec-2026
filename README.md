@@ -2,7 +2,7 @@
 
 **The pirate survived his execution. Now he has an all-hands.**
 
-Six centuries after his execution in Hamburg, Klaus Störtebeker turns up at Hansa Global, a shipping conglomerate, as a living oil painting. His coworkers, who are all photographic, carry on as usual. Then Hansa announces record profits and puts eleven people on the layoff list. Offered a generous exit package for himself alone, Klaus sides with his crew.
+Six centuries after his execution in Hamburg, Klaus Störtebeker turns up at Hansa Global, a shipping conglomerate. Then Hansa announces record profits and puts eleven people on the layoff list. Offered a generous exit package for himself alone, Klaus sides with his crew and returns to his pirate ways.
 
 *An entry for the Black Forest Labs × RTL **TV Series with RTL** track, December 2026.*
 
@@ -16,11 +16,9 @@ The latest trailer opens on a medieval crew roaring Klaus’s name. A cut to a l
 
 **[Explore the nine scenes](draft-3/README.md#the-scenes)** · **[Browse selected stills and clips](https://stortebeker-storyboard.vercel.app/media/)** · **[Read the series pitch](plan.md)**
 
-The full cut is a local production output at `draft-3/cut/stitched-1-9.mp4`. The repository tracks scripts, prompts, keyframes, and editing tools. MP4s are kept outside Git.
 
 ## Making a painted pirate move
 
-The modern office is photographic. Medieval Hamburg is painted across the frame. Klaus carries his brushstrokes into the office, and when a memory takes over a shot, the paint spreads outward from him. Shared character references carry the same faces across both eras.
 
 - **Stills with FLUX 3.1 Image.** Character sheets and location plates anchor each scene. Close-ups and reverse angles were built as edits of a master keyframe to keep the room and cast consistent.
 - **Motion with FLUX 3 Video.** Locked cameras and painted start and end keyframes helped Klaus keep his brushstrokes. With only an opening frame, reframing could make him drift toward photorealism.
