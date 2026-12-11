@@ -32,6 +32,9 @@
       4.98,
       "Hear me, all of you, today we..."
      ]
+    ],
+    "dub": [
+     true
     ]
    }
   }
@@ -54,6 +57,9 @@
       4.76,
       "and take what is I!"
      ]
+    ],
+    "dub": [
+     true
     ]
    },
    "2": {
@@ -97,6 +103,10 @@
       4.02,
       "Yes."
      ]
+    ],
+    "dub": [
+     true,
+     true
     ]
    },
    "2": {
@@ -134,6 +144,9 @@
       4.88,
       "Klaus, you're not on mute."
      ]
+    ],
+    "dub": [
+     true
     ]
    }
   }
@@ -156,6 +169,9 @@
       4.31,
       "Six centuries of Ristwan to burst huge."
      ]
+    ],
+    "dub": [
+     true
     ]
    },
    "2": {
@@ -188,6 +204,9 @@
       4.25,
       "which uses the confidence to right size."
      ]
+    ],
+    "dub": [
+     true
     ]
    },
    "2": {
@@ -208,7 +227,8 @@
     "beat": 2,
     "window": "2.0s-5.0s",
     "speaker": "Klaus",
-    "line": "You're throwing men overboard in calm seas."
+    "line": "You're throwing men overboard in calm seas.",
+    "direction": "[quietly, firm] You're throwing men overboard in calm seas."
    }
   ],
   "takes": {
@@ -220,6 +240,12 @@
       4.67,
       "You are scalding my corner boarding, calm seas."
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    },
    "2": {
@@ -230,6 +256,12 @@
       3.79,
       "You're snoring mine overboard in concies."
      ]
+    ],
+    "dub": [
+     false
+    ],
+    "reading": [
+     0
     ]
    }
   }
@@ -246,7 +278,8 @@
     "beat": 2,
     "window": "3.0s-6.0s",
     "speaker": "Felix",
-    "line": "Super excited to disrupt the ocean."
+    "line": "Super excited to disrupt the ocean.",
+    "direction": "[bursting with excitement, fast, a startup founder on stage] Super excited to disrupt the ocean!"
    }
   ],
   "takes": {
@@ -268,6 +301,14 @@
       5.52,
       "Super-sandy to disculpiation."
      ]
+    ],
+    "dub": [
+     true,
+     true
+    ],
+    "reading": [
+     0,
+     1
     ]
    },
    "2": {
@@ -298,19 +339,22 @@
     "beat": 1,
     "window": "0.0s-2.5s",
     "speaker": "Klaus",
-    "line": "Has he ever commanded a ship?"
+    "line": "Has he ever commanded a ship?",
+    "direction": "[low, muttering aside] Has he ever commanded a ship?"
    },
    {
     "beat": 2,
     "window": "2.5s-4.5s",
     "speaker": "Anna",
-    "line": "His father's on the board."
+    "line": "His father's on the board.",
+    "direction": "[flat, quiet, deadpan] His father's on the board."
    },
    {
     "beat": 3,
     "window": "4.5s-7.0s",
     "speaker": "Klaus",
-    "line": "Ah. A monarchy."
+    "line": "Ah. A monarchy.",
+    "direction": "[dry, deadpan, slow] Ah. ... A monarchy."
    }
   ],
   "takes": {
@@ -332,6 +376,16 @@
       6.57,
       "Ah, come on, Martine."
      ]
+    ],
+    "dub": [
+     true,
+     true,
+     true
+    ],
+    "reading": [
+     2,
+     1,
+     1
     ]
    },
    "2": {
@@ -374,6 +428,9 @@
       4.94,
       "Nobody's being so many well. They're being invited to explore other opportunities."
      ]
+    ],
+    "dub": [
+     true
     ]
    },
    "2": {
@@ -394,7 +451,8 @@
     "beat": 1,
     "window": "0.0s-4.5s",
     "speaker": "Klaus",
-    "line": "I have made men that offer. They were standing on a plank."
+    "line": "I have made men that offer. They were standing on a plank.",
+    "direction": "[calm, cold, slow] I have made men that offer. [pause] They were standing on a plank."
    }
   ],
   "takes": {
@@ -406,6 +464,12 @@
       4.65,
       "I'd even be convinced that Orfa, you know, was standing on a plane."
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    },
    "2": {
@@ -426,7 +490,8 @@
     "beat": 1,
     "window": "0.0s-3.5s",
     "speaker": "Anna",
-    "line": "The executive bonus pool. Forty million."
+    "line": "The executive bonus pool. Forty million.",
+    "direction": "[quiet, dry, reading off the page] The executive bonus pool. Forty million."
    }
   ],
   "takes": {
@@ -448,6 +513,12 @@
       3.6,
       "The secular bonus call, 14 orient."
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    }
   }
@@ -458,7 +529,8 @@
     "beat": 1,
     "window": "0.0s-6.0s",
     "speaker": "Anna",
-    "line": "And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive."
+    "line": "And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive.",
+    "direction": "[tired, dry, matter-of-fact] And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive."
    }
   ],
   "takes": {
@@ -490,6 +562,12 @@
       5.78,
       "and irred or siams and pay for it, which desperate ease and cover the cost could just knock to sell-sive."
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     4
     ]
    }
   }
@@ -523,6 +601,10 @@
       4.69,
       "Formatted it"
      ]
+    ],
+    "dub": [
+     false,
+     true
     ]
    },
    "2": {
@@ -533,6 +615,10 @@
       4.43,
       "You are met that's for mattered"
      ]
+    ],
+    "dub": [
+     true,
+     false
     ]
    }
   }
@@ -555,6 +641,9 @@
       1.8,
       "And my crew?"
      ]
+    ],
+    "dub": [
+     true
     ]
    },
    "2": {
@@ -575,13 +664,15 @@
     "beat": 1,
     "window": "0.0s-2.0s",
     "speaker": "Anna",
-    "line": "So. A mutiny."
+    "line": "So. A mutiny.",
+    "direction": "[dry, deadpan] So. A mutiny."
    },
    {
     "beat": 2,
     "window": "2.0s-5.0s",
     "speaker": "Klaus",
-    "line": "No. Mutinies get you hanged."
+    "line": "No. Mutinies get you hanged.",
+    "direction": "[calm, flat, matter-of-fact] No. Mutinies get you hanged."
    }
   ],
   "takes": {
@@ -598,6 +689,14 @@
       4.98,
       "No. Muti's bitching my own joint."
      ]
+    ],
+    "dub": [
+     true,
+     true
+    ],
+    "reading": [
+     1,
+     1
     ]
    },
    "2": {
@@ -641,6 +740,10 @@
       5.87,
       "And what we crashed it get him most at me towel"
      ]
+    ],
+    "dub": [
+     true,
+     false
     ]
    },
    "2": {
@@ -656,6 +759,10 @@
       5.98,
       "Me crash takes second, who else that meant to you?"
      ]
+    ],
+    "dub": [
+     false,
+     true
     ]
    }
   }
@@ -666,7 +773,8 @@
     "beat": 3,
     "window": "4.5s-6.0s",
     "speaker": "Voss",
-    "line": "Love the new branding."
+    "line": "Love the new branding.",
+    "direction": "[smug, delighted, applauding] Love the new branding!"
    }
   ],
   "takes": {
@@ -688,6 +796,12 @@
       5.64,
       "What for you, Brian?"
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    }
   }
@@ -720,6 +834,9 @@
       3.53,
       "This is the team building?"
      ]
+    ],
+    "dub": [
+     true
     ]
    }
   }
@@ -757,6 +874,9 @@
       3.6,
       "Wait, this is piracy."
      ]
+    ],
+    "dub": [
+     true
     ]
    }
   }
@@ -767,7 +887,8 @@
     "beat": 2,
     "window": "2.0s-5.0s",
     "speaker": "Klaus",
-    "line": "Finally. Something we agree on."
+    "line": "Finally. Something we agree on.",
+    "direction": "[slow, quietly satisfied, smiling] Finally. ... Something we agree on."
    }
   ],
   "takes": {
@@ -779,6 +900,12 @@
       4.93,
       "Follow my something we might you know"
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    },
    "2": {
@@ -817,6 +944,10 @@
       3.87,
       "What do you want my gold"
      ]
+    ],
+    "dub": [
+     true,
+     true
     ]
    },
    "2": {
@@ -842,7 +973,8 @@
     "beat": 2,
     "window": "2.5s-6.0s",
     "speaker": "Anna",
-    "line": "With interest. Compounded since 1401."
+    "line": "With interest. Compounded since 1401.",
+    "direction": "[dry, precise, unhurried] With interest. Compounded since 1401."
    }
   ],
   "takes": {
@@ -894,6 +1026,12 @@
       5.76,
       "With interest, compartmental dis-extension the one."
      ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
     ]
    }
   }
@@ -926,6 +1064,9 @@
       4.48,
       "Is that a lot?"
      ]
+    ],
+    "dub": [
+     true
     ]
    }
   }
