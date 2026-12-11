@@ -5,17 +5,53 @@
 __pycache__/
 .DS_Store
 
-# FLUX working files (regenerable from the drafts' prompts; too large for git)
-out/video/*.draft*.mp4
-out/video/*.bin
-out/takes/
-out/old/
+# FLUX working files, per draft (regenerable from the drafts' prompts; too large for git)
+draft-*/out/video/*.draft*.mp4
+draft-*/out/video/*.bin
+draft-*/out/takes/
+draft-*/out/old/
 
-# Cut intermediates and the 3:20 assembly (rebuild with: python3 cut/assemble.py assembly)
-cut/parts*/
-cut/assembly-v6.mp4
+# Cut intermediates and long assemblies (rebuild with: python3 draft-N/cut/assemble.py assembly)
+draft-*/cut/parts*/
+draft-*/cut/transitions/
+draft-*/cut/assembly-*.mp4
 
-# Vercel deploy copy (built by storyboard/build_site.sh)
-storyboard/site/
-storyboard/web/
+# Vercel deploy copy (built by draft-1/storyboard/build_site.sh)
+draft-*/storyboard/site/
+draft-*/storyboard/web/
 .vercel/
+
+# Phase D review frame sheets (rebuild from the clips)
+draft-*/review/sheets/
+draft-*/out/dub/
+draft-*/out/voice/
+draft-*/cut/mouth
+draft-*/out/stems/
+draft-*/cut/rough-*.mp4
+draft-*/cut/frames/
+draft-*/cut/seconds/
+
+# Drafts that file renders by scene (draft-3/out/scene-N/...)
+draft-*/out/*/video/*.draft*.mp4
+draft-*/out/*/video/*.bin
+draft-*/out/*/takes/
+draft-*/out/*/voice/
+draft-*/out/voice-audition/
+draft-*/out/*/sfx/
+draft-*/out/*/stems/
+draft-*/out/*/dub/
+
+# Draft 3: cut intermediates and the scene cuts (rebuild with draft-3/tools/cut_scene*.py)
+draft-*/build/
+draft-*/cut/scene-*.mp4
+draft-*/cut/stitched-*.mp4
+
+# Video is kept off GitHub (11 Dec): every MP4, in every draft. The clips and cuts are rebuilt from the prompts and scripts.
+*.mp4
+
+# Music from the ElevenLabs library is licensed for use in the video, not for redistribution: named in draft-3/README.md
+draft-*/out/*/music/Flash_Sale_*.mp3
+
+# Mock-ups and contact sheets left in the cut folder
+draft-*/cut/*.png
+draft-*/cut/*.jpg

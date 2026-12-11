@@ -1,0 +1,1074 @@
+{
+ "1C": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-5.0s",
+    "speaker": "Klaus",
+    "line": "Hear me, all of you! Today, we—"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.08,
+      3.28,
+      "He and Lee, all of you, look."
+     ],
+     [
+      3.82,
+      4.98,
+      "It's okay! We-"
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.24,
+      4.98,
+      "Hear me, all of you, today we..."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   }
+  }
+ },
+ "2B": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "1.5s-3.5s",
+    "speaker": "Klaus",
+    "line": "—AND TAKE WHAT IS OURS!"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.84,
+      4.76,
+      "and take what is I!"
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.55,
+      3.83,
+      "And take Qwerty's ass!"
+     ]
+    ]
+   }
+  }
+ },
+ "2D": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-3.0s",
+    "speaker": "Anna",
+    "line": "Did you seriously just drink that entire coffee in one pull?"
+   },
+   {
+    "beat": 2,
+    "window": "3.0s-4.0s",
+    "speaker": "Klaus",
+    "line": "Yes."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.08,
+      2.86,
+      "Did you seriously just don't get entire coffee in one coal?"
+     ],
+     [
+      3.72,
+      4.02,
+      "Yes."
+     ]
+    ],
+    "dub": [
+     true,
+     true
+    ]
+   },
+   "2": {
+    "grade": "Fail",
+    "speech": [
+     [
+      0.0,
+      3.3,
+      "But did you seriously G-string butt entire coffin in one coal?"
+     ],
+     [
+      4.24,
+      4.54,
+      "Yes."
+     ]
+    ]
+   }
+  }
+ },
+ "2E": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.5s-5.0s",
+    "speaker": "Sabine",
+    "line": "…Klaus, you're not on mute."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      3.06,
+      4.88,
+      "Klaus, you're not on mute."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   }
+  }
+ },
+ "4B": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "1.5s-5.0s",
+    "speaker": "Voss",
+    "line": "Six centuries of responsible stewardship."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      1.33,
+      4.31,
+      "Six centuries of Ristwan to burst huge."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      2.1,
+      5.1,
+      "Six centuries in a responsible stewardship."
+     ]
+    ]
+   }
+  }
+ },
+ "4C": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "1.0s-5.0s",
+    "speaker": "Voss",
+    "line": "Which gives us the confidence to rightsize."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.49,
+      4.25,
+      "which uses the confidence to right size."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   },
+   "2": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      1.68,
+      4.28,
+      "Which gives us the confidence to right size"
+     ]
+    ]
+   }
+  }
+ },
+ "4D": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.0s-5.0s",
+    "speaker": "Klaus",
+    "line": "You're throwing men overboard in calm seas.",
+    "direction": "[quietly, firm] You're throwing men overboard in calm seas."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.87,
+      4.67,
+      "You are scalding my corner boarding, calm seas."
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.17,
+      3.79,
+      "You're snoring mine overboard in concies."
+     ]
+    ],
+    "dub": [
+     false
+    ],
+    "reading": [
+     0
+    ]
+   }
+  }
+ },
+ "4E": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-3.0s",
+    "speaker": "Chairman (off-screen)",
+    "line": "And steering us through this transformation: Felix, our new Head of Maritime Strategy."
+   },
+   {
+    "beat": 2,
+    "window": "3.0s-6.0s",
+    "speaker": "Felix",
+    "line": "Super excited to disrupt the ocean.",
+    "direction": "[bursting with excitement, fast, a startup founder on stage] Super excited to disrupt the ocean!"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.0,
+      1.78,
+      "And steering us through this transformation,"
+     ],
+     [
+      2.2,
+      3.92,
+      "feel it, Sanyu-head at Naratynetrology."
+     ],
+     [
+      4.16,
+      5.52,
+      "Super-sandy to disculpiation."
+     ]
+    ],
+    "dub": [
+     true,
+     true
+    ],
+    "reading": [
+     0,
+     1
+    ]
+   },
+   "2": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      0.0,
+      2.32,
+      "and steer us through this transformation of Felix,"
+     ],
+     [
+      2.66,
+      3.8,
+      "our head of American strategy."
+     ],
+     [
+      4.38,
+      5.58,
+      "SuperSci just got the ocean."
+     ]
+    ]
+   }
+  }
+ },
+ "4F": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-2.5s",
+    "speaker": "Klaus",
+    "line": "Has he ever commanded a ship?",
+    "direction": "[low, muttering aside] Has he ever commanded a ship?"
+   },
+   {
+    "beat": 2,
+    "window": "2.5s-4.5s",
+    "speaker": "Anna",
+    "line": "His father's on the board.",
+    "direction": "[flat, quiet, deadpan] His father's on the board."
+   },
+   {
+    "beat": 3,
+    "window": "4.5s-7.0s",
+    "speaker": "Klaus",
+    "line": "Ah. A monarchy.",
+    "direction": "[dry, deadpan, slow] Ah. ... A monarchy."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.33,
+      2.83,
+      "Has he ever come on with a ship?"
+     ],
+     [
+      3.69,
+      4.53,
+      "This man not on the boat."
+     ],
+     [
+      5.01,
+      6.57,
+      "Ah, come on, Martine."
+     ]
+    ],
+    "dub": [
+     true,
+     true,
+     true
+    ],
+    "reading": [
+     2,
+     1,
+     1
+    ]
+   },
+   "2": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      0.34,
+      2.16,
+      "I think I'm looking mine with this shit."
+     ],
+     [
+      3.2,
+      4.28,
+      "Iskar was on the borders."
+     ],
+     [
+      5.04,
+      6.62,
+      "Ah, I'm not lucky."
+     ]
+    ]
+   }
+  }
+ },
+ "4G": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-6.0s",
+    "speaker": "Voss",
+    "line": "Nobody is being thrown anywhere. They're being invited to explore other opportunities."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.3,
+      4.94,
+      "Nobody's being so many well. They're being invited to explore other opportunities."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.08,
+      5.18,
+      "knowing these things from anywhere, and being invited to explore other opportunities."
+     ]
+    ]
+   }
+  }
+ },
+ "4H": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-4.5s",
+    "speaker": "Klaus",
+    "line": "I have made men that offer. They were standing on a plank.",
+    "direction": "[calm, cold, slow] I have made men that offer. [pause] They were standing on a plank."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.59,
+      4.65,
+      "I'd even be convinced that Orfa, you know, was standing on a plane."
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.0,
+      5.08,
+      "There's a main man that offer he was standing on clanks"
+     ]
+    ]
+   }
+  }
+ },
+ "5A-1": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-3.5s",
+    "speaker": "Anna",
+    "line": "The executive bonus pool. Forty million.",
+    "direction": "[quiet, dry, reading off the page] The executive bonus pool. Forty million."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      0.11,
+      3.19,
+      "The extensible goal is cool, courting the end."
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.78,
+      3.6,
+      "The secular bonus call, 14 orient."
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   }
+  }
+ },
+ "5A-2": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-6.0s",
+    "speaker": "Anna",
+    "line": "And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive.",
+    "direction": "[tired, dry, matter-of-fact] And the eleven salaries that pay for it. It doesn't even cover the cost. It just looks decisive."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      0.0,
+      2.48,
+      "And I'm the idol Sanders that paid for us."
+     ],
+     [
+      3.18,
+      4.2,
+      "It doesn't even come in court."
+     ],
+     [
+      4.32,
+      5.2,
+      "It just looks decisive."
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.3,
+      5.78,
+      "and irred or siams and pay for it, which desperate ease and cover the cost could just knock to sell-sive."
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     4
+    ]
+   }
+  }
+ },
+ "5D": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-2.0s",
+    "speaker": "Klaus",
+    "line": "You are on it."
+   },
+   {
+    "beat": 2,
+    "window": "2.0s-3.5s",
+    "speaker": "Anna",
+    "line": "I formatted it."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.69,
+      3.11,
+      "You I find it I"
+     ],
+     [
+      3.73,
+      4.69,
+      "Formatted it"
+     ]
+    ],
+    "dub": [
+     false,
+     true
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.53,
+      4.43,
+      "You are met that's for mattered"
+     ]
+    ],
+    "dub": [
+     true,
+     false
+    ]
+   }
+  }
+ },
+ "6D": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.0s-3.5s",
+    "speaker": "Klaus",
+    "line": "And my crew?"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.98,
+      1.8,
+      "And my crew?"
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   },
+   "2": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      2.22,
+      3.08,
+      "I'm my crew."
+     ]
+    ]
+   }
+  }
+ },
+ "7A": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-2.0s",
+    "speaker": "Anna",
+    "line": "So. A mutiny.",
+    "direction": "[dry, deadpan] So. A mutiny."
+   },
+   {
+    "beat": 2,
+    "window": "2.0s-5.0s",
+    "speaker": "Klaus",
+    "line": "No. Mutinies get you hanged.",
+    "direction": "[calm, flat, matter-of-fact] No. Mutinies get you hanged."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.0,
+      1.8,
+      "Sarge, you're evoking you."
+     ],
+     [
+      2.38,
+      4.98,
+      "No. Muti's bitching my own joint."
+     ]
+    ],
+    "dub": [
+     true,
+     true
+    ],
+    "reading": [
+     1,
+     1
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.0,
+      1.58,
+      "So, you mean Jay?"
+     ],
+     [
+      2.28,
+      4.72,
+      "No, you mean he's not going to hang in?"
+     ]
+    ]
+   }
+  }
+ },
+ "7B": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-1.5s",
+    "speaker": "Anna",
+    "line": "Then what?"
+   },
+   {
+    "beat": 2,
+    "window": "1.5s-6.0s",
+    "speaker": "Klaus",
+    "line": "We crash the executive offsite meeting."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.08,
+      5.87,
+      "And what we crashed it get him most at me towel"
+     ]
+    ],
+    "dub": [
+     true,
+     false
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.11,
+      1.11,
+      "I'm, uh..."
+     ],
+     [
+      3.94,
+      5.98,
+      "Me crash takes second, who else that meant to you?"
+     ]
+    ],
+    "dub": [
+     false,
+     true
+    ]
+   }
+  }
+ },
+ "8D": {
+  "lines": [
+   {
+    "beat": 3,
+    "window": "4.5s-6.0s",
+    "speaker": "Voss",
+    "line": "Love the new branding.",
+    "direction": "[smug, delighted, applauding] Love the new branding!"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      4.78,
+      5.98,
+      "Not the new prime this"
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      4.5,
+      5.64,
+      "What for you, Brian?"
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   }
+  }
+ },
+ "8E": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "1.5s-3.5s",
+    "speaker": "Felix",
+    "line": "Is this the team-building?"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      3.15,
+      4.51,
+      "Is this the tingling?"
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      2.35,
+      3.53,
+      "This is the team building?"
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   }
+  }
+ },
+ "8G": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.0s-5.0s",
+    "speaker": "Voss",
+    "line": "Wait. This is piracy."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.62,
+      2.2,
+      "Wait."
+     ],
+     [
+      4.2,
+      4.78,
+      "This is a pyre's."
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.3,
+      3.6,
+      "Wait, this is piracy."
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   }
+  }
+ },
+ "8H": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.0s-5.0s",
+    "speaker": "Klaus",
+    "line": "Finally. Something we agree on.",
+    "direction": "[slow, quietly satisfied, smiling] Finally. ... Something we agree on."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.55,
+      4.93,
+      "Follow my something we might you know"
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.84,
+      4.86,
+      "Funnily, something awaiting we go."
+     ]
+    ]
+   }
+  }
+ },
+ "9A": {
+  "lines": [
+   {
+    "beat": 1,
+    "window": "0.0s-2.0s",
+    "speaker": "Voss",
+    "line": "What do you want?"
+   },
+   {
+    "beat": 2,
+    "window": "2.0s-3.5s",
+    "speaker": "Klaus",
+    "line": "My gold."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.27,
+      3.87,
+      "What do you want my gold"
+     ]
+    ],
+    "dub": [
+     true,
+     true
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      0.88,
+      2.02,
+      "What do you want?"
+     ],
+     [
+      3.26,
+      3.92,
+      "Light goals."
+     ]
+    ]
+   }
+  }
+ },
+ "9B": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.5s-6.0s",
+    "speaker": "Anna",
+    "line": "With interest. Compounded since 1401.",
+    "direction": "[dry, precise, unhurried] With interest. Compounded since 1401."
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      2.38,
+      5.66,
+      "With interest. Compoundment is 1401."
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Maybe",
+    "speech": [
+     [
+      2.29,
+      3.79,
+      "With infest,"
+     ],
+     [
+      4.33,
+      5.77,
+      "calm count as it's washing a well."
+     ]
+    ]
+   },
+   "3": {
+    "grade": "Keep",
+    "speech": [
+     [
+      1.58,
+      3.58,
+      "Within jest"
+     ],
+     [
+      4.12,
+      6.12,
+      "Concondits, it's one Tino one"
+     ]
+    ]
+   },
+   "4": {
+    "grade": "Keep",
+    "speech": [
+     [
+      3.12,
+      5.76,
+      "With interest, compartmental dis-extension the one."
+     ]
+    ],
+    "dub": [
+     true
+    ],
+    "reading": [
+     1
+    ]
+   }
+  }
+ },
+ "9D": {
+  "lines": [
+   {
+    "beat": 2,
+    "window": "2.0s-3.5s",
+    "speaker": "Felix",
+    "line": "Is that a lot?"
+   }
+  ],
+  "takes": {
+   "1": {
+    "grade": "Keep",
+    "speech": [
+     [
+      2.22,
+      3.16,
+      "Is that a lie?"
+     ]
+    ]
+   },
+   "2": {
+    "grade": "Keep",
+    "speech": [
+     [
+      3.66,
+      4.48,
+      "Is that a lot?"
+     ]
+    ],
+    "dub": [
+     true
+    ]
+   }
+  }
+ }
+}

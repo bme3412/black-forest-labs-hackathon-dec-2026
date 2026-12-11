@@ -6,19 +6,21 @@ next to this script. Every call is logged to out/log.jsonl with its prompt,
 settings, cost and output file, and every result is downloaded straight away.
 
   python3 flux.py credits
-  python3 flux.py image K-01 --aspect 16:9
-  python3 flux.py image KF-3A --aspect 16:9 --images out/characters/K-01.jpg out/plates/P-BREAK.jpg
-  python3 flux.py video 1A --mode t2v --aspect 21:9 --duration 6
-  python3 flux.py video 3A --mode i2v --aspect 16:9 --duration 10 --keyframes out/keyframes/KF-3A.jpg
-  python3 flux.py video 4A --mode i2v --aspect 16:9 --duration 10 --keyframes out/keyframes/KF-4A-1.jpg@0 out/keyframes/KF-4A-2.jpg@6
-  python3 flux.py enhance 3A --cache out/video/3A.draft.bin
+  python3 flux.py image K-STEWARD --images cast/characters/K-02.jpg
+  python3 flux.py image KF-2B --aspect 16:9 --images cast/characters/K-02.jpg cast/plates/P-OFFICE-DAY.jpg
+  python3 flux.py video 2B --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2B.jpg draft-2/out/keyframes/KF-2B-END.jpg
+  python3 flux.py enhance 2B --cache draft-2/out/video/2B.draft.bin
+  python3 flux.py --draft draft-1 video 3A ...   # a draft-1 (v6) prompt
+  python3 flux.py --draft draft-3 --scene scene-1 video 2A ...   # filed under draft-3/out/scene-1/
   python3 flux.py spent
 
-NAME is looked up in prompts-expanded.md unless --prompt or --prompt-file is given.
+--draft picks the draft folder (default draft-2, or the DRAFT environment variable).
+NAME is looked up in DRAFT/prompts-expanded.md unless --prompt or --prompt-file is given.
 Videos are drafts unless --final is passed.
 
-Results are filed by type: out/characters, out/plates (P-*), out/keyframes (KF-*)
-and out/video. A second take of the same name is saved as NAME.2.ext.
+Results are filed by type: character sheets in cast/characters, plates (P-*) in
+cast/plates, keyframes (KF-*) in DRAFT/out/keyframes and clips in DRAFT/out/video.
+A second take of the same name is saved as NAME.2.ext.
 """
 import argparse
 import base64
@@ -32,10 +34,12 @@ from pathlib import Path
 import requests
 
 HERE = Path(__file__).parent
-OUT = HERE / "out"
-LOG = OUT / "log.jsonl"
+CAST = HERE / "cast"          # identity sheets and location plates, shared by every draft
+LOG = HERE / "log.jsonl"      # one spend log for every draft
+DRAFT = HERE / os.environ.get("DRAFT", "draft-2")  # set by --draft; holds prompts and out/
+SCENE = ""  # set by --scene: a subfolder of DRAFT/out/ for drafts that file renders by scene
 BASE = "https://api.bfl.ai"
-BUDGET_USD = 64.6  # refuse new jobs once the log shows this much spent
+BUDGET_USD = 145.0  # raised from 128 on 10 Dec for draft 3 scenes 7-9 (the boarding, the plank, the founders); ask before raising again
 WAITING = {"Pending", "Reasoning", "Generating"}
 
 
@@ -60,12 +64,12 @@ def b64(path):
 
 
 def find_prompt(name):
-    """Return the prompt for NAME from prompts-expanded.md."""
-    text = (HERE / "prompts-expanded.md").read_text(encoding="utf-8")
+    """Return the prompt for NAME from the draft's prompts-expanded.md."""
+    text = (DRAFT / "prompts-expanded.md").read_text(encoding="utf-8")
     key = re.escape(name)
     still = re.search(rf"^(?:\*\*|### ){key} ·[^\n]*\n(.*?)(?=^### |^## |^# |\Z)", text, re.S | re.M)
     if not still:
-        sys.exit(f"No section for {name} in prompts-expanded.md")
+        sys.exit(f"No section for {name} in {DRAFT.name}/prompts-expanded.md")
     section, header = still.group(1), still.group(0).splitlines()[0]
     blocks = re.findall(r"```\n(.*?)\n```", section, re.S)
     if header.startswith("###"):
@@ -87,7 +91,7 @@ def spent():
 
 
 def log(entry):
-    OUT.mkdir(exist_ok=True)
+    entry["draft"] = DRAFT.name
     with LOG.open("a") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
@@ -100,18 +104,19 @@ def download(url, path):
 
 
 def folder_for(stem, ext):
-    """The out/ subfolder a result belongs in, from its name and file type."""
+    """Where a result belongs, from its name and file type: clips and keyframes in the
+    draft's out/, plates and character sheets in the shared cast/."""
     if ext in ("mp4", "bin"):
-        return OUT / "video"
+        return DRAFT / "out" / SCENE / "video"
     if stem.startswith("KF-"):
-        return OUT / "keyframes"
+        return DRAFT / "out" / SCENE / "keyframes"
     if stem.startswith("P-"):
-        return OUT / "plates"
-    return OUT / "characters"
+        return CAST / "plates"
+    return CAST / "characters"
 
 
 def free_path(stem, ext):
-    """out/<folder>/NAME.ext, or NAME.2.ext and so on, so takes are never overwritten."""
+    """<folder>/NAME.ext, or NAME.2.ext and so on, so takes are never overwritten."""
     folder = folder_for(stem, ext)
     folder.mkdir(parents=True, exist_ok=True)
     path, n = folder / f"{stem}.{ext}", 1
@@ -135,7 +140,10 @@ def run(endpoint, body, name, ext, shown):
     started, data = time.time(), {}
     while time.time() - started < 1200:
         time.sleep(3)
-        p = requests.get(job["polling_url"], headers=headers(), timeout=60)
+        try:
+            p = requests.get(job["polling_url"], headers=headers(), timeout=60)
+        except requests.RequestException:
+            continue  # a dropped connection while polling; the job is still running and charged
         if p.status_code != 200:
             continue
         data = p.json()
@@ -239,7 +247,10 @@ def cmd_enhance(args):
 
 
 def main():
+    global DRAFT, SCENE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--draft", default=DRAFT.name, help="draft folder for prompts, keyframes and clips (default: %(default)s)")
+    ap.add_argument("--scene", default="", help="file keyframes and clips under DRAFT/out/SCENE/ (e.g. scene-1); default: DRAFT/out/")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("credits").set_defaults(fn=cmd_credits)
@@ -277,6 +288,10 @@ def main():
     en.set_defaults(fn=cmd_enhance)
 
     args = ap.parse_args()
+    DRAFT = HERE / args.draft
+    SCENE = args.scene
+    if not DRAFT.is_dir():
+        sys.exit(f"No draft folder {args.draft}/")
     args.fn(args)
 
 

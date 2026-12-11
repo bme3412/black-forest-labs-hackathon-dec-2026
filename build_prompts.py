@@ -1,12 +1,12 @@
-"""Expand {{TOKEN}} blocks in prompts.md and write prompts-expanded.md.
+"""Expand {{TOKEN}} blocks in DRAFT/prompts.md and write DRAFT/prompts-expanded.md.
 
-Usage: python3 build_prompts.py
+Usage: python3 build_prompts.py [draft-1|draft-2]   (default draft-2)
 """
 import re
 import sys
 from pathlib import Path
 
-here = Path(__file__).parent
+here = Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "draft-2")
 source = (here / "prompts.md").read_text(encoding="utf-8")
 
 match = re.search(r"<!-- BLOCKS -->\n(.*?)\n<!-- END BLOCKS -->", source, re.S)
@@ -29,4 +29,4 @@ header = "# STÖRTEBEKER & CO. — FLUX PROMPTS (expanded, ready to paste)\n\nGe
 (here / "prompts-expanded.md").write_text(header + expanded, encoding="utf-8")
 
 clips = len(re.findall(r"^### ", expanded, re.M))
-print(f"Wrote prompts-expanded.md: {len(blocks)} blocks, {clips} clip sections, no unresolved tokens.")
+print(f"Wrote {here.name}/prompts-expanded.md: {len(blocks)} blocks, {clips} clip sections, no unresolved tokens.")
