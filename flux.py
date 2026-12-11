@@ -11,6 +11,7 @@ settings, cost and output file, and every result is downloaded straight away.
   python3 flux.py video 2B --mode i2v --aspect 16:9 --duration 6 --keyframes draft-2/out/keyframes/KF-2B.jpg draft-2/out/keyframes/KF-2B-END.jpg
   python3 flux.py enhance 2B --cache draft-2/out/video/2B.draft.bin
   python3 flux.py --draft draft-1 video 3A ...   # a draft-1 (v6) prompt
+  python3 flux.py --draft draft-3 --scene scene-1 video 2A ...   # filed under draft-3/out/scene-1/
   python3 flux.py spent
 
 --draft picks the draft folder (default draft-2, or the DRAFT environment variable).
@@ -36,8 +37,9 @@ HERE = Path(__file__).parent
 CAST = HERE / "cast"          # identity sheets and location plates, shared by every draft
 LOG = HERE / "log.jsonl"      # one spend log for every draft
 DRAFT = HERE / os.environ.get("DRAFT", "draft-2")  # set by --draft; holds prompts and out/
+SCENE = ""  # set by --scene: a subfolder of DRAFT/out/ for drafts that file renders by scene
 BASE = "https://api.bfl.ai"
-BUDGET_USD = 128.0  # phase D of draft-2/render-plan-v7.md; raise one phase at a time (180, 214)
+BUDGET_USD = 145.0  # raised from 128 on 10 Dec for draft 3 scenes 7-9 (the boarding, the plank, the founders); ask before raising again
 WAITING = {"Pending", "Reasoning", "Generating"}
 
 
@@ -105,9 +107,9 @@ def folder_for(stem, ext):
     """Where a result belongs, from its name and file type: clips and keyframes in the
     draft's out/, plates and character sheets in the shared cast/."""
     if ext in ("mp4", "bin"):
-        return DRAFT / "out" / "video"
+        return DRAFT / "out" / SCENE / "video"
     if stem.startswith("KF-"):
-        return DRAFT / "out" / "keyframes"
+        return DRAFT / "out" / SCENE / "keyframes"
     if stem.startswith("P-"):
         return CAST / "plates"
     return CAST / "characters"
@@ -245,9 +247,10 @@ def cmd_enhance(args):
 
 
 def main():
-    global DRAFT
+    global DRAFT, SCENE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draft", default=DRAFT.name, help="draft folder for prompts, keyframes and clips (default: %(default)s)")
+    ap.add_argument("--scene", default="", help="file keyframes and clips under DRAFT/out/SCENE/ (e.g. scene-1); default: DRAFT/out/")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("credits").set_defaults(fn=cmd_credits)
@@ -286,6 +289,7 @@ def main():
 
     args = ap.parse_args()
     DRAFT = HERE / args.draft
+    SCENE = args.scene
     if not DRAFT.is_dir():
         sys.exit(f"No draft folder {args.draft}/")
     args.fn(args)
