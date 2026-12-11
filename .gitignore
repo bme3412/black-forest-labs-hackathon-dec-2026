@@ -26,3 +26,32 @@ draft-*/review/sheets/
 draft-*/out/dub/
 draft-*/out/voice/
 draft-*/cut/mouth
+draft-*/out/stems/
+draft-*/cut/rough-*.mp4
+draft-*/cut/frames/
+draft-*/cut/seconds/
+
+# Drafts that file renders by scene (draft-3/out/scene-N/...)
+draft-*/out/*/video/*.draft*.mp4
+draft-*/out/*/video/*.bin
+draft-*/out/*/takes/
+draft-*/out/*/voice/
+draft-*/out/voice-audition/
+draft-*/out/*/sfx/
+draft-*/out/*/stems/
+draft-*/out/*/dub/
+
+# Draft 3: cut intermediates and the scene cuts (rebuild with draft-3/tools/cut_scene*.py)
+draft-*/build/
+draft-*/cut/scene-*.mp4
+draft-*/cut/stitched-*.mp4
+
+# Video is kept off GitHub (11 Dec): every MP4, in every draft. The clips and cuts are rebuilt from the prompts and scripts.
+*.mp4
+
+# Music from the ElevenLabs library is licensed for use in the video, not for redistribution: named in draft-3/README.md
+draft-*/out/*/music/Flash_Sale_*.mp3
+
+# Mock-ups and contact sheets left in the cut folder
+draft-*/cut/*.png
+draft-*/cut/*.jpg
